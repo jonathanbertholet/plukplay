@@ -1,0 +1,6 @@
+[project]
+name = "north-star-elrobot-simulation"
+version = "0.1.0"
+description = "Local MuJoCo scene for the NormaCore ElRobot follower"
+requires-python = ">=3.12,<3.13"
+dependencies = ["mujoco==4.1.0"]

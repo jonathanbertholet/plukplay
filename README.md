@@ -11,6 +11,12 @@ On the prepared Mac, double-click **Start Pilot.command**, then open
 schematic rehearsal and save trial notes. Hardware drivers are disabled.
 See [pilot instructions](pilot/README.md) for start/stop details and model limits.
 
+## Open the 3D MuJoCo robot
+
+Double-click **Start MuJoCo.command** for a native ElRobot scene with eight joint
+controls, coupled jaws, gravity, a table and an object. It starts paused.
+Press **P** to run physics. [Controls and model assumptions](simulation/README.md).
+
 ## First steps
 
 1. Fill in the owners and task in [the team plan](docs/TEAM-PLAN.md).
