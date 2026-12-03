@@ -1,10 +1,18 @@
-# Embodied with North Star — team workspace
+# Apple Picking — Northstar team workspace
 
-ElRobot challenge at the Benelux Robotics Hackathon, 3–4 December 2026.
-Each team receives a leader and follower arm. Hugging Face supplies GPU support.
-The final task, evaluation and tested integration are introduced at the event.
+Apple Picking with imec and Wageningen University & Research at the Benelux Robotics Hackathon, 3–4 December 2026. Learn from human demonstrations to pick apples from an artificial tree with a vacuum gripper while leaving pears and oranges in place. [Event description](https://luma.com/hdg4ktrb)
 
-## Start the pilot
+## Start here
+
+Open the [Apple Picking setup and first-run plan](docs/APPLE-PICKING.md). The operator console on the prepared Mac logs phases, vacuum feedback when available, evidence frames, apple deposits, disturbed distractors and cycle time. The event notes mode works without a Jetson.
+
+```bash
+./"Start Foundation.command" --event-notes
+```
+
+Open [the local console](http://127.0.0.1:8780). The hardware model, control interface and demonstration format need to come from the Apple Picking team. The project keeps the existing ElRobot setup available for practice below.
+
+## Earlier ElRobot rehearsal
 
 On the prepared Mac, double-click **Start Pilot.command**, then open
 **http://127.0.0.1:8765**. Preview the default pick-and-place plan, play a
@@ -21,7 +29,7 @@ The viewer now supports [local MCP control](simulation/MCP.md).
 [Jetson deployment preparation](deploy/README.md) keeps the Mac simulator,
 board-side Station/inference, and supplied training GPU separate.
 
-## First steps
+## Earlier ElRobot references
 
 1. Fill in the owners and task in [the team plan](docs/TEAM-PLAN.md).
 2. Resolve [the organizer questions](docs/ORGANIZER-QUESTIONS.txt).

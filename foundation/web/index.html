@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northstar Operator</title>
+  <link rel="stylesheet" href="/operator.css">
+  <script defer src="/operator.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>Apple Picking Operator</h1><p id="status" role="status">Connecting to the local console…</p></div>
+      <nav id="links" aria-label="Robot tools"></nav>
+    </header>
+    <div class="layout">
+      <section aria-labelledby="feedback-title">
+        <h2 id="feedback-title">Live feedback</h2>
+        <div class="toolbar"><select id="camera" aria-label="Camera" hidden></select><button id="snapshot">Capture frame</button></div>
+        <img id="image" alt="Latest selected backend frame" hidden>
+        <p id="frame-message" role="status"></p>
+        <details open><summary>State and connection</summary><pre id="feedback" tabindex="0">Waiting for feedback…</pre></details>
+      </section>
+      <section aria-labelledby="attempt-title">
+        <h2 id="attempt-title">Attempts</h2>
+        <form id="attempt">
+          <label>Attempt name<input name="label" maxlength="120" value="Single apple from the artificial tree" required></label>
+          <label class="check" id="record-option" hidden><input type="checkbox" name="record" checked> Record Station telemetry and video</label>
+          <button type="submit">Start attempt</button>
+        </form>
+        <label id="history-label" hidden>Open attempt<select id="history"></select></label>
+        <form id="event" hidden>
+          <label>Phase<input name="label" maxlength="120" placeholder="Identify, approach, seal, detach, carry or release"></label>
+          <label>Observation<textarea name="note" maxlength="3000" rows="3" placeholder="What happened? What would you change on the next attempt?"></textarea></label>
+          <label class="check"><input type="checkbox" name="capture"> Attach the current camera frame</label>
+          <details class="pick-result"><summary>Pick result</summary>
+            <label>Apple deposited<select name="apple"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+            <label>Pear or orange disturbed<select name="distractor"><option value="">Unknown</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+            <label>Cycle time in seconds<input name="seconds" type="number" min="0" step="0.1"></label>
+            <label>Failed phase<select name="failed_phase"><option value="">None recorded</option><option>perception</option><option>approach</option><option>seal</option><option>detach</option><option>carry</option><option>release</option></select></label>
+          </details>
+          <div class="toolbar"><button type="submit">Mark phase</button><select name="outcome" aria-label="Outcome"><option value="success">Success</option><option value="partial">Partial</option><option value="failed">Failed</option><option value="blocked">Blocked</option></select><button type="button" class="quiet" id="finish">Finish attempt</button></div>
+        </form>
+        <p id="event-message" role="status"></p>
+        <nav id="exports" aria-label="Attempt files"></nav>
+        <ol id="timeline" aria-label="Attempt timeline"></ol>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

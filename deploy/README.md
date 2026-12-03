@@ -1,5 +1,7 @@
 # Jetson deployment preparation
 
+For the current Apple Picking track, use the [Apple Picking setup](../docs/APPLE-PICKING.md). The Station and ElRobot steps below apply to the earlier Embodied preparation.
+
 ## Intended layout
 
 - **Mac:** MuJoCo, the rehearsal pilot, and the simulator-only MCP connection.

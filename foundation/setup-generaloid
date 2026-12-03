@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+mkdir -p vendor
+if [[ ! -d vendor/generaloid/.git ]]; then
+  git clone --no-checkout https://github.com/iambodha/Hacklab-Robotics-Hackathon-2.git vendor/generaloid
+fi
+git -C vendor/generaloid checkout --detach 65f9cf002dbe5b75d30f33ca1be3b8ffb129f3c8
+export UV_CACHE_DIR="$PWD/.cache/uv"
+cd vendor/generaloid
+uv sync --frozen --extra sim --python 3.12
+uv pip install --python .venv/bin/python 'av==19.0.2'

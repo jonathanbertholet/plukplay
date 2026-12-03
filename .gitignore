@@ -20,5 +20,6 @@ config/*.local.json
 config/*.local.env
 .codex/
 .cache/
+vendor/
 runs/*.local.json
 runs/results.jsonl

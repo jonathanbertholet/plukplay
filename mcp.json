@@ -5,6 +5,12 @@
       "command": "${PLUGIN_ROOT}/simulation/.venv/bin/python",
       "args": ["${PLUGIN_ROOT}/simulation/mcp_server.py"],
       "cwd": "${PLUGIN_ROOT}"
+    },
+    "northstar-operator": {
+      "type": "stdio",
+      "command": "${PLUGIN_ROOT}/simulation/.venv/bin/python",
+      "args": ["${PLUGIN_ROOT}/foundation/mcp_server.py"],
+      "cwd": "${PLUGIN_ROOT}"
     }
   }
 }

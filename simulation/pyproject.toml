@@ -3,4 +3,10 @@ name = "north-star-elrobot-simulation"
 version = "0.1.0"
 description = "Local MuJoCo scene for the NormaCore ElRobot follower"
 requires-python = ">=3.12,<3.13"
-dependencies = ["mujoco==4.1.0", "mcp>=1.26,<2", "pillow>=11"]
+dependencies = [
+    "mujoco==4.1.0",
+    "mcp>=1.26,<2",
+    "pillow>=11",
+    "fastapi>=0.143.2,<1",
+    "uvicorn>=0.54,<1",
+]
