@@ -1,0 +1,22 @@
+{
+  "task": "TBD after opening briefing",
+  "success_criteria": null,
+  "event_integration_confirmed": false,
+  "station_version": null,
+  "station_host": null,
+  "station_web_port": 8889,
+  "station_tcp_port": 8888,
+  "leader_bus_id": null,
+  "follower_bus_id": null,
+  "follower_degrees_of_freedom": 8,
+  "motor_order": null,
+  "state_dimension": null,
+  "action_dimension": null,
+  "units": null,
+  "camera_keys_and_ids": null,
+  "recording_fps": null,
+  "calibration_reference": null,
+  "dataset_format_and_adapter": null,
+  "gpu_provider": "Hugging Face (event-provided access pending)",
+  "gpu_training_command_reference": null
+}

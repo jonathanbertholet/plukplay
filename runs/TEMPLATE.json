@@ -1,0 +1,21 @@
+{
+  "run_id": "001",
+  "timestamp": null,
+  "operator": null,
+  "task": null,
+  "success_criteria": null,
+  "code_commit": null,
+  "config_reference": "config/event.local.json",
+  "calibration_reference": null,
+  "dataset_reference": null,
+  "checkpoint_reference": null,
+  "controller": null,
+  "initial_conditions": null,
+  "change_since_previous_run": null,
+  "result": "not_run",
+  "human_interventions": null,
+  "duration_seconds": null,
+  "failure_observed": null,
+  "video_reference": null,
+  "next_change": null
+}

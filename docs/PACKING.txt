@@ -1,0 +1,10 @@
+BRING
+[ ] Laptop and charger
+[ ] USB-C hub/adapters you already own, and working USB data cables
+[ ] Phone and charger
+[ ] ID for reception (requested in the organizer email)
+[ ] Hugging Face login/2FA access
+[ ] GitHub login/2FA access and teammates' GitHub usernames
+
+Hardware sets are provided. Confirm connectors and supplied power/camera
+equipment on site rather than buying parts based on assumptions.
