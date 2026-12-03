@@ -17,6 +17,10 @@ Double-click **Start MuJoCo.command** for a native ElRobot scene with eight join
 controls, coupled jaws, gravity, a table and an object. It starts paused.
 Press **P** to run physics. [Controls and model assumptions](simulation/README.md).
 
+The viewer now supports [local MCP control](simulation/MCP.md).
+[Jetson deployment preparation](deploy/README.md) keeps the Mac simulator,
+board-side Station/inference, and supplied training GPU separate.
+
 ## First steps
 
 1. Fill in the owners and task in [the team plan](docs/TEAM-PLAN.md).

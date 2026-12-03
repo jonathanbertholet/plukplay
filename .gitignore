@@ -17,5 +17,8 @@ logs/
 *.mov
 config/event.local.json
 config/*.local.json
+config/*.local.env
+.codex/
+.cache/
 runs/*.local.json
 runs/results.jsonl

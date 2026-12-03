@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "northstar-mujoco": {
+      "type": "stdio",
+      "command": "${PLUGIN_ROOT}/simulation/.venv/bin/python",
+      "args": ["${PLUGIN_ROOT}/simulation/mcp_server.py"],
+      "cwd": "${PLUGIN_ROOT}"
+    }
+  }
+}

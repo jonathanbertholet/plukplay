@@ -4,6 +4,10 @@ Native macOS MuJoCo 4.1 viewer with the ElRobot follower, a table, a free orange
 object and a green target zone. This is a standalone simulation; it has no
 Station connection and sends no physical robot commands.
 
+The viewer exposes [local simulator-only MCP tools](MCP.md). The connection was
+established by reading its paused state; joint moves, physics stepping, image
+capture and other mutating tools have not been exercised as separate tests.
+
 ## Open
 
 Double-click **Start MuJoCo.command** in the repository root. The viewer starts
