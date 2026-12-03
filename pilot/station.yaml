@@ -1,0 +1,4 @@
+# Pilot service: every physical driver is absent/disabled.
+drivers:
+  system-info: false
+inference: []

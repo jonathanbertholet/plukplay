@@ -16,5 +16,6 @@ logs/
 *.mp4
 *.mov
 config/event.local.json
+config/*.local.json
 runs/*.local.json
 runs/results.jsonl

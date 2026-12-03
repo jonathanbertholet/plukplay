@@ -4,6 +4,13 @@ ElRobot challenge at the Benelux Robotics Hackathon, 3–4 December 2026.
 Each team receives a leader and follower arm. Hugging Face supplies GPU support.
 The final task, evaluation and tested integration are introduced at the event.
 
+## Start the pilot
+
+On the prepared Mac, double-click **Start Pilot.command**, then open
+**http://127.0.0.1:8765**. Preview the default pick-and-place plan, play a
+schematic rehearsal and save trial notes. Hardware drivers are disabled.
+See [pilot instructions](pilot/README.md) for start/stop details and model limits.
+
 ## First steps
 
 1. Fill in the owners and task in [the team plan](docs/TEAM-PLAN.md).
