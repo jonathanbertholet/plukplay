@@ -1,0 +1,358 @@
+diff --git a/launch.py b/launch.py
+index b943814..b577ce7 100644
+--- a/launch.py
++++ b/launch.py
+@@ -114,6 +114,8 @@ def main() -> int:
+ 
+     bridge = None
+     if "--help" not in sys.argv[1:]:
++        if tree_profile := os.environ.get("LELAB_MECHARM_TREE_BOUNDARY"):
++            print(f"MechArm tree boundary profile: {tree_profile}", flush=True)
+         print(
+             "WARNING: MechArm270 keyboard recording is experimental and has "
+             "not been verified on hardware. A software stop is not a physical "
+diff --git a/lelab/lelab/record.py b/lelab/lelab/record.py
+index b37b265..0534fd7 100644
+--- a/lelab/lelab/record.py
++++ b/lelab/lelab/record.py
+@@ -628,13 +628,13 @@ def enqueue_mecharm_command(key: str, sent_at: float) -> None:
+         raise ValueError("Command queue is full; wait for the arm to catch up") from exc
+ 
+ 
+-def _sync_mecharm_control_mode(robot) -> bool:
++def _sync_mecharm_control_mode(robot, mode) -> bool:
+     """Release or enforce the servos to match the selected mode; True if changed."""
+     released = bool(getattr(robot, "servos_released", False))
+-    if _mecharm_control_mode == "hand" and not released:
++    if mode == "hand" and not released:
+         robot.release_servos()
+         return True
+-    if _mecharm_control_mode == "teleop" and released:
++    if mode == "teleop" and released:
+         robot.focus_servos()
+         return True
+     return False
+@@ -688,7 +688,10 @@ def mecharm_record_loop(*, robot, events, fps, control_time_s, single_task, data
+             else:
+                 try:
+                     if key in MECHARM_MODE_COMMANDS:
+-                        _mecharm_control_mode = MECHARM_MODE_COMMANDS[key]
++                        mode = MECHARM_MODE_COMMANDS[key]
++                        if _sync_mecharm_control_mode(robot, mode) and mode == "teleop":
++                            last_action = _measured_action(robot, observation)
++                        _mecharm_control_mode = mode
+                     elif key == "p":
+                         robot.set_pump(not bool(observation["pump"]))
+                         last_action["pump"] = float(robot.pump_commanded)
+@@ -706,9 +709,7 @@ def mecharm_record_loop(*, robot, events, fps, control_time_s, single_task, data
+                 except ValueError as exc:
+                     _mecharm_control_error = str(exc)
+                     logger.warning("MechArm command rejected: %s", exc)
+-        if _sync_mecharm_control_mode(robot) and _mecharm_control_mode == "teleop":
+-            # Servos re-enforced where the hand left the arm: continue from there.
+-            last_action = {**_measured_action(robot, observation)}
++        _sync_mecharm_control_mode(robot, _mecharm_control_mode)
+         if _mecharm_control_mode == "hand":
+             last_action = _measured_action(robot, observation)
+         if dataset is not None:
+diff --git a/lelab/lelab/rollout.py b/lelab/lelab/rollout.py
+index 20b0f27..f3af442 100644
+--- a/lelab/lelab/rollout.py
++++ b/lelab/lelab/rollout.py
+@@ -398,6 +398,13 @@ def handle_start_inference(request: InferenceRequest) -> dict[str, Any]:
+             }
+         if not request.follower_port.strip():
+             return {"success": False, "status_code": 400, "message": "MechArm serial port is required"}
++        from lerobot_robot_mecharm.tree_boundary import HOME_BLOCKED_MESSAGE, tree_boundary_enabled
++
++        try:
++            if request.home_before_start and tree_boundary_enabled():
++                return {"success": False, "status_code": 400, "message": HOME_BLOCKED_MESSAGE}
++        except ValueError as error:
++            return {"success": False, "status_code": 400, "message": str(error)}
+ 
+     # Mutex with teleop and recording: all three drive the same serial bus.
+     from . import record as _record, teleoperate as _teleoperate
+diff --git a/mecharm/lerobot_robot_mecharm/kinematics.py b/mecharm/lerobot_robot_mecharm/kinematics.py
+index 778435d..a7a9bcb 100644
+--- a/mecharm/lerobot_robot_mecharm/kinematics.py
++++ b/mecharm/lerobot_robot_mecharm/kinematics.py
+@@ -47,14 +47,21 @@ def _origin(xyz, rpy):
+ _ORIGINS = tuple(_origin(xyz, rpy) for xyz, rpy in _JOINT_ORIGINS)
+ 
+ 
+-def forward_kinematics(joints_deg):
+-    """Return the 4x4 base-to-flange transform (metres) for joint angles in degrees."""
++def joint_frames(joints_deg):
++    """Return the six base-to-link transforms in joint order."""
++    frames = []
+     transform = np.eye(4)
+     for origin, angle in zip(_ORIGINS, np.radians(joints_deg), strict=True):
+         c, s = np.cos(angle), np.sin(angle)
+         rotation = np.array([[c, -s, 0, 0], [s, c, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
+         transform = transform @ origin @ rotation
+-    return transform
++        frames.append(transform)
++    return np.stack(frames)
++
++
++def forward_kinematics(joints_deg):
++    """Return the 4x4 base-to-flange transform (metres) for joint angles in degrees."""
++    return joint_frames(joints_deg)[-1]
+ 
+ 
+ def _pose_error(transform, target_position, target_rotation, full_orientation=False):
+diff --git a/mecharm/lerobot_robot_mecharm/mecharm270.py b/mecharm/lerobot_robot_mecharm/mecharm270.py
+index a7be5c3..6f45873 100644
+--- a/mecharm/lerobot_robot_mecharm/mecharm270.py
++++ b/mecharm/lerobot_robot_mecharm/mecharm270.py
+@@ -27,6 +27,13 @@ from lerobot.cameras import make_cameras_from_configs
+ from lerobot.robots.robot import Robot
+ 
+ from .config import MechArm270Config
++from .tree_boundary import (
++    HOME_BLOCKED_MESSAGE,
++    PROFILE,
++    TreeBoundaryViolation,
++    require_tree_clearance,
++    tree_boundary_enabled,
++)
+ 
+ JOINT_KEYS = tuple(f"joint{index}.pos" for index in range(1, 7))
+ JOINT_LIMITS = (
+@@ -89,6 +96,7 @@ class MechArm270(Robot):
+         self._pump_key = "pump.pos" if config.policy_control else "pump"
+         self._last_write_time = 0.0
+         self._last_measured: tuple[float, list[float]] | None = None
++        self._tree_boundary_enabled = tree_boundary_enabled()
+ 
+     @cached_property
+     def action_features(self):
+@@ -150,7 +158,8 @@ class MechArm270(Robot):
+     @property
+     def _servo_speed(self):
+         scaled = round(self.config.speed * self._step_scale)
+-        return max(1, min(MAX_SERVO_SPEED, scaled))
++        speed_cap = 3 if self._tree_boundary_enabled else MAX_SERVO_SPEED
++        return max(1, min(speed_cap, scaled))
+ 
+     @property
+     def setpoint(self):
+@@ -171,6 +180,8 @@ class MechArm270(Robot):
+             raise RuntimeError("MechArm is already connected")
+         if not self.is_calibrated:
+             self.calibrate()
++        if self._tree_boundary_enabled and self.config.home_on_connect:
++            raise TreeBoundaryViolation(HOME_BLOCKED_MESSAGE)
+ 
+         from pymycobot import MechArm270 as Controller
+ 
+@@ -193,6 +204,9 @@ class MechArm270(Robot):
+                     "MechArm power is off or its status could not be read"
+                 )
+             self._setpoint = self._read_angles(controller)
++            self._check_measured_tree_position(self._setpoint)
++            if self._tree_boundary_enabled:
++                logger.info("MechArm tree boundary active (%s)", PROFILE)
+             if self.config.pump_enabled:
+                 self.set_pump(False)
+             if self.config.home_on_connect:
+@@ -266,6 +280,7 @@ class MechArm270(Robot):
+             if not self.is_connected:
+                 raise RuntimeError("MechArm is not connected")
+             angles = self._read_angles(self._controller)
++            self._check_measured_tree_position(angles)
+             self._last_measured = (time.monotonic(), angles)
+             observation = dict(zip(JOINT_KEYS, angles, strict=True))
+             if self.config.pump_enabled:
+@@ -293,6 +308,7 @@ class MechArm270(Robot):
+     def _check_tracking(self):
+         """Compare measured angles with the last setpoint before commanding more."""
+         measured = self._read_angles(self._controller)
++        self._check_measured_tree_position(measured)
+         deviation = [abs(m - s) for m, s in zip(measured, self._setpoint, strict=True)]
+         worst = max(range(len(deviation)), key=deviation.__getitem__)
+         if deviation[worst] <= TRACKING_TOLERANCE_DEG * max(1.0, self._step_scale):
+@@ -307,8 +323,22 @@ class MechArm270(Robot):
+             f"commanded={self._setpoint}, measured={measured}"
+         )
+ 
+-    def _write_angles(self, targets):
++    def _check_measured_tree_position(self, measured):
++        if self._tree_boundary_enabled and not self._servos_released:
++            try:
++                require_tree_clearance(measured)
++            except TreeBoundaryViolation as error:
++                self._stopped = True
++                self._controller.stop()
++                raise RuntimeError(
++                    "Measured arm pose entered the tree clearance margin. "
++                    "The arm was stopped. Inspect the station before resuming."
++                ) from error
++
++    def _write_angles(self, targets, *, measured=None):
+         """Send SEND_ANGLES once, without waiting for the reply firmware never sends."""
++        if self._tree_boundary_enabled:
++            require_tree_clearance(measured, self._setpoint, targets)
+         controller = self._controller
+         speed = self._servo_speed
+         if all(hasattr(controller, name) for name in ("_write", "_flatten", "_angle2int")):
+@@ -332,20 +362,22 @@ class MechArm270(Robot):
+         else:
+             controller.send_angles(list(targets), speed)
+ 
+-    def _command_joints(self, targets, *, tracking_checked=False):
++    def _command_joints(self, targets, *, measured=None):
+         """Validate, tracking-check and send absolute joint targets (degrees)."""
+         for key, target, (lower, upper) in zip(JOINT_KEYS, targets, JOINT_LIMITS, strict=True):
+             if not isinstance(target, Real) or not math.isfinite(target):
+                 raise ValueError(f"{key} must be a finite number")
+             if not lower <= target <= upper:
+                 raise ValueError(f"{key} is outside the configured joint limits")
+-        if not tracking_checked:
+-            self._check_tracking()
++        if measured is None:
++            measured = self._check_tracking()
+         targets = [float(target) for target in targets]
+         if targets == self._setpoint:
+             return
+         try:
+-            self._write_angles(targets)
++            self._write_angles(targets, measured=measured)
++        except TreeBoundaryViolation:
++            raise
+         except Exception:
+             self._stopped = True
+             try:
+@@ -416,6 +448,7 @@ class MechArm270(Robot):
+             else:
+                 measured = self._read_angles(self._controller)
+                 self._last_measured = (now, measured)
++            self._check_measured_tree_position(measured)
+             deviation = [abs(m - s) for m, s in zip(measured, self._setpoint, strict=True)]
+             worst = max(range(len(deviation)), key=deviation.__getitem__)
+             if deviation[worst] > POLICY_TRACKING_LIMIT_DEG:
+@@ -437,7 +470,12 @@ class MechArm270(Robot):
+             change = max(abs(t - s) for t, s in zip(targets, self._setpoint, strict=True))
+             due = now - self._last_write_time >= self.config.policy_command_interval_s
+             if due and change >= POLICY_DEADBAND_DEG:
+-                self._command_joints(targets, tracking_checked=True)
++                try:
++                    self._command_joints(targets, measured=measured)
++                except TreeBoundaryViolation:
++                    self._stopped = True
++                    self._controller.stop()
++                    raise
+                 self._last_write_time = now
+             if self.config.pump_enabled:
+                 level = values[self._pump_key]
+@@ -551,9 +589,12 @@ class MechArm270(Robot):
+         with self._serial_lock:
+             if self._controller is None:
+                 raise RuntimeError("MechArm is not connected")
++            if self._tree_boundary_enabled:
++                require_tree_clearance(self._read_angles(self._controller))
+             self._controller.focus_all_servos()
+             self._setpoint = self._read_angles(self._controller)
+             self._servos_released = False
++            self._check_measured_tree_position(self._setpoint)
+ 
+     def set_pump(self, enabled: bool):
+         """Command the course suction pump; output state cannot be read back."""
+diff --git a/mecharm/lerobot_robot_mecharm/tree_boundary.py b/mecharm/lerobot_robot_mecharm/tree_boundary.py
+new file mode 100644
+index 0000000..85d7b4e
+--- /dev/null
++++ b/mecharm/lerobot_robot_mecharm/tree_boundary.py
+@@ -0,0 +1,91 @@
++"""Software motion limit for Northstar's fixed MechArm270 tree station."""
++
++import os
++from itertools import product
++
++import numpy as np
++
++from .kinematics import _origin, joint_frames
++
++PROFILE = "northstar-20261203"
++PROFILE_ENV = "LELAB_MECHARM_TREE_BOUNDARY"
++HOME_BLOCKED_MESSAGE = (
++    "The all-zero home pose crosses the tree boundary. Turn off Move to home "
++    "before starting and begin from a clear pose."
++)
++
++# Fit to the 24 suction-cup positions from clean-set-test_20261203_152304,
++# using the URDF pump-head mount and the twin's 79.24 mm cup offset.
++# The normal points toward the base. Keep the arm ahead of the magnet faces,
++# including a provisional allowance for fit error, tracking and model error.
++_NORMAL = np.array([-0.87893484, -0.47692740, -0.00371558])
++_MAGNET_PLANE_M = -0.163100258
++_CLEARANCE_M = 0.015
++
++
++class TreeBoundaryViolation(ValueError):
++    """An arm pose or command would enter the tree's keep-out half-space."""
++
++
++def tree_boundary_enabled():
++    profile = os.environ.get(PROFILE_ENV, "")
++    if profile not in ("", PROFILE):
++        raise ValueError(f"{PROFILE_ENV} must be empty or {PROFILE}")
++    return profile == PROFILE
++
++
++def _box_corners(lower_mm, upper_mm):
++    return np.array(list(product(*zip(lower_mm, upper_mm, strict=True)))) / 1000
++
++
++# Link-local bounds, rounded outward to millimetres from the MechArm270 M5
++# URDF's visual meshes (with mesh scale, scene transforms and visual origins).
++_LINK_CORNERS = tuple(
++    _box_corners(lower, upper)
++    for lower, upper in (
++        ((-46, -43, -30), (45, 48, 62)),
++        ((-43, -121, -45), (25, 25, 48)),
++        ((-43, -26, -35), (68, 25, 38)),
++        ((-35, -22, -51), (30, 20, 21)),
++        ((-34, -24, -24), (52, 24, 25)),
++        ((-21, -20, -13), (19, 21, 5)),
++    )
++)
++_PUMP_MOUNT = _origin((0, 0, 0.014), (1.5708, 0, -0.785))
++_PUMP_CORNERS = np.concatenate((
++    _box_corners((-13, -8, -15), (13, 55, 13)),
++    _box_corners((-8, 51, -8), (8, 80, 8)),
++)) @ _PUMP_MOUNT[:3, :3].T + _PUMP_MOUNT[:3, 3]
++_BODY_CORNERS = (*_LINK_CORNERS[:-1], np.concatenate((_LINK_CORNERS[-1], _PUMP_CORNERS)))
++
++
++def require_tree_clearance(*joint_poses_deg):
++    """Reject if any link can enter the keep-out region across these joint ranges.
++
++    The measured pose, previous target and new target define an interval per
++    joint. Using the whole interval allows joints to advance at different rates.
++    """
++    poses = np.asarray(joint_poses_deg, dtype=float)
++    if poses.ndim != 2 or poses.shape[1] != 6 or not np.isfinite(poses).all():
++        raise TreeBoundaryViolation("Tree boundary requires six finite joint angles")
++    lower, upper = poses.min(axis=0), poses.max(axis=0)
++    frames = joint_frames((lower + upper) / 2)
++    half_width = np.radians((upper - lower) / 2)
++    origins = frames[:, :3, 3]
++    axes = frames[:, :3, 2]
++
++    # Bound the projection at the interval midpoint using the first derivative
++    # and a Taylor remainder. Each link offset is rotated by its upstream joints;
++    # its second derivative is bounded by its length times their summed angle
++    # changes squared. This covers the space between poses without path sampling.
++    angle_span_squared = np.cumsum(half_width) ** 2
++    segment_lengths = np.linalg.norm(np.diff(origins, axis=0), axis=1)
++    upstream = np.r_[0.0, np.cumsum(segment_lengths * angle_span_squared[:-1])]
++    for i, (frame, corners) in enumerate(zip(frames, _BODY_CORNERS, strict=True)):
++        points = corners @ frame[:3, :3].T + origins[i]
++        slopes = np.cross(axes[:i + 1, None, :], points - origins[:i + 1, None, :]) @ _NORMAL
++        linear = np.abs(slopes).T @ half_width[:i + 1]
++        remainder = (upstream[i] + np.linalg.norm(corners, axis=1) * angle_span_squared[i]) / 2
++        if np.any(points @ _NORMAL - linear - remainder <= _MAGNET_PLANE_M + _CLEARANCE_M):
++            part = f"link {i + 1}" if i < 5 else "wrist or suction tool"
++            raise TreeBoundaryViolation(f"Tree boundary blocked motion near {part}")
