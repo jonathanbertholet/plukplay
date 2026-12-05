@@ -6,11 +6,12 @@ Plukplay brings together the source, experiments, and engineering history of our
 
 | Topic | What you’ll find |
 | --- | --- |
+| [Experiments](experiments/README.md) | The SAM and RGB methods, magnet coordinates, scripted twin, SmolVLA, and ACT variants, with outcomes and evidence for each. |
 | [Project timeline](CHANGELOG.md) | The challenge pivot, LeLab MCP integration, how the twin was built, the experiments we ran, and what changed after failures. |
 | [Digital twin and simulation](docs/digital-twin/README.md) | How station photos and camera footage became a MuJoCo model, how we improved suction and movement, and the dashboard evidence for 840 attempts. |
 | [Models and physical runs](docs/lelab-runs/README.md) | Checkpoints loaded into LeLab, model revisions, event extracts, failures, and physical control-loop and motion evidence. |
 | [Station and workflows](docs/apple-picking/README.md) | Hardware, camera and board setup, operator workflow, demonstrations, training, and handoff. |
-| [Approaches and source provenance](docs/README.md) | A guide by engineering topic and approach, with entry points for the scripted teacher, direct ACT, SmolVLA, and waypoint ACT. |
+| [Project guide and source provenance](docs/README.md) | Navigation by engineering topic, with links to the source inventory and release history. |
 
 The frozen controller completed **270/270 MuJoCo confirmation cases with 382 deposits**, within a broader history of **840 attempts and 63 failures**. The physical recordings show **10 hand-guided apple deposits**. The Mac LeLab logs record ACT and SmolVLA control loops and an encoder-confirmed M6 step. The operator reported a high hands-off success rate for three-location ACT. The saved logs leave the exact physical success rate unquantified. [Three-location ACT runs](docs/lelab-runs/three-location-act.md) [Simulation evidence](docs/digital-twin/README.md) · [Physical video evidence](docs/lelab-runs/physical-evidence.md) · [LeLab run records](docs/lelab-runs/README.md)
 
@@ -20,7 +21,7 @@ The frozen controller completed **270/270 MuJoCo confirmation cases with 382 dep
 | --- | --- |
 | [`station/`](station/README.md) | Customized LeLab, the MechArm adapter, physical station MCP, and the [organizer revision and guard patch](station/UPSTREAM.md). |
 | [`simulation/`](simulation/) | The ElRobot rehearsal scene and MCP, with the shared MechArm twin runtime under [`simulation/mecharm/`](simulation/mecharm/). |
-| [`experiments/`](experiments/) | The shared front-pick and waypoint ACT policy source. |
+| [`experiments/`](experiments/README.md) | The experiment catalogue and shared front-pick and waypoint ACT policy source. |
 | [`tools/`](tools/) | [Launchers](tools/launchers/), the [operator console](tools/foundation/), the [ElRobot pilot](tools/pilot/README.md), and [Jetson setup](tools/jetson/README.md). |
 | [`config/`](config/) | Example configuration for the original event workflow. |
 

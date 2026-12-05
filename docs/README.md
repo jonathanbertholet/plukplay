@@ -16,6 +16,8 @@ Browse the sections below by engineering topic or approach. The [changelog](../C
 
 ## By approach
 
+The [experiments catalogue](../experiments/README.md) describes the methods, outcomes, and evidence for each approach, including SAM, magnet coordinates, scripted simulation, ACT and SmolVLA.
+
 | Approach | What to look for |
 | --- | --- |
 | ElRobot and NormaCore rehearsal | Early model preview, waypoint checks, disabled-hardware runs, and the original station environment. [Rehearsal pilot](../tools/pilot/README.md) · [Early timeline](../CHANGELOG.md#initial-context-and-elrobot-preparation) |
