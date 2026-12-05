@@ -1,0 +1,56 @@
+{
+  "status": "sample_review_only_not_approved_for_full_processing",
+  "full_dataset_started": false,
+  "people_policy": "remove arms/hands/people; reject occluded task geometry rather than inpaint it",
+  "samples": [
+    {
+      "frame": "ep-00-frame-0000",
+      "status": "candidate",
+      "note": "No large hand across the board. Inspect the cup and fruit edges.",
+      "replaced_fraction": 0.6053940057754517,
+      "seconds": 0.25005799997597933
+    },
+    {
+      "frame": "ep-00-frame-0150",
+      "status": "occlusion_review",
+      "note": "The large operating hand overlaps the tool area. Removing it cannot reveal hidden source pixels.",
+      "replaced_fraction": 0.6358413696289062,
+      "seconds": 0.23749125000904314
+    },
+    {
+      "frame": "ep-06-frame-0000",
+      "status": "reject_occluded",
+      "note": "A large hand covers the board and fruit. Exclude this frame rather than invent the hidden task scene.",
+      "replaced_fraction": 0.7480932474136353,
+      "seconds": 0.2231648749730084
+    },
+    {
+      "frame": "ep-12-frame-0000",
+      "status": "occlusion_review",
+      "note": "Fingers touch and partly cover the tool body. Inspect the exposed tool silhouette before accepting.",
+      "replaced_fraction": 0.5846072435379028,
+      "seconds": 0.4614830409991555
+    },
+    {
+      "frame": "ep-19-frame-0000",
+      "status": "occlusion_review",
+      "note": "Fingers hold the rear of the tool. No hidden geometry has been reconstructed.",
+      "replaced_fraction": 0.6174821853637695,
+      "seconds": 0.31120820800424553
+    },
+    {
+      "frame": "ep-19-frame-0786",
+      "status": "candidate",
+      "note": "Empty board. The supporting arms and hands should disappear outside the board and hardware.",
+      "replaced_fraction": 0.6169769763946533,
+      "seconds": 0.18989279100787826
+    }
+  ],
+  "manual_sample_annotations": true,
+  "manual_notes": [
+    "Clear sample frames 0/0 and 19/786 now remove the visible people and supporting forearms.",
+    "Tool and tube annotations are specific to these six source frames.",
+    "Frames with task occlusion remain rejected or require further review.",
+    "Small cutout-edge imperfections remain; temporal consistency has not been evaluated."
+  ]
+}

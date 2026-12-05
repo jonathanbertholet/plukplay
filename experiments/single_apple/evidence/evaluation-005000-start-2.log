@@ -1,0 +1,9 @@
+Loading weights from local directory
+5000 upper_original_empty False False
+5000 upper_original_prefilled False False
+5000 upper_swapped_empty False False
+5000 upper_swapped_prefilled False False
+5000 lower_original_empty False False
+5000 lower_original_prefilled False False
+5000 lower_swapped_empty True True
+5000 lower_swapped_prefilled False False

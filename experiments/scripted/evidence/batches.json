@@ -1,0 +1,151 @@
+[
+  {
+    "batch_seed": 41,
+    "episodes": 28,
+    "passed": 18,
+    "deposits": 40,
+    "max_distractor_motion_mm": 2.539,
+    "run": "20261203-175133-933262",
+    "original_summary": "data/mecharm_twin/batches/20261203-175133-933262/summary.json"
+  },
+  {
+    "batch_seed": 41,
+    "episodes": 28,
+    "passed": 0,
+    "deposits": 22,
+    "max_distractor_motion_mm": 0.906,
+    "run": "20261203-175818-679549",
+    "original_summary": "data/mecharm_twin/batches/20261203-175818-679549/summary.json"
+  },
+  {
+    "batch_seed": 41,
+    "episodes": 28,
+    "passed": 16,
+    "deposits": 38,
+    "max_distractor_motion_mm": 4.346,
+    "run": "20261203-175915-580145",
+    "original_summary": "data/mecharm_twin/batches/20261203-175915-580145/summary.json"
+  },
+  {
+    "batch_seed": 41,
+    "episodes": 28,
+    "passed": 21,
+    "deposits": 44,
+    "max_distractor_motion_mm": 3.824,
+    "run": "20261203-180217-982020",
+    "original_summary": "data/mecharm_twin/batches/20261203-180217-982020/summary.json"
+  },
+  {
+    "batch_seed": 41,
+    "episodes": 28,
+    "passed": 1,
+    "deposits": 5,
+    "max_distractor_motion_mm": 0.761,
+    "apple_mount_pairs": 28,
+    "wrong_picks": 0,
+    "max_degrees_from_front": {
+      "cup_axis": 19.955353900125157,
+      "front_surface": 21.45468541101406,
+      "approach_travel": 18.75993539639745
+    },
+    "run": "20261203-180309-617722",
+    "original_summary": "data/mecharm_twin/batches/20261203-180309-617722/summary.json"
+  },
+  {
+    "batch_seed": 41,
+    "episodes": 28,
+    "passed": 28,
+    "deposits": 56,
+    "max_distractor_motion_mm": 0.761,
+    "apple_mount_pairs": 28,
+    "wrong_picks": 0,
+    "max_degrees_from_front": {
+      "cup_axis": 19.955354357094382,
+      "front_surface": 21.45468541101406,
+      "approach_travel": 18.76021077166294
+    },
+    "run": "20261203-180422-269262",
+    "original_summary": "data/mecharm_twin/batches/20261203-180422-269262/summary.json"
+  },
+  {
+    "batch_seed": 731,
+    "episodes": 112,
+    "passed": 110,
+    "deposits": 222,
+    "max_distractor_motion_mm": 1.69,
+    "apple_mount_pairs": 28,
+    "wrong_picks": 0,
+    "max_degrees_from_front": {
+      "cup_axis": 19.955354357094606,
+      "front_surface": 21.454685412291308,
+      "approach_travel": 18.760210771663633
+    },
+    "run": "20261203-180605-613576",
+    "original_summary": "data/mecharm_twin/batches/20261203-180605-613576/summary.json"
+  },
+  {
+    "batch_seed": 731,
+    "episodes": 112,
+    "passed": 112,
+    "deposits": 224,
+    "max_distractor_motion_mm": 1.69,
+    "apple_mount_pairs": 28,
+    "wrong_picks": 0,
+    "max_degrees_from_front": {
+      "cup_axis": 19.955354357094606,
+      "front_surface": 21.454685412291308,
+      "approach_travel": 18.760210771663633
+    },
+    "run": "20261203-181039-022788",
+    "original_summary": "data/mecharm_twin/batches/20261203-181039-022788/summary.json"
+  },
+  {
+    "batch_seed": 1619,
+    "episodes": 420,
+    "passed": 420,
+    "deposits": 840,
+    "max_distractor_motion_mm": 1.69,
+    "apple_mount_pairs": 28,
+    "wrong_picks": 0,
+    "max_degrees_from_front": {
+      "cup_axis": 19.955354357094606,
+      "front_surface": 21.45468541376626,
+      "approach_travel": 18.76021077166294
+    },
+    "run": "20261203-181155-977269",
+    "original_summary": "data/mecharm_twin/batches/20261203-181155-977269/summary.json"
+  },
+  {
+    "batch_seed": 41,
+    "episodes": 28,
+    "passed": 28,
+    "deposits": 56,
+    "max_distractor_motion_mm": 0.761,
+    "apple_mount_pairs": 28,
+    "wrong_picks": 0,
+    "max_degrees_from_front": {
+      "cup_axis": 19.955354357094382,
+      "front_surface": 21.45468541101406,
+      "approach_travel": 18.76021077166294
+    },
+    "run": "20261203-181219-861598",
+    "original_summary": "data/mecharm_twin/batches/20261203-181219-861598/summary.json"
+  },
+  {
+    "control": "adapter",
+    "batch_seed": 41,
+    "episodes": 28,
+    "passed": 28,
+    "deposits": 56,
+    "max_distractor_motion_mm": 0.761,
+    "apple_mount_pairs": 28,
+    "wrong_picks": 0,
+    "max_degrees_from_front": {
+      "cup_axis": 19.97581915430819,
+      "front_surface": 21.18974752148044,
+      "approach_travel": 19.114377702187923
+    },
+    "run": "20261203-203828-396729",
+    "original_summary": "data/mecharm_twin/batches/20261203-203828-396729/summary.json"
+  }
+]

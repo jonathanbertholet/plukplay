@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Front-pick experiment · Northstar</title>
+<style>
+:root{color-scheme:light;--bg:#f4f3eb;--paper:#fffef8;--ink:#172a23;--dim:#56685e;--line:#cbd2c6;--green:#136749;--orange:#a84b21;--mono:"IBM Plex Mono",ui-monospace,monospace;font:15px/1.45 "Inter","Helvetica Neue",sans-serif}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}main{max-width:1260px;margin:auto;padding:30px clamp(16px,4vw,60px) 50px}header,.row,.legend,.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}header{border-bottom:1px solid var(--ink);padding-bottom:12px}.brand{font-weight:780;letter-spacing:-.03em}.live{font:12px var(--mono);color:var(--dim)}.dot{display:inline-block;width:8px;height:8px;background:var(--green);border-radius:100%;margin-right:8px}h1{font-size:clamp(36px,6vw,67px);line-height:1.04;letter-spacing:-.065em;margin:28px 0 6px}h2{font-size:22px;letter-spacing:-.04em;margin:0}p{margin:4px 0 15px;color:var(--dim)}.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:26px 0;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:9px;overflow:hidden}.metric{background:var(--paper);padding:16px}.metric b{display:block;font:600 clamp(21px,3vw,34px)/1.25 var(--mono);letter-spacing:-.08em}.metric span,.caption,.meta,small{color:var(--dim);font-size:13px}.panes{display:grid;grid-template-columns:1fr 1fr;gap:18px}.box{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:20px;min-width:0}.box+.box.full,.full{margin-top:18px}.panes .box{margin:0}.armhead{display:flex;justify-content:space-between;margin:16px 0 5px;align-items:baseline}.armhead strong{font-size:15px}.num{font-family:var(--mono);font-variant-numeric:tabular-nums}.track{height:6px;border-radius:4px;background:#e2e6df;overflow:hidden}.fill{height:100%;transition:width .5s;background:var(--green)}.real{background:var(--orange)}.meta{margin:5px 0}.legend{justify-content:flex-start;font-size:12px;color:var(--dim);margin-top:13px}.key{width:12px;height:3px;display:inline-block;vertical-align:middle;margin-right:4px}.chart{width:100%;height:145px;display:block;margin-top:8px}.video{width:100%;border-radius:6px;max-height:313px;background:#14251e;display:block;aspect-ratio:4/3;margin:10px 0}.filters{display:flex;gap:8px;align-items:center;flex-wrap:wrap}select{font:inherit;font-size:13px;padding:6px;max-width:100%;border-radius:4px;border:1px solid var(--line);background:white;color:var(--ink)}label{font-size:13px;color:var(--dim)}.overflow{overflow:auto;max-height:330px;margin-top:12px}table{width:100%;border-collapse:collapse;white-space:nowrap}td,th{text-align:left;padding:8px 10px 8px 0;border-bottom:1px solid #e3e7df;font-size:13px}th{position:sticky;top:0;background:var(--paper);color:var(--dim);font-size:12px;font-weight:600}a,button{color:var(--green);text-underline-offset:3px}button{border:0;background:none;text-decoration:underline;cursor:pointer;font:inherit;padding:0}.actions{justify-content:flex-start;font-size:13px;margin:12px 0 0}.notes{font-size:14px;margin:24px 0 0}.notes p{margin:5px 0}.empty{padding:10px 0}.warn{color:var(--orange)}@media(max-width:780px){.panes{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}.box{padding:15px}main{padding-top:16px}.video{max-height:380px}}
+</style></head>
+<body><main><header><span class="brand">Northstar / Robot learning</span><span class="live" id="live" role="status">Connecting…</span></header>
+<h1>Front-pick experiment</h1><p>MechArm270 digital twin · ACT fine-tuning</p>
+<section class="box full" id="success-briefing">
+  <div class="row"><h2 style="font-size:clamp(24px,3vw,38px);color:var(--green)">777 successful runs in the digital twin</h2><a href="/briefing/apple-picking-success.pdf">Open one-page briefing (PDF)</a></div>
+  <p><strong>92.5% success across 840 runs.</strong> The December 4 four-stage MuJoCo reliability campaign recorded 63 failures across development, calibration and confirmation.</p>
+  <p>The final controller passed all 270 confirmation runs and deposited 382 apples.</p>
+  <div class="overflow"><img src="/briefing/apple-picking-success.svg" style="display:block;width:100%;min-width:500px;max-width:820px;height:auto" alt="ACT run pass rates, in time order. Nominal station 57/57, shifted baskets 40/62, calibrated station 62/62. With modeled joint play, development passed 43/49, then 48/49 and 49/49 on repeats. The wider confirmations passed 257/270 and 270/270."></div>
+  <p class="meta">Times show batch starts in Brussels. Each bar gives the share of ACT runs that passed, pooled across the four stages in that sweep. Targeted diagnostic runs appear in the <a href="#reliability">attempt ledger</a>.</p>
+</section>
+<section class="box full" id="recordedStart" hidden><h2>Recorded-start controllers</h2>
+  <p id="recordedStartPose"></p><div class="actions" id="recordedReleases"></div>
+</section>
+<section class="box full" id="reliability"><h2>Four-stage reliability</h2><p id="reliabilityProgress"></p>
+  <div class="actions" id="reliabilityReleases"></div>
+  <div class="overflow"><table><thead><tr><th>Session</th><th>Campaign</th><th>Stage 1</th><th>Stage 2</th><th>Stage 3</th><th>Stage 4</th><th>Containing M2</th><th>Scheduled</th></tr></thead><tbody id="campaignRows"></tbody></table></div>
+  <details><summary>Every attempt and replay</summary><label>Show <select id="reliabilityFilter"><option value="all">All attempts</option><option value="m2">Layouts containing M2</option><option value="failed">Failed attempts</option></select></label>
+  <div class="overflow"><table><thead><tr><th>Campaign</th><th>Attempt</th><th>Stage</th><th>Targets</th><th>Seed</th><th>J1 play</th><th>Station</th><th>Reset range</th><th>Outcome</th><th>Deposits</th><th>30 / 15 mm approach</th><th>Rim load</th><th>Settled</th><th>Replay</th></tr></thead><tbody id="reliabilityRows"></tbody></table></div></details>
+</section>
+<section class="box full" id="stage4">
+  <h2>Stage 4 · Sequential harvest</h2><p id="stage4Progress"></p>
+  <p>Physical transfer · The December 3 bare-magnet recordings put M6 75.1 mm and M2 106.6 mm from their modeled post tips. A rigid fit across eight mounts leaves 5.2 mm RMS error. Physical pick qualification is pending.</p>
+  <details id="deviceConditions"><summary>M6 and M2 under simulated device conditions</summary>
+    <div class="overflow"><table><thead><tr><th>Session</th><th>Seed</th><th>J1 play</th><th>Controller</th><th>Feedback</th><th>Outcome</th><th>Deposits</th><th>Replay</th></tr></thead><tbody id="deviceRows"></tbody></table></div>
+  </details>
+  <div class="overflow"><table><thead><tr><th>Session</th><th>Layout</th><th>Outcome</th><th>30 / 15 mm approach</th><th>Rim load</th><th>Time settled</th><th>Replay</th></tr></thead><tbody id="stage4Rows"></tbody></table></div>
+</section>
+<section class="box full" id="stage3">
+  <h2>Stage 3 · One apple among distractors</h2><p id="stage3Progress"></p>
+  <div class="overflow"><table><thead><tr><th>Session</th><th>Layout</th><th>Outcome</th><th>30 / 15 mm approach</th><th>Rim load</th><th>Time settled</th><th>Replay</th></tr></thead><tbody id="stage3Rows"></tbody></table></div>
+</section>
+<section class="box full" id="stage2">
+  <h2>Stage 2 · One apple across eight mounts</h2>
+  <p id="stage2Progress"></p>
+  <div class="overflow"><table><thead><tr><th>Session</th><th>Attempt</th><th>Outcome or current phase</th><th>30 / 15 mm approach</th><th>Rim load</th><th>Time settled</th><th>Replay</th></tr></thead><tbody id="stage2Rows"></tbody></table></div>
+</section>
+<section class="box full" id="stage1"><h2>Stage 1 · Fixed M6 pick</h2><p id="stage1Progress"></p><div class="overflow"><table><thead><tr><th>Session</th><th>Attempt</th><th>Outcome or current phase</th><th>30 / 15 mm approach</th><th>Rim load</th><th>Time settled</th><th>Replay</th></tr></thead><tbody id="stage1Rows"></tbody></table></div></section>
+<section class="box full"><h2>Two-apple harvests</h2><p id="orchardProgress"></p><div class="overflow"><table><thead><tr><th>Layout</th><th>Suite</th><th>Pick order</th><th>Outcome</th><th>Settled apples</th><th>Neighbor motion</th><th>Verified suction</th><th>Replay</th></tr></thead><tbody id="orchardRows"></tbody></table></div></section>
+<section class="box full" aria-live="polite"><div class="row"><h2>Front-pick corrections</h2><label>Pump schedule <select id="pumpFilter"><option value="active">On until basket drop</option><option value="historical">Previous schedule</option></select></label></div><p id="correctionStatus"></p><div id="correctionCounts" class="num"></div><div id="correctionSuite" class="meta"></div><details><summary>Why the earlier ACT stopped</summary><p id="stallEvidence" class="meta"></p></details><div class="overflow"><table><thead><tr><th>Learned policy attempt</th><th>Split</th><th>Target</th><th>Outcome</th><th>Basket</th><th>Pump transitions</th><th>Replay</th></tr></thead><tbody id="correctionRows"></tbody></table></div></section>
+<div class="metrics" id="metrics"></div>
+<div class="panes"><section class="box"><h2>Training</h2><div id="training"></div>
+<div class="legend"><span><i class="key real"></i>Real only</span><span><i class="key" style="background:var(--green)"></i>Real + twin</span><span>Minibatch loss</span></div>
+<canvas id="chart" class="chart" aria-label="Minibatch training loss by optimizer step"></canvas></section>
+<section class="box" id="footage"><div class="row"><h2>Footage</h2><label>Show <select id="kind"><option value="demos">Teacher demos</option><option value="trials">ACT rollouts</option></select></label></div>
+<label for="clip">Recording</label> <select id="clip"></select><video class="video" id="player" controls preload="none" playsinline></video><span id="vcap" class="caption"></span></section></div>
+<section class="box full"><div class="row"><h2>Twin evaluation</h2><div class="filters"><label>Split <select id="split"><option value="">All</option><option value="validation">Validation</option><option value="test">Final test</option></select></label><label>Policy <select id="arm"><option value="">Both</option><option value="real_only">Real only</option><option value="mixed">Real + twin</option></select></label></div></div><div id="final"></div>
+<div class="overflow"><table><thead><tr><th>Split</th><th>Policy</th><th>Step</th><th>Seed / target</th><th>Outcome</th><th>Apples in basket</th><th>Closest to first apple</th><th>Replay</th></tr></thead><tbody id="results"></tbody></table></div></section>
+<section class="notes"><h2>Experiment record</h2><p id="history"></p><p id="audit"></p><div class="actions" id="downloads"></div></section></main>
+<script>
+const $=id=>document.getElementById(id), num=v=>v.toLocaleString(), nameFor=v=>v==="mixed"?"Real + twin":"Real only";
+let data,videoUrl="",available=[];
+function metric(v,l){return '<div class="metric"><b>'+v+'</b><span>'+l+'</span></div>'}
+function renderSingleAppleAttempts(table, sessions){
+ table.replaceChildren();
+ for(const session of sessions) for(const attempt of session.attempts){
+   const row=table.insertRow(), angles=attempt.angles_deg||[], seals=attempt.seals||[];
+   const label=attempt.seed?[attempt.seed,attempt.mount].join(" · "):attempt.mount?[attempt.mount,attempt.actor].join(" · "):attempt.actor;
+   const offset=session.max_reset_offset_deg;
+   const profile=attempt.basket_profile||session.basket_profile;
+   const cameraOffset=attempt.camera_height_offset_mm??session.camera_height_offset_mm;
+   const batch=session.batch+(session.fresh?" · Fresh layouts":"")+(offset>0?" · ±"+offset+"° reset":"")+
+     (profile?" · Basket "+profile:"")+(cameraOffset==null?"":" · Camera "+(cameraOffset>0?"+":"")+cameraOffset+" mm");
+   for(const v of [batch,label,attempt.status,angles.map(a=>[a.approach_30mm,a.approach_15mm].map(v=>v==null?"—":v.toFixed(2)+"°").join(" / ")).join(" · ")||"—",
+       seals.map(s=>Math.round(s.duration_s*1000)+" ms · "+s.min_force_n.toFixed(2)+" N · "+s.min_loaded_segments+" segments").join(" · ")||"—",
+       attempt.settled_seconds==null?"—":attempt.settled_seconds.toFixed(2)+" s"])row.insertCell().textContent=v;
+   const basketOffsets=attempt.basket_offsets_mm||session.basket_offsets_mm;
+   if(basketOffsets)row.cells[0].title=Object.entries(basketOffsets).map(([name,xyz])=>name+" ("+xyz.join(", ")+") mm").join(" · ");
+   const cell=row.insertCell();
+   for(const [file,title] of [["rollout.mp4","Standing camera"],["cup-contact.mp4","Cup close-up"]]) if(attempt[file]){
+     const link=document.createElement("a");link.href=attempt[file];link.textContent=title;if(cell.childNodes.length)cell.append(" · ");cell.append(link);
+   }
+ }
+}
+function render(){
+ const d=data, val=d.trials.filter(r=>r.split==="validation").length, test=d.trials.filter(r=>r.split==="test").length;
+ $("metrics").innerHTML=metric(d.demos.length+" / 16","Verified simulated picks")+metric(d.real_train,"Physical training clips")+metric(val+" / 24","Validation rollouts")+metric(test+" / 16","Final test rollouts");
+ $("training").innerHTML=Object.entries(d.arms).map(([k,a])=>{
+ const fresh=a.time&&Date.now()/1000-a.time<240;
+ const status=a.checkpoints.includes(5000)?"Complete":a.step?(fresh?"Training":"Last recorded update"):"Waiting";
+ return '<div class="armhead"><strong>'+nameFor(k)+'</strong><span class="num">'+num(a.step)+' / 5,000</span></div><div class="track"><div class="fill '+(k==="real_only"?"real":"")+'" style="width:'+a.step/50+'%"></div></div><div class="meta">'+status+' · '+a.checkpoints.length+' of 3 checkpoints saved</div>'}).join("");
+ $("history").textContent=d.recovered+" physical approach clips recovered. Scripted teacher benchmark: "+d.expert_passed+" of "+d.expert_layouts+" layouts completed, "+d.expert_apples+" apples deposited.";
+ $("audit").textContent=num(d.demos.reduce((v,r)=>v+r.frames,0))+" synchronized 30 Hz frames exported. "+d.audit_count+" simulated picks independently replayed from their saved commands.";
+ $("downloads").innerHTML=(d.demo_manifest?'<a href="/demos/manifest.json">Demo manifest</a>':'')+(d.comparison?'<a href="/comparison.json">Full comparison</a>':'');
+ const w=d.comparison?.corrective_work||{}, active=$("pumpFilter").value==="active";
+ const campaigns=Object.values(w.reliability||{}).sort((a,b)=>b.batch.localeCompare(a.batch));
+ const calibrated=Object.values(w.starttrial1_releases||{}).sort((a,b)=>a.stage-b.stage);
+ $("recordedStart").hidden=!calibrated.length;
+ if(calibrated.length){
+   const attempts=campaigns.flatMap(c=>c.attempts).filter(a=>a.starttrial1&&a.status!=="queued");
+   $("recordedStartPose").textContent="Mean of ten first frames · J1–J6 "+calibrated[0].nominal_joints_deg.join("°, ")+"° · pump off · "+attempts.length+" simulation attempts";
+   const links=$("recordedReleases");links.replaceChildren();
+   for(const release of calibrated){const link=document.createElement("a");link.href=release.url+"/tree/"+release.revision;link.textContent="Stage "+release.stage;links.append(link);}
+ }
+ const records=$("reliabilityRows"), batches=$("campaignRows");records.replaceChildren();batches.replaceChildren();
+ const completed=campaigns.flatMap(c=>c.attempts).filter(a=>a.status!=="queued");
+ $("reliabilityProgress").textContent=completed.length+" finished · "+completed.filter(a=>a.success).length+" passed · "+completed.filter(a=>!a.success).length+" failed. Results below show passes / finished runs.";
+ const releases=$("reliabilityReleases");releases.replaceChildren();
+ for(const stage of [1,2,3,4]){
+   const release=w.stage_releases?.["stage"+stage];
+   if(release?.reliability_revision){const link=document.createElement("a");link.href=release.url+"/tree/"+release.reliability_revision;link.textContent="Stage "+stage+" on Hugging Face";releases.append(link);}
+ }
+ const score=rows=>rows.length?rows.filter(a=>a.success).length+" / "+rows.filter(a=>a.status!=="queued").length:"—";
+ for(const run of campaigns){
+   const row=batches.insertRow(), scores=[1,2,3,4].map(stage=>score(run.attempts.filter(a=>a.stage===stage)));
+   for(const v of [run.batch,run.label,...scores,score(run.attempts.filter(a=>a.targets.includes("M2"))),run.attempts.length])row.insertCell().textContent=v;
+ }
+ for(const run of campaigns)for(const a of run.attempts){
+   const filter=$("reliabilityFilter").value;
+   if(filter==="m2"&&!a.targets.includes("M2")||filter==="failed"&&(a.success||a.status==="queued"))continue;
+   const row=records.insertRow();
+   const approach=(a.angles||[]).map(x=>x.mount+" "+[x.approach_30mm,x.approach_travel].map(d=>d==null?"—":d.toFixed(2)+"°").join(" / ")).join(" · ");
+   const times=(values,digits,unit)=>(values||[]).map(v=>v.toFixed(digits)+unit).join(" · ")||"—";
+   const outcome=a.contact_trim?a.status+" · J2 / J5 trim "+a.contact_trim.join("° / ")+"°":a.status;
+   const resetBase=a.starttrial1?(a.reset_episode==null?"Recorded mean":"Episode "+a.reset_episode):"";
+   const reset=[resetBase,"±"+a.offset+"°"].filter(Boolean).join(" · ");
+   for(const v of [run.batch,a.id,a.stage,a.targets.join(" / "),a.seed,a.play+"°",a.profile||"Nominal",reset,outcome,a.deposits??"—",approach||"—",times(a.rim_ms,0," ms"),times(a.settled_s,1," s")])row.insertCell().textContent=v;
+   const cell=row.insertCell();
+   if(a.replay){const link=document.createElement("a");link.href=a.replay;link.textContent="Watch";cell.append(link);
+     if(a.closeup){const cup=document.createElement("a");cup.href=a.replay.replace("rollout.mp4","cup-contact.mp4");cup.textContent="Cup close-up";cell.append(" · ",cup);}}
+ }
+ const deviceRows=$("deviceRows");deviceRows.replaceChildren();
+ for(const a of Object.values(w.device_conditions||{}).sort((a,b)=>b.batch.localeCompare(a.batch))){
+   const row=deviceRows.insertRow();
+   const controller=a.paced?"Compensated + paced":a.compensation?"Compensated":"Original";
+   for(const v of [a.batch,a.seed,a.play_deg+"°",controller,a.feedback,a.status,a.deposits??"—"])
+     row.insertCell().textContent=v;
+   const cell=row.insertCell();
+   if(a.replay){const link=document.createElement("a");link.href=a.replay;link.textContent="Watch";cell.append(link);}
+ }
+ const sessions=Object.values(w.stage1||{}).reverse(), latest=sessions[0];
+ $("stage1Progress").textContent=latest?latest.streak+" / 5 consecutive ACT deposits · Reset (degrees) "+latest.reset_deg.join(", "):"Awaiting the scripted teacher.";
+ renderSingleAppleAttempts($("stage1Rows"),sessions);
+ const locationRuns=Object.values(w.stage2||{}).reverse(), location=locationRuns[0];
+ $("stage2Progress").textContent=location?location.attempts.filter(a=>a.actor==="ACT"&&a.success).length+" / "+location.mounts.length+
+   " mounts passed by ACT · "+location.checkpoint:"Awaiting the eight-mount sweep.";
+ renderSingleAppleAttempts($("stage2Rows"),locationRuns);
+ for(const stage of ["stage3","stage4"]){
+   const runs=Object.values(w[stage]||{}).reverse(), latest=runs.find(r=>!r.diagnostic);
+   const progress=$(stage+"Progress");
+   progress.textContent=latest?latest.attempts.filter(a=>a.success).length+" / "+latest.planned+
+     (latest.station_tolerance?" calibrated layouts passed · ":latest.basket_variation?" shifted-basket layouts passed · ":latest.fresh?" fresh layouts passed · ":" layouts passed · ")+
+     latest.checkpoint:"Awaiting qualification.";
+   const release=w.stage_releases?.[stage];
+   if(release){
+     const link=document.createElement("a");link.href=release.url;link.textContent="Hugging Face model";
+     progress.append(" · ",link);
+   }
+   renderSingleAppleAttempts($(stage+"Rows"),runs);
+ }
+ const demos=Object.entries(w.demos||{}).filter(([k])=>k.startsWith("always-on-")===active).map(([,r])=>r);
+ const trials=Object.values(w.trials||{}).filter(r=>(["basket_only_release","always-on"].includes(r.pump_mode))===active);
+ $("correctionStatus").textContent=w.status||"Awaiting progress.";
+ $("correctionCounts").textContent=demos.filter(r=>r.success).length+" recovered teacher demos · "+trials.filter(r=>r.success).length+" / "+trials.length+" completed single-apple trials passed";
+ const diag=w.diagnosis?.mixed_vs_teacher||[], clipped=diag.filter(r=>r.terminal_request_past_joint_limit?.length===4&&r.terminal_max_request_change_after_range_clip_deg<.2);
+ $("stallEvidence").textContent=diag.length?clipped.length+" of "+diag.length+" earlier trials ended with four commanded joints beyond their limits and less than 0.2° of requested movement left after clipping. The revised ACT predicts absolute joint goals and advances when the encoders reach them.":"Awaiting paired traces.";
+ const official=trials.filter(t=>t.run==="basket-release-v1"&&t.split==="heldout");
+ $("correctionSuite").textContent=active&&w.training?.["basket-release-v1"]?
+ "Eight-mount checkpoint · "+official.length+" / 8 held-out layouts finished · "+official.filter(r=>r.success).length+" confirmed front picks and basket drops":"";
+ const rows=$("correctionRows");rows.replaceChildren();
+ for(const t of trials.slice().reverse()){const row=rows.insertRow();for(const v of [t.run+" · "+t.seed,t.split,t.mount,t.status,t.deposits,t.transitions?.map(p=>(p.on?"ON":"OFF")+" "+p.time_s.toFixed(1)+"s").join(" → ")||"—"])row.insertCell().textContent=v;
+ const a=document.createElement("a");a.href=t.video;a.textContent="Watch";row.insertCell().append(a)}
+ const harvests=Object.values(w.orchard_trials||{});
+ const current=w.orchard_model||"orchard-v1";
+ const heldout=harvests.filter(t=>t.run===current&&t.split==="heldout");
+ $("orchardProgress").textContent=current+" · "+heldout.length+" / 28 held-out mount pairs evaluated · "+heldout.filter(r=>r.success).length+" complete harvests";
+ const orchard=$("orchardRows");orchard.replaceChildren();
+ for(const t of harvests.slice().reverse()){
+   const row=orchard.insertRow();
+   const seals=t.seal_contacts||[];
+   const contact=seals.length?seals.length+" seals · "+Math.min(...seals.map(s=>s.duration_s*1000)).toFixed(0)+" ms · ≥"+Math.min(...seals.map(s=>s.min_force_n)).toFixed(2)+" N":"Earlier proximity model";
+   for(const v of [t.seed,t.split,t.mount,t.status,t.settled.length,t.drift.toFixed(2)+" mm",contact]) row.insertCell().textContent=v;
+   const a=document.createElement("a");a.href=t.video;a.textContent="Watch";const cell=row.insertCell();cell.append(a);
+   if(t.contact_video){const c=document.createElement("a");c.href=t.contact_video;c.textContent="Cup close-up";cell.append(" · ",c)}
+ }
+ renderFinal(d.comparison);
+ chart(); renderVideo(); renderTable();
+}
+function renderFinal(report){
+ const panel=$("final");panel.replaceChildren();if(!report?.test)return;
+ const wrap=document.createElement("div");wrap.className="overflow";const table=document.createElement("table");
+ const head=table.createTHead().insertRow();for(const title of ["Final comparison","Complete layouts","Apples in basket","Wrong picks","Median closest distance"]){const th=document.createElement("th");th.textContent=title;head.append(th)}
+ const body=table.createTBody();for(const [title,r] of [["Real only",report.test.real_only],["Real + twin",report.test.mixed],["Scripted teacher",report.scripted_positive_control]]){
+ if(!r)continue;const row=body.insertRow();for(const val of [title,r.completed_harvests+" / "+r.layouts,r.apples_settled_at_end,r.nonapple_picks,r.median_closest_tip_to_first_apple_center_mm+" mm"])row.insertCell().textContent=val;
+ }wrap.append(table);panel.append(wrap);
+}
+function chart(){
+ if(!data)return;const c=$("chart"),w=c.clientWidth,h=c.clientHeight,scale=window.devicePixelRatio||1;
+ if(!w)return;c.width=w*scale;c.height=h*scale;const ctx=c.getContext("2d");ctx.scale(scale,scale);
+ const lines=Object.entries(data.arms),max=Math.max(.5,...lines.flatMap(([,a])=>a.loss.map(p=>p.loss)));
+ const left=34,right=w-12,top=10,bottom=h-21;const x=s=>left+(right-left)*s/5000,y=v=>bottom-(bottom-top)*v/max;
+ ctx.font="11px monospace";ctx.fillStyle="#56685e";ctx.strokeStyle="#dbe0d8";ctx.lineWidth=1;
+ for(const v of [0,max/2,max]){ctx.beginPath();ctx.moveTo(left,y(v));ctx.lineTo(right,y(v));ctx.stroke();ctx.fillText(v.toFixed(1),0,y(v)+3)}
+ for(const s of [0,1000,2000,3000,4000,5000])ctx.fillText(s? s/1000+"k":"0",x(s)-5,h-3);
+ lines.forEach(([k,a])=>{if(!a.loss.length)return;ctx.beginPath();ctx.strokeStyle=k==="mixed"?"#136749":"#a84b21";ctx.lineWidth=2;a.loss.forEach((p,i)=>{if(i)ctx.lineTo(x(p.step),y(p.loss));else ctx.moveTo(x(p.step),y(p.loss))});ctx.stroke()});
+}
+function renderVideo(prefer){
+ const demos=$("kind").value==="demos";
+ available=(demos?data.demos:data.trials).map(r=>({url:r.video,label:demos?"Seed "+r.seed+" · "+r.mount:nameFor(r.mode)+" · "+r.split+" · "+num(r.step)+" · seed "+r.seed,caption:demos?num(r.frames)+" frames · cup angle "+r.angle+"° from the board normal":r.status+" · "+r.collected_at_end.length+" settled"}));
+ const sel=$("clip"),choice=prefer||((available.some(r=>r.url===videoUrl))?videoUrl:available[0]?.url);
+ const signature=available.map(r=>r.url).join("|");if(sel.dataset.signature!==signature){sel.replaceChildren(...available.map(r=>new Option(r.label,r.url)));sel.dataset.signature=signature}
+ if(choice)sel.value=choice;if(choice!==videoUrl){videoUrl=choice;if(choice)$("player").src=choice;else $("player").removeAttribute("src")}
+ $("vcap").textContent=available.find(r=>r.url===choice)?.caption||"Waiting for a completed recording.";
+}
+function renderTable(){
+ const rows=data.trials.filter(r=>(!$("split").value||r.split===$("split").value)&&(!$("arm").value||r.mode===$("arm").value));
+ const table=$("results");table.replaceChildren();if(!rows.length){let r=table.insertRow();let c=r.insertCell();c.colSpan=8;c.textContent="No completed rollouts in this selection.";return}
+ for(const t of rows){let row=table.insertRow();for(const v of [t.split,nameFor(t.mode),num(t.step),t.seed+" / "+(t.selected_mounts[0]||"—"),t.status,t.collected_at_end.length,t.min_tip_to_selected_center_mm.length?t.min_tip_to_selected_center_mm[0].toFixed(1)+" mm":"—"]){row.insertCell().textContent=v}
+ let play=document.createElement("button");play.textContent="Watch";play.onclick=()=>{$("kind").value="trials";renderVideo(t.video);$("footage").scrollIntoView({block:"start"});$("player").play().catch(()=>{})};row.insertCell().append(play)}
+}
+async function refresh(){try{const r=await fetch("/api/status",{cache:"no-store"});if(!r.ok)throw Error();data=await r.json();render();$("live").innerHTML='<i class="dot"></i>Updated '+new Date(data.now).toLocaleTimeString()}catch{$("live").textContent="Connection interrupted · retrying"}finally{setTimeout(refresh,5000)}}
+$("reliabilityFilter").onchange=()=>{if(data)render()};
+$("kind").onchange=()=>renderVideo();$("clip").onchange=()=>renderVideo($("clip").value);$("split").onchange=$("arm").onchange=()=>renderTable();$("pumpFilter").onchange=()=>render();window.addEventListener("resize",chart);refresh();
+</script></body></html>

@@ -6,12 +6,12 @@ The MechArm270 twin combined the course URDF and CAD with six phone photos and s
 
 | View | Original workspace path | Evidence behind it |
 | --- | --- | --- |
-| Front-pick experiment | `data_processing/front_pick/dashboard.html` | `dashboard.py` serves the HTML, `/api/status`, and replay media. The HTML summarizes the four stages, recorded-start releases, contact conditions, corrective work, training curves, and paired comparisons. It reads the reliability data from `corrective_work.reliability` in `data/front_pick_act/comparison.json`. |
+| Front-pick experiment | [Dashboard source](../../experiments/front_pick/dashboard.html) | The [dashboard server](../../experiments/front_pick/dashboard.py) serves the HTML, `/api/status`, and replay media. The HTML summarizes the four stages, recorded-start releases, contact conditions, corrective work, training curves, and paired comparisons. It reads the reliability data from `corrective_work.reliability` in `data/front_pick_act/comparison.json`. |
 | Stage 4 replay briefing | `dist/northstar-stage-4-replays.html` | Standalone HTML with embedded replays for confirmation attempts 176 and 172 and the successful paired rerun of 243. It includes a comparison of camera and basket placements and modeled joint play. |
-| Single-apple data and training | `data_processing/apple_pick_one/dashboard.html`, `training_dashboard.html` | The data view reads `progress.json`. The training view reads `status.json`, `evaluation/summary.json`, and `evaluation/reference_results.json` from its saved run directory. |
+| Single-apple data and training | [Data dashboard](../../experiments/single_apple/dashboard.html), [training dashboard](../../experiments/single_apple/training_dashboard.html) | The data view reads `progress.json`. The training view reads `status.json`, `evaluation/summary.json`, and `evaluation/reference_results.json` from its saved run directory. |
 | Four-stage attempt records | `data/front_pick_act/evaluation/reliability/attempts.csv` | The original reliability ledger and per-batch summaries. The [compact CSV](reliability-attempts.csv) preserves all 840 rows in this ledger, with batch and attempt IDs, scope, outcome, and original result paths where recovered. |
 
-The full twin, dashboard source, and replay bundle are pending their source import. The CSV and [confirmation audit](confirmation-audit.json) are available here. Paths starting with `data/` refer to evidence in the original workspace. The same run can appear in the ledger, dashboard, and release history. Count it once by batch and attempt ID.
+The [twin](../../simulation/mecharm/README.md) and [experiment code](../../experiments/README.md#code-and-evidence) are in Git alongside the CSV and [confirmation audit](confirmation-audit.json). Full replay media and paths starting with `data/` refer to evidence in the original workspace. The same run can appear in the ledger, dashboard, and release history. Count it once by batch and attempt ID.
 
 ## Approaches and outcomes
 

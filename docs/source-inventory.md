@@ -1,6 +1,6 @@
 # Plukplay source inventory
 
-Updated 5 December 2026. This inventory records the Plukplay source layout, exact upstream revisions, and the remaining work from the original checkout. Browse the [project guide](README.md) by topic or the [changelog](../CHANGELOG.md) by date.
+Updated 6 December 2026. This inventory records the Plukplay source layout, exact upstream revisions, and the remaining work from the original checkout. Browse the [project guide](README.md) by topic or the [changelog](../CHANGELOG.md) by date.
 
 ## Source snapshots
 
@@ -9,7 +9,7 @@ Updated 5 December 2026. This inventory records the Plukplay source layout, exac
 | [Original Plukplay baseline](https://github.com/jonathanbertholet/plukplay/tree/f4f1111339b602d874f402d375a85548d67a9638) | `f4f1111` | Private repository. Five commits cover the team workspace, ElRobot rehearsal and simulator, operator console, and Jetson preparation. Formerly `embodied-north-star-2026`. |
 | Station import | [Organizer baseline `c492803`](https://github.com/jonathanbertholet/plukplay/commit/c492803f80c24ac8c47e8b9c094563ea4697475a) | The station import starts from the original draft PR commit and incorporates the supplied station history before recording the local customization. |
 | [Organizer station](https://github.com/ArnavG07/IMECHackathon2026/tree/9f1ea824a9f17a9dd7af124c19d3fc14053f2c72) | `9f1ea824a9f17a9dd7af124c19d3fc14053f2c72` | Exact pinned Git revision first imported under `IMECHackathon2026/`. The organized working source is now under [`station/`](../station/README.md). |
-| Local working tree | Based on `f4f1111` | Source of the custom station overlay and the remaining twin, data tooling, evaluation, and plugin work awaiting import. |
+| Local working tree | Based on `f4f1111` | Source of the custom station overlay and imported twin, data tooling and evaluation code. Also holds the plugin adaptation and raw experiment artifacts. |
 | [Draft PR #1](https://github.com/jonathanbertholet/plukplay/pull/1) | `ccb8bb6` on `codex/lelab-tree-boundary` | Three files for the distributable LeLab tree-boundary patch, based on `main` at `f4f1111`. |
 | [Standalone twin `main`](https://github.com/jonathanbertholet/northstar-mecharm-twin/tree/1b292740da0ce98d009a14c47ac7480cf5f380ae) | `1b29274` | Public, self-contained twin snapshot with setup for macOS arm64, Linux x86-64, and Windows x64. |
 
@@ -20,8 +20,8 @@ Updated 5 December 2026. This inventory records the Plukplay source layout, exac
 | ElRobot rehearsal and simulator | [`tools/pilot/`](../tools/pilot/), [`simulation/`](../simulation/README.md), [Mac launchers](../tools/launchers/) | Tracked historical workflow with its own environment lock. The ElRobot MCP entry point is in `simulation/mcp_server.py`. |
 | Operator console and deployment | [`tools/foundation/`](../tools/foundation/), [`tools/jetson/`](../tools/jetson/README.md), [`mcp.json`](../mcp.json) | Tracked console, attempt logging, dataset inspection, operator MCP, SSH/Jetson helpers, and feedback bridge. Generaloid remains a pinned dependency at `65f9cf0`, restored by `tools/foundation/setup-generaloid`. Host profiles and deployments need their own provenance records. |
 | Physical MechArm270 station | [`station/`](../station/README.md) | Imported organizer baseline and local LeLab backend and frontend source, MechArm LeRobot adapter, `scripts/lelab_mcp.py`, camera bridges, PlukPlay launcher and presets, Stage 4 decoding, and station dependency locks. See the [LeLab model and run records](lelab-runs/README.md) for run evidence. |
-| MechArm digital twin | `simulation/mecharm/`, `Start MechArm Twin.command`, `Run Apple Harvest.command` | The shared runtime and scripted harvest are in Git. The viewer, batch tooling, and standalone packaging still await consolidation. See the [dashboard and experiment evidence](digital-twin/README.md). |
-| Data, learning, and evaluation | [`experiments/front_pick/`](../experiments/front_pick/) | Front-pick and waypoint policy modules are in Git. Data preparation, teacher and corrective demonstrations, training and qualification runners, and dashboards remain in the original `data_processing/` tree. Published controller snapshots are indexed with their releases. |
+| MechArm digital twin | [Twin source](../simulation/mecharm/README.md), [Mac viewer and harvest launchers](../tools/launchers/) | Viewer, builder, replay, scripted controller and batch tooling are in Git. The pinned standalone repository preserves its separate cross-platform package. [Dashboard and experiment evidence](digital-twin/README.md) |
+| Data, learning, and evaluation | [Experiment source and evidence](../experiments/README.md#code-and-evidence) | The authored perception, data preparation, training, calibration and evaluation code from `data_processing/` is grouped under `experiments/`. Each guide links pinned datasets, run logs and result records. |
 | Codex robotics plugin | `plugins/robotics/`, `.agents/plugins/marketplace.json`, `tools/` | Pending import of the adaptation, upstream source record, license, Studio bridge, and packaging scripts. The ZIP in `dist/` is a release artifact. |
 | Project records | [`docs/apple-picking/`](apple-picking/README.md), [`CHANGELOG.md`](../CHANGELOG.md), [ElRobot run template](apple-picking/templates/elrobot-run.json) | Tracked challenge pivot, team workflow, operating guides, decisions, and experiment handoffs. Original organizer material, station photos, and footage remain in their historical artifact locations. |
 
@@ -49,6 +49,6 @@ Updated 5 December 2026. This inventory records the Plukplay source layout, exac
 
 ## Remaining source imports
 
-1. Consolidate the current MechArm twin and recover the standalone install and packaging workflow, using the shared geometry already present in the station.
-2. Add data and evaluation tools. Link host logs, simulator runs, and release receipts to source and model revisions where available.
-3. Import the Codex robotics adaptation and package provenance. Add the project discussion index alongside the chronology and evidence already collected here.
+1. Recover the cross-platform standalone packaging workflow using the shared MechArm geometry in the station.
+2. Import the Codex robotics adaptation and package provenance.
+3. Add the project discussion index and catalogue any raw media and host logs still held outside the source tree.

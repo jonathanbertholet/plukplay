@@ -1,6 +1,6 @@
 # ACT apple picking handoff
 
-The commands below record the original experiment workspace. The current source layout keeps the shared policy in `experiments/front_pick/` and the physical bundle in `station/`. The standalone qualification scripts and full dashboard are still in the original checkout. [Source inventory](../source-inventory.md)
+The commands below use the imported code in `experiments/front_pick/` and station environment in `station/`. Restore the relevant weights, datasets and original result files under `data/` when reproducing a historical run. [Experiment source and evidence](../../experiments/front_pick/README.md)
 
 **Start here in the next conversation.** Work in the Northstar workspace on the MechArm270 MuJoCo twin. Start with **one apple on one fixed mount, seven empty mounts, and one basket**. The first question is whether ACT can approach the apple straight toward the tree, establish load-bearing suction-cup contact, withdraw with the apple, and deposit it reliably. Fruit recognition and pick ordering come later.
 
@@ -14,7 +14,7 @@ The scripted teacher deposited the M6 apple on its first attempt. ACT then depos
 
 All five ACT runs measured 1.36° over the last 30 mm, 2.61° over the last 15 mm, 5.13° centering and 0.17° wrist tilt. The minimum combined rim load was 0.451 N across at least four segments spanning at least 6.02 mm. The apple remained settled in red for 44.43 simulated seconds through the return to the observation pose. This gate establishes repeatability at the fixed reset. [ACT trace and release evidence](../../data/front_pick_act/evaluation/stage1/orchard-rim-v4/20261203-223248-637682/act-1/result.json)
 
-Run `IMECHackathon2026/.venv/bin/mjpython data_processing/front_pick/stage1.py --live` from the workspace root to start a fresh session. The first ACT attempt opens in the native viewer. [Stage 1 dashboard](http://127.0.0.1:8794/#stage1)
+Run `station/.venv/bin/mjpython experiments/front_pick/stage1.py --live` from the workspace root to start a fresh session. The first ACT attempt opens in the native viewer. [Stage 1 dashboard](http://127.0.0.1:8794/#stage1)
 
 ## The progression
 
@@ -29,7 +29,7 @@ Run `IMECHackathon2026/.venv/bin/mjpython data_processing/front_pick/stage1.py -
 
 The existing `orchard-rim-v4` checkpoint selected the correct mount and passed the strict pick and deposit criteria on **8 of 8 ACT attempts**, one at each mount. Each scene used the same `apple_1` orientation, Stage 1 reset and red basket. ACT selected the target from the standing-camera image and used its learned pump commands. The scripted teacher passed **7 of 8**. Its M2 apple stayed in the basket, but the final 30 mm approach measured 8.49° against the 8° limit. ACT measured 7.09° at M2. The checkpoint's training covered all eight mounts. This sweep evaluates camera-guided location selection across the eight single-apple scenes at a fixed reset. [All 16 attempts](../../data/front_pick_act/evaluation/stage2/orchard-rim-v4/20261203-224218-383358/summary.json)
 
-Run `IMECHackathon2026/.venv/bin/mjpython data_processing/front_pick/stage2.py --live M3` from the workspace root to repeat the sweep and see the M3 ACT attempt in the native viewer. [Stage 2 dashboard](http://127.0.0.1:8794/#stage2)
+Run `station/.venv/bin/mjpython experiments/front_pick/stage2.py --live M3` from the workspace root to repeat the sweep and see the M3 ACT attempt in the native viewer. [Stage 2 dashboard](http://127.0.0.1:8794/#stage2)
 
 For a paired starting-pose sensitivity sweep, add `--max-reset-offset-deg 2 --seed 20261203`. Each mount gets one reproducible reset sampled within ±2° per joint and within the configured ranges. The teacher and ACT share that reset. The summary records each sampled pose, its offset, and the outcome. The dashboard labels the offset sweep separately from the nominal reset runs.
 
@@ -45,7 +45,7 @@ The revised controller completed **28 of 28 layouts and 56 deposits** across all
 
 The initial sweep passed 23 of 28 layouts. After four M1 contact stalls, the controller gained one bounded advance along the learned final approach when the original endpoint fails to seal. The basket check now tracks continuous containment of the first deposit during the second drop and requires both apples to finish settled. This addressed a rollout that stopped after a brief loss of floor support while the first apple was still inside the crate. The same 28 layouts informed the controller revision and the final qualification. [Initial sweep](../../data/front_pick_act/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/summary.json) · [Diagnostic reruns](../../data/front_pick_act/evaluation/stage4/orchard-rim-v4/20261203-230030-799073/summary.json)
 
-Run `IMECHackathon2026/.venv/bin/python data_processing/front_pick/qualify_orchard.py 3` for the one-apple distractor suite or replace `3` with `4` for the sequential suite. [Dashboard and replays](http://127.0.0.1:8794/#stage4)
+Run `station/.venv/bin/python experiments/front_pick/qualify_orchard.py 3` for the one-apple distractor suite or replace `3` with `4` for the sequential suite. [Dashboard and replays](http://127.0.0.1:8794/#stage4)
 
 ## Camera and basket placement tolerance · 2026-12-03
 
@@ -128,4 +128,4 @@ LeLab now has a dedicated powered worker for all four releases. The stock arm ca
 | Reuse for the Stage 1 runner | [M6 trials](../../experiments/front_pick/m6_trials.py), [rollout and scoring](../../experiments/front_pick/evaluate.py), [native viewer and close-ups](../../experiments/front_pick/orchard_trials.py) |
 | Progress and playback | [Dashboard source](../../experiments/front_pick/dashboard.py), [local dashboard when running](http://127.0.0.1:8794/) |
 
-Run from the Northstar root. The project interpreter is `IMECHackathon2026/.venv/bin/python`. The native viewer uses `IMECHackathon2026/.venv/bin/mjpython`. Use a fresh results directory for the new scene and controller revision so saved orchard trials cannot be counted as Stage 1 runs.
+Run from the Northstar root. The project interpreter is `station/.venv/bin/python`. The native viewer uses `station/.venv/bin/mjpython`. Use a fresh results directory for the new scene and controller revision so saved orchard trials cannot be counted as Stage 1 runs.

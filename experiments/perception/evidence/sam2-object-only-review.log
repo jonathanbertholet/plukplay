@@ -1,0 +1,8 @@
+Creating six object-only samples. No full-dataset filtering or uploading will run.
+Object-only sample 1/6: ep-00-frame-0000, 60.5% background, candidate.
+Object-only sample 2/6: ep-00-frame-0150, 63.6% background, occlusion_review.
+Object-only sample 3/6: ep-06-frame-0000, 74.8% background, reject_occluded.
+Object-only sample 4/6: ep-12-frame-0000, 58.5% background, occlusion_review.
+Object-only sample 5/6: ep-19-frame-0000, 61.7% background, occlusion_review.
+Object-only sample 6/6: ep-19-frame-0786, 61.7% background, candidate.
+Object-only candidates ready. Inspect review_v3; occlusion-marked frames are not approved training data.

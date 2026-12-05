@@ -1,0 +1,26 @@
+{
+  "inspected_date": "2026-12-03",
+  "dataset": {
+    "repo_id": "jonathanb582/set_clean_20261203_131039",
+    "revision": "84fb01f73d81f5b30b9c0b4b5b0a14fbc5fcaeb5",
+    "url": "https://huggingface.co/datasets/jonathanb582/set_clean_20261203_131039",
+    "files": [
+      "meta/info.json",
+      "meta/stats.json",
+      "meta/episodes/chunk-000/*.parquet",
+      "videos/observation.images.standing_cam/chunk-000/*.mp4",
+      "data/chunk-000/*.parquet"
+    ],
+    "joint_units_source": "station/mecharm/lerobot_robot_mecharm/mecharm270.py; the dataset metadata does not independently declare units"
+  },
+  "robot_geometry": "station/lelab/frontend/public/mecharm-urdf/mecharm_270_m5.urdf and its COLLADA assets; web copy of the course URDF, with original collision elements removed",
+  "adapter_limits_and_command_rules": "station/mecharm/lerobot_robot_mecharm/mecharm270.py and config.py",
+  "robot_parameters": "https://docs.elephantrobotics.com/docs/gitbook-en/2-serialproduct/2.6-mecharm_270/2.6.2.1%20%20Introduction%20of%20product%20parameters.html",
+  "camera_parameters": "https://docs.luxonis.com/hardware/products/OAK-D%20Lite",
+  "mujoco_format": "https://mujoco.readthedocs.io/en/stable/XMLreference.html",
+  "station_measurements_available": false,
+  "scene_tested": false,
+  "photo_references": "photo_fit.json",
+  "webcam_references": "webcam/frames.json",
+  "webcam_nozzle_fit": "webcam/registration.json"
+}

@@ -1,0 +1,26 @@
+{
+  "plukplay/scenario-1-m6-starttrial1-20261204-v1": {
+    "created": true,
+    "empty_head": "a0ae8d06509f1d228f20b36b8dfb84b134db2b89",
+    "revision": "55dd74cf232e382db5ae0518a2e0fcd6b5d78ed9",
+    "verified": true
+  },
+  "plukplay/scenario-2-eight-mount-starttrial1-20261204-v1": {
+    "created": true,
+    "empty_head": "d0b6a9453bf3408aa25de3a87cde81ad0234f724",
+    "revision": "c4035ae1a92d9f35b904e9f037591152aceedf4c",
+    "verified": true
+  },
+  "plukplay/scenario-3-fruit-selection-starttrial1-20261204-v1": {
+    "created": true,
+    "empty_head": "a27899189e5acb010ec6b26737f7423a79463b2d",
+    "revision": "5a2d78cca2168601a25b4df4619b2a0443ec424b",
+    "verified": true
+  },
+  "plukplay/scenario-4-sequential-harvest-starttrial1-20261204-v1": {
+    "created": true,
+    "empty_head": "2907d30e79748746af33873f852645301b5e163d",
+    "revision": "bb0de0a17295a239d4dddf860af2919b1b99a41c",
+    "verified": true
+  }
+}

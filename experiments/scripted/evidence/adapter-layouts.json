@@ -1,0 +1,2425 @@
+{
+  "control": "adapter",
+  "batch_seed": 41,
+  "episodes": 28,
+  "passed": 28,
+  "deposits": 56,
+  "max_distractor_motion_mm": 0.761,
+  "apple_mount_pairs": 28,
+  "wrong_picks": 0,
+  "max_degrees_from_front": {
+    "cup_axis": 19.97581915430819,
+    "front_surface": 21.18974752148044,
+    "approach_travel": 19.114377702187923
+  },
+  "results": [
+    {
+      "layout_seed": 79619319,
+      "layout": {
+        "M1": "orange_2",
+        "M2": "apple_1",
+        "M3": "orange_3",
+        "M4": "pear_3",
+        "M5": "apple_2",
+        "M6": "pear_1",
+        "M7": "orange_1",
+        "M8": "pear_2"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M2",
+          "fruit": "apple_1",
+          "sim_seconds": 127.068
+        },
+        {
+          "mount_id": "M5",
+          "fruit": "apple_2",
+          "sim_seconds": 284.068
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M2",
+          "cup_axis": 15.319861325573347,
+          "front_surface": 16.598980670219696,
+          "approach_travel": 14.431410701569607
+        },
+        {
+          "mount_id": "M5",
+          "cup_axis": 4.996860255761997,
+          "front_surface": 6.250539486292443,
+          "approach_travel": 4.532766061558121
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1017,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4635229813314439
+      }
+    },
+    {
+      "layout_seed": 229907585,
+      "layout": {
+        "M1": "orange_2",
+        "M2": "pear_3",
+        "M3": "orange_1",
+        "M4": "apple_2",
+        "M5": "apple_1",
+        "M6": "orange_3",
+        "M7": "pear_1",
+        "M8": "pear_2"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M4",
+          "fruit": "apple_2",
+          "sim_seconds": 125.534
+        },
+        {
+          "mount_id": "M5",
+          "fruit": "apple_1",
+          "sim_seconds": 282.568
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M4",
+          "cup_axis": 5.007185075872404,
+          "front_surface": 6.04010388628558,
+          "approach_travel": 4.611540522183919
+        },
+        {
+          "mount_id": "M5",
+          "cup_axis": 4.996716081887808,
+          "front_surface": 6.251593946611479,
+          "approach_travel": 4.531883304709157
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1012,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.436646949138023
+      }
+    },
+    {
+      "layout_seed": 246491458,
+      "layout": {
+        "M1": "orange_1",
+        "M2": "apple_2",
+        "M3": "pear_2",
+        "M4": "orange_2",
+        "M5": "orange_3",
+        "M6": "apple_1",
+        "M7": "pear_1",
+        "M8": "pear_3"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M6",
+          "fruit": "apple_1",
+          "sim_seconds": 131.634
+        },
+        {
+          "mount_id": "M2",
+          "fruit": "apple_2",
+          "sim_seconds": 293.134
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M6",
+          "cup_axis": 10.007421958454037,
+          "front_surface": 11.16012320166471,
+          "approach_travel": 8.669603705182688
+        },
+        {
+          "mount_id": "M2",
+          "cup_axis": 15.319880063307018,
+          "front_surface": 16.22265388697067,
+          "approach_travel": 14.431533951907332
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1043,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4662391212382317
+      }
+    },
+    {
+      "layout_seed": 312319141,
+      "layout": {
+        "M1": "apple_1",
+        "M2": "pear_2",
+        "M3": "pear_1",
+        "M4": "orange_3",
+        "M5": "apple_2",
+        "M6": "pear_3",
+        "M7": "orange_2",
+        "M8": "orange_1"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M5",
+          "fruit": "apple_2",
+          "sim_seconds": 122.668
+        },
+        {
+          "mount_id": "M1",
+          "fruit": "apple_1",
+          "sim_seconds": 279.768
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M5",
+          "cup_axis": 4.9968602413974725,
+          "front_surface": 6.250540467871425,
+          "approach_travel": 4.532744650530169
+        },
+        {
+          "mount_id": "M1",
+          "cup_axis": 10.282975721463055,
+          "front_surface": 10.912910598576271,
+          "approach_travel": 10.080139448287833
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1004,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4668826580917624
+      }
+    },
+    {
+      "layout_seed": 334436061,
+      "layout": {
+        "M1": "apple_1",
+        "M2": "pear_2",
+        "M3": "apple_2",
+        "M4": "orange_2",
+        "M5": "pear_1",
+        "M6": "orange_3",
+        "M7": "orange_1",
+        "M8": "pear_3"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M3",
+          "fruit": "apple_2",
+          "sim_seconds": 152.6
+        },
+        {
+          "mount_id": "M1",
+          "fruit": "apple_1",
+          "sim_seconds": 310.034
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M3",
+          "cup_axis": 5.827344877714819,
+          "front_surface": 5.98739563179682,
+          "approach_travel": 5.345237368193198
+        },
+        {
+          "mount_id": "M1",
+          "cup_axis": 10.282955859445035,
+          "front_surface": 10.91345281772816,
+          "approach_travel": 10.08171110717315
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1098,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4656235194695881
+      }
+    },
+    {
+      "layout_seed": 401663869,
+      "layout": {
+        "M1": "orange_2",
+        "M2": "orange_1",
+        "M3": "pear_1",
+        "M4": "apple_1",
+        "M5": "orange_3",
+        "M6": "pear_3",
+        "M7": "pear_2",
+        "M8": "apple_2"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M4",
+          "fruit": "apple_1",
+          "sim_seconds": 125.534
+        },
+        {
+          "mount_id": "M8",
+          "fruit": "apple_2",
+          "sim_seconds": 296.068
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M4",
+          "cup_axis": 5.007185075872404,
+          "front_surface": 6.04010388628558,
+          "approach_travel": 4.611540522183919
+        },
+        {
+          "mount_id": "M8",
+          "cup_axis": 0.014361067605008503,
+          "front_surface": 1.7835024631517766,
+          "approach_travel": 1.3664225927893654
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1055,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4641226039855155
+      }
+    },
+    {
+      "layout_seed": 423865077,
+      "layout": {
+        "M1": "pear_3",
+        "M2": "apple_2",
+        "M3": "apple_1",
+        "M4": "orange_3",
+        "M5": "orange_2",
+        "M6": "orange_1",
+        "M7": "pear_2",
+        "M8": "pear_1"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M3",
+          "fruit": "apple_1",
+          "sim_seconds": 152.6
+        },
+        {
+          "mount_id": "M2",
+          "fruit": "apple_2",
+          "sim_seconds": 314.0
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M3",
+          "cup_axis": 5.827344877714819,
+          "front_surface": 5.98739563179682,
+          "approach_travel": 5.345237368193198
+        },
+        {
+          "mount_id": "M2",
+          "cup_axis": 15.31987990282192,
+          "front_surface": 16.22265456740497,
+          "approach_travel": 14.431509588811855
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1110,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4631397713886258
+      }
+    },
+    {
+      "layout_seed": 536887190,
+      "layout": {
+        "M1": "pear_3",
+        "M2": "orange_1",
+        "M3": "apple_2",
+        "M4": "pear_2",
+        "M5": "orange_3",
+        "M6": "pear_1",
+        "M7": "apple_1",
+        "M8": "orange_2"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M3",
+          "fruit": "apple_2",
+          "sim_seconds": 152.6
+        },
+        {
+          "mount_id": "M7",
+          "fruit": "apple_1",
+          "sim_seconds": 316.434
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M3",
+          "cup_axis": 5.827344877714819,
+          "front_surface": 5.98739563179682,
+          "approach_travel": 5.345237368193198
+        },
+        {
+          "mount_id": "M7",
+          "cup_axis": 19.97581902643801,
+          "front_surface": 21.18974598247449,
+          "approach_travel": 19.1143157363547
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1117,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4656235194695881
+      }
+    },
+    {
+      "layout_seed": 616708212,
+      "layout": {
+        "M1": "apple_2",
+        "M2": "pear_1",
+        "M3": "pear_3",
+        "M4": "orange_2",
+        "M5": "pear_2",
+        "M6": "apple_1",
+        "M7": "orange_3",
+        "M8": "orange_1"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M6",
+          "fruit": "apple_1",
+          "sim_seconds": 131.634
+        },
+        {
+          "mount_id": "M1",
+          "fruit": "apple_2",
+          "sim_seconds": 289.534
+        }
+      ],
+      "max_distractor_motion_mm": 0.761,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M6",
+          "cup_axis": 10.007421958454001,
+          "front_surface": 11.160123201754727,
+          "approach_travel": 8.66960370518256
+        },
+        {
+          "mount_id": "M1",
+          "cup_axis": 10.282996882993444,
+          "front_surface": 10.620788084151702,
+          "approach_travel": 10.080084384867515
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1033,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4662391212382175
+      }
+    },
+    {
+      "layout_seed": 626668373,
+      "layout": {
+        "M1": "orange_2",
+        "M2": "pear_2",
+        "M3": "pear_1",
+        "M4": "orange_3",
+        "M5": "apple_2",
+        "M6": "orange_1",
+        "M7": "apple_1",
+        "M8": "pear_3"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M7",
+          "fruit": "apple_1",
+          "sim_seconds": 129.468
+        },
+        {
+          "mount_id": "M5",
+          "fruit": "apple_2",
+          "sim_seconds": 286.534
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M7",
+          "cup_axis": 19.97581915430819,
+          "front_surface": 21.189747519901733,
+          "approach_travel": 19.11422279148328
+        },
+        {
+          "mount_id": "M5",
+          "cup_axis": 4.996662714374363,
+          "front_surface": 6.252034869364508,
+          "approach_travel": 4.629542949820807
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1023,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.465722467859493
+      }
+    },
+    {
+      "layout_seed": 947510180,
+      "layout": {
+        "M1": "orange_2",
+        "M2": "pear_1",
+        "M3": "orange_3",
+        "M4": "apple_1",
+        "M5": "orange_1",
+        "M6": "pear_3",
+        "M7": "apple_2",
+        "M8": "pear_2"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M4",
+          "fruit": "apple_1",
+          "sim_seconds": 125.534
+        },
+        {
+          "mount_id": "M7",
+          "fruit": "apple_2",
+          "sim_seconds": 289.334
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M4",
+          "cup_axis": 5.007185075872476,
+          "front_surface": 6.0401038867617665,
+          "approach_travel": 4.611540522183761
+        },
+        {
+          "mount_id": "M7",
+          "cup_axis": 19.97581906405946,
+          "front_surface": 21.189746419704253,
+          "approach_travel": 19.11428989434069
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1031,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4641226039855013
+      }
+    },
+    {
+      "layout_seed": 967731085,
+      "layout": {
+        "M1": "orange_1",
+        "M2": "apple_2",
+        "M3": "pear_2",
+        "M4": "pear_3",
+        "M5": "pear_1",
+        "M6": "orange_3",
+        "M7": "apple_1",
+        "M8": "orange_2"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M7",
+          "fruit": "apple_1",
+          "sim_seconds": 129.468
+        },
+        {
+          "mount_id": "M2",
+          "fruit": "apple_2",
+          "sim_seconds": 290.934
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M7",
+          "cup_axis": 19.975819154308134,
+          "front_surface": 21.18974752148044,
+          "approach_travel": 19.11422279148271
+        },
+        {
+          "mount_id": "M2",
+          "cup_axis": 15.31988006329127,
+          "front_surface": 16.22265388803999,
+          "approach_travel": 14.431534351729795
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1036,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4657224678593508
+      }
+    },
+    {
+      "layout_seed": 1364941575,
+      "layout": {
+        "M1": "orange_1",
+        "M2": "orange_2",
+        "M3": "orange_3",
+        "M4": "apple_2",
+        "M5": "pear_1",
+        "M6": "apple_1",
+        "M7": "pear_2",
+        "M8": "pear_3"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M4",
+          "fruit": "apple_2",
+          "sim_seconds": 125.534
+        },
+        {
+          "mount_id": "M6",
+          "fruit": "apple_1",
+          "sim_seconds": 291.534
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M4",
+          "cup_axis": 5.007185075872404,
+          "front_surface": 6.04010388628558,
+          "approach_travel": 4.611540522183919
+        },
+        {
+          "mount_id": "M6",
+          "cup_axis": 10.007444049181775,
+          "front_surface": 11.159930974580845,
+          "approach_travel": 8.669775577637205
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1039,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.436646949138023
+      }
+    },
+    {
+      "layout_seed": 1547071637,
+      "layout": {
+        "M1": "pear_2",
+        "M2": "orange_2",
+        "M3": "orange_1",
+        "M4": "pear_1",
+        "M5": "pear_3",
+        "M6": "apple_2",
+        "M7": "apple_1",
+        "M8": "orange_3"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M6",
+          "fruit": "apple_2",
+          "sim_seconds": 131.634
+        },
+        {
+          "mount_id": "M7",
+          "fruit": "apple_1",
+          "sim_seconds": 295.468
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M6",
+          "cup_axis": 10.007421958454037,
+          "front_surface": 11.160123201545705,
+          "approach_travel": 8.669603705182688
+        },
+        {
+          "mount_id": "M7",
+          "cup_axis": 19.975818938928576,
+          "front_surface": 21.189744838713143,
+          "approach_travel": 19.114377702187923
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1050,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4625988013414783
+      }
+    },
+    {
+      "layout_seed": 1695758167,
+      "layout": {
+        "M1": "pear_3",
+        "M2": "orange_3",
+        "M3": "apple_2",
+        "M4": "orange_2",
+        "M5": "pear_2",
+        "M6": "pear_1",
+        "M7": "orange_1",
+        "M8": "apple_1"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M3",
+          "fruit": "apple_2",
+          "sim_seconds": 152.6
+        },
+        {
+          "mount_id": "M8",
+          "fruit": "apple_1",
+          "sim_seconds": 323.168
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M3",
+          "cup_axis": 5.827344877714819,
+          "front_surface": 5.98739563179682,
+          "approach_travel": 5.345237368193198
+        },
+        {
+          "mount_id": "M8",
+          "cup_axis": 0.01436097223166886,
+          "front_surface": 1.7835006441011696,
+          "approach_travel": 1.3664081078295311
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1140,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4656235194695881
+      }
+    },
+    {
+      "layout_seed": 1828214658,
+      "layout": {
+        "M1": "apple_2",
+        "M2": "orange_3",
+        "M3": "pear_3",
+        "M4": "orange_2",
+        "M5": "pear_1",
+        "M6": "pear_2",
+        "M7": "apple_1",
+        "M8": "orange_1"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M7",
+          "fruit": "apple_1",
+          "sim_seconds": 129.468
+        },
+        {
+          "mount_id": "M1",
+          "fruit": "apple_2",
+          "sim_seconds": 286.934
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M7",
+          "cup_axis": 19.97581915430819,
+          "front_surface": 21.189747519901733,
+          "approach_travel": 19.11422279148328
+        },
+        {
+          "mount_id": "M1",
+          "cup_axis": 10.282975685907665,
+          "front_surface": 10.912911396234632,
+          "approach_travel": 10.080138092148767
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1024,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.465722467859493
+      }
+    },
+    {
+      "layout_seed": 1867867937,
+      "layout": {
+        "M1": "pear_3",
+        "M2": "orange_2",
+        "M3": "apple_2",
+        "M4": "apple_1",
+        "M5": "pear_2",
+        "M6": "pear_1",
+        "M7": "orange_1",
+        "M8": "orange_3"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M4",
+          "fruit": "apple_1",
+          "sim_seconds": 125.534
+        },
+        {
+          "mount_id": "M3",
+          "fruit": "apple_2",
+          "sim_seconds": 312.4
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M4",
+          "cup_axis": 5.007185075872404,
+          "front_surface": 6.04010388628558,
+          "approach_travel": 4.611540522183919
+        },
+        {
+          "mount_id": "M3",
+          "cup_axis": 5.827344827056177,
+          "front_surface": 5.987396037397051,
+          "approach_travel": 5.345243727055589
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1106,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4641226039855155
+      }
+    },
+    {
+      "layout_seed": 2040906048,
+      "layout": {
+        "M1": "orange_2",
+        "M2": "apple_2",
+        "M3": "pear_3",
+        "M4": "pear_1",
+        "M5": "pear_2",
+        "M6": "orange_3",
+        "M7": "orange_1",
+        "M8": "apple_1"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M2",
+          "fruit": "apple_2",
+          "sim_seconds": 127.002
+        },
+        {
+          "mount_id": "M8",
+          "fruit": "apple_1",
+          "sim_seconds": 297.468
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M2",
+          "cup_axis": 15.319879793822674,
+          "front_surface": 16.222655026070747,
+          "approach_travel": 14.43149160779141
+        },
+        {
+          "mount_id": "M8",
+          "cup_axis": 0.014361178966158614,
+          "front_surface": 1.7835046071004996,
+          "approach_travel": 1.3664388430697036
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1060,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4371317300299182
+      }
+    },
+    {
+      "layout_seed": 2286255004,
+      "layout": {
+        "M1": "pear_2",
+        "M2": "apple_2",
+        "M3": "pear_3",
+        "M4": "apple_1",
+        "M5": "orange_1",
+        "M6": "pear_1",
+        "M7": "orange_3",
+        "M8": "orange_2"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M4",
+          "fruit": "apple_1",
+          "sim_seconds": 125.534
+        },
+        {
+          "mount_id": "M2",
+          "fruit": "apple_2",
+          "sim_seconds": 286.934
+        }
+      ],
+      "max_distractor_motion_mm": 0.412,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M4",
+          "cup_axis": 5.007185075872476,
+          "front_surface": 6.0401038867617665,
+          "approach_travel": 4.611540522183761
+        },
+        {
+          "mount_id": "M2",
+          "cup_axis": 15.319889378343328,
+          "front_surface": 16.34090967790495,
+          "approach_travel": 14.431460471960126
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1025,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4641226039855013
+      }
+    },
+    {
+      "layout_seed": 2384737296,
+      "layout": {
+        "M1": "apple_1",
+        "M2": "apple_2",
+        "M3": "pear_2",
+        "M4": "orange_2",
+        "M5": "orange_1",
+        "M6": "orange_3",
+        "M7": "pear_3",
+        "M8": "pear_1"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M2",
+          "fruit": "apple_2",
+          "sim_seconds": 127.002
+        },
+        {
+          "mount_id": "M1",
+          "fruit": "apple_1",
+          "sim_seconds": 284.4
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M2",
+          "cup_axis": 15.319879793822674,
+          "front_surface": 16.222655026070747,
+          "approach_travel": 14.43149160779141
+        },
+        {
+          "mount_id": "M1",
+          "cup_axis": 10.282955805333946,
+          "front_surface": 10.913454005329077,
+          "approach_travel": 10.08170795979366
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1017,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4632329301874876
+      }
+    },
+    {
+      "layout_seed": 2662449888,
+      "layout": {
+        "M1": "orange_3",
+        "M2": "orange_1",
+        "M3": "apple_2",
+        "M4": "pear_2",
+        "M5": "pear_3",
+        "M6": "apple_1",
+        "M7": "pear_1",
+        "M8": "orange_2"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M3",
+          "fruit": "apple_2",
+          "sim_seconds": 152.6
+        },
+        {
+          "mount_id": "M6",
+          "fruit": "apple_1",
+          "sim_seconds": 318.634
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M3",
+          "cup_axis": 5.827344877714819,
+          "front_surface": 5.98739563179682,
+          "approach_travel": 5.345237368193198
+        },
+        {
+          "mount_id": "M6",
+          "cup_axis": 10.007421981810255,
+          "front_surface": 11.160117293310137,
+          "approach_travel": 8.669632275029391
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1124,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4656235194695881
+      }
+    },
+    {
+      "layout_seed": 2877423254,
+      "layout": {
+        "M1": "orange_1",
+        "M2": "orange_2",
+        "M3": "orange_3",
+        "M4": "pear_1",
+        "M5": "pear_3",
+        "M6": "pear_2",
+        "M7": "apple_1",
+        "M8": "apple_2"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M7",
+          "fruit": "apple_1",
+          "sim_seconds": 129.468
+        },
+        {
+          "mount_id": "M8",
+          "fruit": "apple_2",
+          "sim_seconds": 300.034
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M7",
+          "cup_axis": 19.97581915430819,
+          "front_surface": 21.189747519901733,
+          "approach_travel": 19.11422279148328
+        },
+        {
+          "mount_id": "M8",
+          "cup_axis": 0.014148829146184802,
+          "front_surface": 1.781725573627267,
+          "approach_travel": 1.2923462423911085
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1066,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.465722467859493
+      }
+    },
+    {
+      "layout_seed": 2958594701,
+      "layout": {
+        "M1": "apple_2",
+        "M2": "orange_3",
+        "M3": "orange_1",
+        "M4": "apple_1",
+        "M5": "pear_2",
+        "M6": "pear_3",
+        "M7": "pear_1",
+        "M8": "orange_2"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M4",
+          "fruit": "apple_1",
+          "sim_seconds": 125.534
+        },
+        {
+          "mount_id": "M1",
+          "fruit": "apple_2",
+          "sim_seconds": 282.968
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M4",
+          "cup_axis": 5.007185075872404,
+          "front_surface": 6.04010388628558,
+          "approach_travel": 4.611540522183919
+        },
+        {
+          "mount_id": "M1",
+          "cup_axis": 10.2829558339082,
+          "front_surface": 10.913453388274363,
+          "approach_travel": 10.081709665897305
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1013,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4641226039855155
+      }
+    },
+    {
+      "layout_seed": 3119168388,
+      "layout": {
+        "M1": "pear_3",
+        "M2": "pear_1",
+        "M3": "pear_2",
+        "M4": "orange_2",
+        "M5": "apple_1",
+        "M6": "orange_1",
+        "M7": "orange_3",
+        "M8": "apple_2"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M5",
+          "fruit": "apple_1",
+          "sim_seconds": 122.668
+        },
+        {
+          "mount_id": "M8",
+          "fruit": "apple_2",
+          "sim_seconds": 293.234
+        }
+      ],
+      "max_distractor_motion_mm": 0.483,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M5",
+          "cup_axis": 4.996860241397327,
+          "front_surface": 6.250540470381428,
+          "approach_travel": 4.532744650529123
+        },
+        {
+          "mount_id": "M8",
+          "cup_axis": 0.014148829635612554,
+          "front_surface": 1.7817255835189951,
+          "approach_travel": 1.2923469045951252
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1046,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4368137180899083
+      }
+    },
+    {
+      "layout_seed": 3145376833,
+      "layout": {
+        "M1": "orange_2",
+        "M2": "pear_3",
+        "M3": "orange_3",
+        "M4": "pear_2",
+        "M5": "pear_1",
+        "M6": "apple_2",
+        "M7": "orange_1",
+        "M8": "apple_1"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M6",
+          "fruit": "apple_2",
+          "sim_seconds": 131.634
+        },
+        {
+          "mount_id": "M8",
+          "fruit": "apple_1",
+          "sim_seconds": 302.1
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M6",
+          "cup_axis": 10.007421958454037,
+          "front_surface": 11.160123201545705,
+          "approach_travel": 8.669603705182688
+        },
+        {
+          "mount_id": "M8",
+          "cup_axis": 0.014109408809614829,
+          "front_surface": 1.7813660318842106,
+          "approach_travel": 1.2919669996396925
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1073,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4370533968609465
+      }
+    },
+    {
+      "layout_seed": 3869023485,
+      "layout": {
+        "M1": "apple_1",
+        "M2": "orange_3",
+        "M3": "pear_3",
+        "M4": "pear_1",
+        "M5": "orange_1",
+        "M6": "orange_2",
+        "M7": "pear_2",
+        "M8": "apple_2"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M1",
+          "fruit": "apple_1",
+          "sim_seconds": 123.168
+        },
+        {
+          "mount_id": "M8",
+          "fruit": "apple_2",
+          "sim_seconds": 293.7
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M1",
+          "cup_axis": 10.282955771382758,
+          "front_surface": 10.913454790387595,
+          "approach_travel": 10.081707766866863
+        },
+        {
+          "mount_id": "M8",
+          "cup_axis": 0.014321657183520969,
+          "front_surface": 1.783146155134636,
+          "approach_travel": 1.3660417125825939
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1047,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4636923020024355
+      }
+    },
+    {
+      "layout_seed": 3922256768,
+      "layout": {
+        "M1": "pear_2",
+        "M2": "orange_1",
+        "M3": "apple_2",
+        "M4": "orange_2",
+        "M5": "apple_1",
+        "M6": "orange_3",
+        "M7": "pear_1",
+        "M8": "pear_3"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M3",
+          "fruit": "apple_2",
+          "sim_seconds": 152.6
+        },
+        {
+          "mount_id": "M5",
+          "fruit": "apple_1",
+          "sim_seconds": 309.668
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M3",
+          "cup_axis": 5.827344877714819,
+          "front_surface": 5.98739563179682,
+          "approach_travel": 5.345237368193198
+        },
+        {
+          "mount_id": "M5",
+          "cup_axis": 4.996860260841907,
+          "front_surface": 6.250539106926306,
+          "approach_travel": 4.532774406903713
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1097,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4656235194695881
+      }
+    },
+    {
+      "layout_seed": 4209089126,
+      "layout": {
+        "M1": "pear_3",
+        "M2": "orange_3",
+        "M3": "pear_1",
+        "M4": "orange_2",
+        "M5": "apple_2",
+        "M6": "apple_1",
+        "M7": "pear_2",
+        "M8": "orange_1"
+      },
+      "success": true,
+      "error": null,
+      "phase": "observe",
+      "mount": "",
+      "deposits": [
+        {
+          "mount_id": "M6",
+          "fruit": "apple_1",
+          "sim_seconds": 131.634
+        },
+        {
+          "mount_id": "M5",
+          "fruit": "apple_2",
+          "sim_seconds": 288.7
+        }
+      ],
+      "max_distractor_motion_mm": 0.368,
+      "contact_angles_deg": [
+        {
+          "mount_id": "M6",
+          "cup_axis": 10.007421958454037,
+          "front_surface": 11.160123201545705,
+          "approach_travel": 8.669603705182688
+        },
+        {
+          "mount_id": "M5",
+          "cup_axis": 4.996662714542122,
+          "front_surface": 6.252034869161236,
+          "approach_travel": 4.629542738813194
+        }
+      ],
+      "picked_distractors": [],
+      "adapter": {
+        "config": {
+          "mode": "adapter",
+          "max_relative_target_deg": 2.0,
+          "command_interval_s": 0.3,
+          "deadband_deg": 0.2,
+          "tracking_limit_deg": 15.0,
+          "pump_on": 0.6,
+          "pump_off": 0.4
+        },
+        "joint_limits_deg": [
+          [
+            -160.0,
+            160.0
+          ],
+          [
+            -74.99,
+            90.0
+          ],
+          [
+            -174.99,
+            45.0
+          ],
+          [
+            -154.99,
+            154.99
+          ],
+          [
+            -100.0,
+            100.0
+          ],
+          [
+            -179.9,
+            179.9
+          ]
+        ],
+        "joint_writes": 1030,
+        "min_write_interval_s": 0.2999999999993008,
+        "max_step_from_measured_deg": 2.0,
+        "max_tracking_error_deg": 1.4662391212382602
+      }
+    }
+  ]
+}

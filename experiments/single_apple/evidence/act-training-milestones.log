@@ -1,0 +1,6 @@
+1038	INFO 2026-12-03 15:33:39 ot_train.py:292 Creating policy
+2158	INFO 2026-12-03 15:43:28 ot_train.py:651 Checkpoint policy after step 1000
+3259	INFO 2026-12-03 15:51:34 ot_train.py:651 Checkpoint policy after step 2000
+4360	INFO 2026-12-03 15:59:30 ot_train.py:651 Checkpoint policy after step 3000
+5461	INFO 2026-12-03 16:07:37 ot_train.py:651 Checkpoint policy after step 4000
+6562	INFO 2026-12-03 16:15:13 ot_train.py:651 Checkpoint policy after step 5000

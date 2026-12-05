@@ -1,0 +1,549 @@
+{
+  "original_source": "data/front_pick_act/comparison.json",
+  "scope": "Final paired 5,000-update comparison and scripted control",
+  "test": {
+    "real_only": {
+      "layouts": 8,
+      "completed_harvests": 0,
+      "apples_settled_at_end": 0,
+      "apples_detached": 0,
+      "nonapple_picks": 0,
+      "layouts_with_distractor_motion_over_3mm": 0,
+      "median_closest_tip_to_first_apple_center_mm": 109.18,
+      "min_write_interval_s": 0.3,
+      "max_write_from_measured_deg": 1.925962,
+      "outcomes": {
+        "stationary for 15 s": 4,
+        "pick deadline": 4
+      }
+    },
+    "mixed": {
+      "layouts": 8,
+      "completed_harvests": 0,
+      "apples_settled_at_end": 0,
+      "apples_detached": 0,
+      "nonapple_picks": 0,
+      "layouts_with_distractor_motion_over_3mm": 0,
+      "median_closest_tip_to_first_apple_center_mm": 96.58,
+      "min_write_interval_s": 0.3,
+      "max_write_from_measured_deg": 1.683498,
+      "outcomes": {
+        "pick deadline": 3,
+        "stationary for 15 s": 5
+      }
+    }
+  },
+  "paired_test": [
+    {
+      "seed": 41,
+      "first_target": [
+        "M1"
+      ],
+      "initial_joints_deg": [
+        -74.84,
+        64.88,
+        -141.03,
+        -81.51,
+        54.98,
+        0
+      ],
+      "real_only": {
+        "status": "stationary for 15 s",
+        "settled": [],
+        "nearest_first_mm": [
+          139.68
+        ],
+        "replay": "evaluation/test/real_only/05000/41/rollout.mp4"
+      },
+      "mixed": {
+        "status": "pick deadline",
+        "settled": [],
+        "nearest_first_mm": [
+          109.45
+        ],
+        "replay": "evaluation/test/mixed/05000/41/rollout.mp4"
+      }
+    },
+    {
+      "seed": 21,
+      "first_target": [
+        "M6"
+      ],
+      "initial_joints_deg": [
+        -74.84,
+        64.88,
+        -141.03,
+        -81.51,
+        54.98,
+        0
+      ],
+      "real_only": {
+        "status": "pick deadline",
+        "settled": [],
+        "nearest_first_mm": [
+          79.58
+        ],
+        "replay": "evaluation/test/real_only/05000/21/rollout.mp4"
+      },
+      "mixed": {
+        "status": "stationary for 15 s",
+        "settled": [],
+        "nearest_first_mm": [
+          67.2
+        ],
+        "replay": "evaluation/test/mixed/05000/21/rollout.mp4"
+      }
+    },
+    {
+      "seed": 27,
+      "first_target": [
+        "M3"
+      ],
+      "initial_joints_deg": [
+        -74.84,
+        64.88,
+        -141.03,
+        -81.51,
+        54.98,
+        0
+      ],
+      "real_only": {
+        "status": "pick deadline",
+        "settled": [],
+        "nearest_first_mm": [
+          22.31
+        ],
+        "replay": "evaluation/test/real_only/05000/27/rollout.mp4"
+      },
+      "mixed": {
+        "status": "pick deadline",
+        "settled": [],
+        "nearest_first_mm": [
+          88.15
+        ],
+        "replay": "evaluation/test/mixed/05000/27/rollout.mp4"
+      }
+    },
+    {
+      "seed": 197,
+      "first_target": [
+        "M8"
+      ],
+      "initial_joints_deg": [
+        -74.84,
+        64.88,
+        -141.03,
+        -81.51,
+        54.98,
+        0
+      ],
+      "real_only": {
+        "status": "stationary for 15 s",
+        "settled": [],
+        "nearest_first_mm": [
+          107.45
+        ],
+        "replay": "evaluation/test/real_only/05000/197/rollout.mp4"
+      },
+      "mixed": {
+        "status": "stationary for 15 s",
+        "settled": [],
+        "nearest_first_mm": [
+          138.8
+        ],
+        "replay": "evaluation/test/mixed/05000/197/rollout.mp4"
+      }
+    },
+    {
+      "seed": 50,
+      "first_target": [
+        "M5"
+      ],
+      "initial_joints_deg": [
+        -72,
+        61,
+        -137,
+        -78,
+        51,
+        3
+      ],
+      "real_only": {
+        "status": "stationary for 15 s",
+        "settled": [],
+        "nearest_first_mm": [
+          139.92
+        ],
+        "replay": "evaluation/test/real_only/05000/50/rollout.mp4"
+      },
+      "mixed": {
+        "status": "stationary for 15 s",
+        "settled": [],
+        "nearest_first_mm": [
+          105.0
+        ],
+        "replay": "evaluation/test/mixed/05000/50/rollout.mp4"
+      }
+    },
+    {
+      "seed": 30,
+      "first_target": [
+        "M2"
+      ],
+      "initial_joints_deg": [
+        -72,
+        61,
+        -137,
+        -78,
+        51,
+        3
+      ],
+      "real_only": {
+        "status": "stationary for 15 s",
+        "settled": [],
+        "nearest_first_mm": [
+          323.13
+        ],
+        "replay": "evaluation/test/real_only/05000/30/rollout.mp4"
+      },
+      "mixed": {
+        "status": "pick deadline",
+        "settled": [],
+        "nearest_first_mm": [
+          81.97
+        ],
+        "replay": "evaluation/test/mixed/05000/30/rollout.mp4"
+      }
+    },
+    {
+      "seed": 28,
+      "first_target": [
+        "M7"
+      ],
+      "initial_joints_deg": [
+        -72,
+        61,
+        -137,
+        -78,
+        51,
+        3
+      ],
+      "real_only": {
+        "status": "pick deadline",
+        "settled": [],
+        "nearest_first_mm": [
+          110.91
+        ],
+        "replay": "evaluation/test/real_only/05000/28/rollout.mp4"
+      },
+      "mixed": {
+        "status": "stationary for 15 s",
+        "settled": [],
+        "nearest_first_mm": [
+          118.61
+        ],
+        "replay": "evaluation/test/mixed/05000/28/rollout.mp4"
+      }
+    },
+    {
+      "seed": 236,
+      "first_target": [
+        "M4"
+      ],
+      "initial_joints_deg": [
+        -72,
+        61,
+        -137,
+        -78,
+        51,
+        3
+      ],
+      "real_only": {
+        "status": "pick deadline",
+        "settled": [],
+        "nearest_first_mm": [
+          74.29
+        ],
+        "replay": "evaluation/test/real_only/05000/236/rollout.mp4"
+      },
+      "mixed": {
+        "status": "stationary for 15 s",
+        "settled": [],
+        "nearest_first_mm": [
+          83.23
+        ],
+        "replay": "evaluation/test/mixed/05000/236/rollout.mp4"
+      }
+    }
+  ],
+  "scripted_positive_control": {
+    "layouts": 8,
+    "completed_harvests": 8,
+    "apples_settled_at_end": 16,
+    "apples_detached": 16,
+    "nonapple_picks": 0,
+    "layouts_with_distractor_motion_over_3mm": 0,
+    "median_closest_tip_to_first_apple_center_mm": 17.45,
+    "min_write_interval_s": 0.3,
+    "max_write_from_measured_deg": 1.949632,
+    "outcomes": {
+      "success": 8
+    }
+  },
+  "control_saturation_diagnosis": {
+    "mixed_vs_teacher": [
+      {
+        "terminal_outward_limit_joints": [],
+        "terminal_max_bounded_offset_deg": 0.475,
+        "seed": 197,
+        "mount": "M8",
+        "outcome": "stationary for 15 s",
+        "closest_mm": 138.8,
+        "terminal_request_past_joint_limit": [],
+        "terminal_max_request_change_after_range_clip_deg": 0.475,
+        "cup_separation_at_30s_mm": 85.1,
+        "largest_joint_separation_at_30s_deg": 43.3,
+        "last_15s_max_encoder_range_deg": 0.0,
+        "terminal_requested_minus_measured_deg": [
+          -0.115,
+          -0.147,
+          -0.475,
+          -0.221,
+          0.066,
+          -0.002
+        ],
+        "pump_on_s": 113.9
+      },
+      {
+        "terminal_outward_limit_joints": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "terminal_max_bounded_offset_deg": 0.161,
+        "seed": 21,
+        "mount": "M6",
+        "outcome": "stationary for 15 s",
+        "closest_mm": 67.2,
+        "terminal_request_past_joint_limit": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "terminal_max_request_change_after_range_clip_deg": 0.161,
+        "cup_separation_at_30s_mm": 78.06,
+        "largest_joint_separation_at_30s_deg": 34.75,
+        "last_15s_max_encoder_range_deg": 0.0,
+        "terminal_requested_minus_measured_deg": [
+          -0.069,
+          -0.673,
+          0.436,
+          1.149,
+          0.13,
+          -0.161
+        ],
+        "pump_on_s": 0.0
+      },
+      {
+        "terminal_outward_limit_joints": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "terminal_max_bounded_offset_deg": 0.19,
+        "seed": 236,
+        "mount": "M4",
+        "outcome": "stationary for 15 s",
+        "closest_mm": 83.23,
+        "terminal_request_past_joint_limit": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "terminal_max_request_change_after_range_clip_deg": 0.19,
+        "cup_separation_at_30s_mm": 81.03,
+        "largest_joint_separation_at_30s_deg": 41.36,
+        "last_15s_max_encoder_range_deg": 0.0,
+        "terminal_requested_minus_measured_deg": [
+          -0.134,
+          -0.54,
+          0.473,
+          1.235,
+          0.268,
+          -0.19
+        ],
+        "pump_on_s": 0.0
+      },
+      {
+        "terminal_outward_limit_joints": [
+          3,
+          4,
+          5
+        ],
+        "terminal_max_bounded_offset_deg": 0.605,
+        "seed": 27,
+        "mount": "M3",
+        "outcome": "pick deadline",
+        "closest_mm": 88.15,
+        "terminal_request_past_joint_limit": [
+          3,
+          4,
+          5
+        ],
+        "terminal_max_request_change_after_range_clip_deg": 0.605,
+        "cup_separation_at_30s_mm": 70.34,
+        "largest_joint_separation_at_30s_deg": 30.89,
+        "last_15s_max_encoder_range_deg": 16.685,
+        "terminal_requested_minus_measured_deg": [
+          -0.091,
+          -0.605,
+          0.407,
+          1.198,
+          0.228,
+          -0.191
+        ],
+        "pump_on_s": 0.0
+      },
+      {
+        "terminal_outward_limit_joints": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "terminal_max_bounded_offset_deg": 0.189,
+        "seed": 28,
+        "mount": "M7",
+        "outcome": "stationary for 15 s",
+        "closest_mm": 118.61,
+        "terminal_request_past_joint_limit": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "terminal_max_request_change_after_range_clip_deg": 0.189,
+        "cup_separation_at_30s_mm": 96.57,
+        "largest_joint_separation_at_30s_deg": 47.69,
+        "last_15s_max_encoder_range_deg": 0.0,
+        "terminal_requested_minus_measured_deg": [
+          0.046,
+          -0.588,
+          0.361,
+          1.157,
+          0.177,
+          -0.189
+        ],
+        "pump_on_s": 0.0
+      },
+      {
+        "terminal_outward_limit_joints": [
+          3,
+          4
+        ],
+        "terminal_max_bounded_offset_deg": 0.452,
+        "seed": 30,
+        "mount": "M2",
+        "outcome": "pick deadline",
+        "closest_mm": 81.97,
+        "terminal_request_past_joint_limit": [
+          3,
+          4
+        ],
+        "terminal_max_request_change_after_range_clip_deg": 0.452,
+        "cup_separation_at_30s_mm": 79.93,
+        "largest_joint_separation_at_30s_deg": 22.8,
+        "last_15s_max_encoder_range_deg": 9.158,
+        "terminal_requested_minus_measured_deg": [
+          0.014,
+          -0.452,
+          0.21,
+          1.037,
+          0.13,
+          -0.163
+        ],
+        "pump_on_s": 17.767
+      },
+      {
+        "terminal_outward_limit_joints": [
+          3,
+          4
+        ],
+        "terminal_max_bounded_offset_deg": 0.486,
+        "seed": 41,
+        "mount": "M1",
+        "outcome": "pick deadline",
+        "closest_mm": 109.45,
+        "terminal_request_past_joint_limit": [
+          3,
+          4
+        ],
+        "terminal_max_request_change_after_range_clip_deg": 0.486,
+        "cup_separation_at_30s_mm": 79.32,
+        "largest_joint_separation_at_30s_deg": 31.95,
+        "last_15s_max_encoder_range_deg": 11.193,
+        "terminal_requested_minus_measured_deg": [
+          -0.064,
+          -0.486,
+          0.088,
+          0.655,
+          0.129,
+          -0.157
+        ],
+        "pump_on_s": 0.0
+      },
+      {
+        "terminal_outward_limit_joints": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "terminal_max_bounded_offset_deg": 0.171,
+        "seed": 50,
+        "mount": "M5",
+        "outcome": "stationary for 15 s",
+        "closest_mm": 105.0,
+        "terminal_request_past_joint_limit": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "terminal_max_request_change_after_range_clip_deg": 0.171,
+        "cup_separation_at_30s_mm": 114.2,
+        "largest_joint_separation_at_30s_deg": 35.96,
+        "last_15s_max_encoder_range_deg": 0.443,
+        "terminal_requested_minus_measured_deg": [
+          -0.131,
+          -0.641,
+          0.421,
+          1.035,
+          0.258,
+          -0.171
+        ],
+        "pump_on_s": 0.0
+      }
+    ],
+    "m6_same_pose": {
+      "n": 190,
+      "approach_samples": 52,
+      "mean_largest_joint_difference_deg": 0.6120261129648537,
+      "mean_wrist_j4_signed_error_deg": 0.4795012859441234,
+      "pump_agreement": 52,
+      "development": [
+        900
+      ],
+      "heldout": [
+        910,
+        911,
+        914,
+        918,
+        924
+      ]
+    }
+  }
+}

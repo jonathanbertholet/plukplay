@@ -1,0 +1,80 @@
+{
+  "repo": "jonathanb582/set_clean_20261203_131039",
+  "revision": "84fb01f73d81f5b30b9c0b4b5b0a14fbc5fcaeb5",
+  "camera": "standing_cam",
+  "image_size": [
+    640,
+    480
+  ],
+  "state_order": [
+    "joint1_deg",
+    "joint2_deg",
+    "joint3_deg",
+    "joint4_deg",
+    "joint5_deg",
+    "joint6_deg",
+    "pump"
+  ],
+  "frames": [
+    {
+      "file": "episode_001_frame_1500.png",
+      "label": "linked_frame",
+      "video": "videos/observation.images.standing_cam/chunk-000/file-001.mp4",
+      "video_frame_index": 1500,
+      "data": "data/chunk-000/file-001.parquet",
+      "episode": 1,
+      "timestamp": 50.0,
+      "observation.state": [
+        -78.66000366210938,
+        29.09000015258789,
+        2.0199999809265137,
+        -49.130001068115234,
+        -74.79000091552734,
+        154.50999450683594,
+        0.0
+      ],
+      "index": 3077,
+      "frame_index": 1500
+    },
+    {
+      "file": "episode_002_frame_1261.png",
+      "label": "bare_panel",
+      "video": "videos/observation.images.standing_cam/chunk-000/file-002.mp4",
+      "video_frame_index": 1261,
+      "data": "data/chunk-000/file-002.parquet",
+      "episode": 2,
+      "timestamp": 42.03333282470703,
+      "observation.state": [
+        -92.80999755859375,
+        77.51000213623047,
+        -44.81999969482422,
+        -46.400001525878906,
+        -66.18000030517578,
+        -171.47000122070312,
+        0.0
+      ],
+      "index": 4415,
+      "frame_index": 1261
+    },
+    {
+      "file": "episode_004_frame_0000.png",
+      "label": "mounted_fruit",
+      "video": "videos/observation.images.standing_cam/chunk-000/file-004.mp4",
+      "video_frame_index": 0,
+      "data": "data/chunk-000/file-004.parquet",
+      "episode": 4,
+      "timestamp": 0.0,
+      "observation.state": [
+        -110.30000305175781,
+        3.1600000858306885,
+        -28.739999771118164,
+        -69.69000244140625,
+        -63.279998779296875,
+        -140.27000427246094,
+        0.0
+      ],
+      "index": 6234,
+      "frame_index": 0
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Scan: ['M1', 'M8']
+Selecting M1 at 0.0s
+Confirmed apple_1 in red basket at 123.2s
+Scan: ['M8']
+Selecting M8 at 158.2s
+Confirmed apple_2 in red basket at 293.7s
+Scan: []

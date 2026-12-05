@@ -1,0 +1,17 @@
+{
+  "checkpoint": "70eb0026888667a212d34aa71f7e4e37a0857792d0d99ccb705c6aad65906e79",
+  "passed": 5,
+  "attempts": 5,
+  "seeds": [
+    910,
+    911,
+    914,
+    918,
+    924
+  ],
+  "max_neighbor_motion_mm": 0.368,
+  "max_approach_angle_deg": 7.387960031993851,
+  "max_joint_write_deg": 1.6704039505192094,
+  "minimum_write_interval_s": 0.3,
+  "settled_confirmation_s": 1.0
+}

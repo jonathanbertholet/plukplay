@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ACT fine-tune · Northstar</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#172921;font:16px/1.5 system-ui,sans-serif}main{max-width:920px;margin:auto;padding:35px 5vw 60px}header{font-weight:620;padding-bottom:14px;border-bottom:1px solid #c5cec3}h1{font-size:clamp(34px,6vw,54px);line-height:1.04;letter-spacing:-.05em;margin:28px 0 15px}p{margin:0 0 18px;color:#425247}section{margin:20px 0;padding:24px;border:1px solid #d5dad1;border-radius:10px;background:white}progress{width:100%;height:13px;accent-color:#347a4b}h2{font-size:21px;margin:0 0 8px}dl{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-bottom:0}dt,small{font-size:13px;color:#526357}dd{font-size:21px;font-weight:600;margin:0}a{color:#17643d}@media(max-width:540px){dl{grid-template-columns:1fr 1fr}}
+.plot{width:100%;height:auto;display:block;touch-action:pan-y}.plot text{fill:#4c6053;font:13px system-ui}.plot .grid{stroke:#dbe4dc}.plot .save{stroke:#8c9b8e;stroke-dasharray:4 4}.plot .line{stroke:#226d4c;stroke-width:2;fill:none;stroke-linejoin:round}.plot .focus{fill:#183c2a;stroke:#fff;stroke-width:2}.plot:focus-visible{outline:2px solid #347a4b}.note{font-size:14px;color:#526357;margin-bottom:8px}#readout{font-variant-numeric:tabular-nums}
+#evaluation table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}#evaluation th,#evaluation td{padding:7px 5px;text-align:right;border-bottom:1px solid #d5dad1}#evaluation th:first-child,#evaluation td:first-child{text-align:left}#evaluation select{max-width:100%;font:inherit;margin:12px 0;padding:5px}#replay{display:block;width:100%;max-width:640px;border-radius:6px}
+</style>
+<main><header>Northstar / Robotics</header><h1>ACT fine-tune</h1><p>Local Mac GPU · Single-apple picking</p>
+<section><h2 id="stage">Reading training log…</h2><p id="steps"></p><progress id="bar" max="10000" value="0" aria-label="Optimizer updates"></progress>
+<dl><div><dt>Training loss</dt><dd id="loss">—</dd></div><div><dt>Latest checkpoint</dt><dd id="checkpoint">—</dd></div><div><dt>Estimated time left</dt><dd id="eta">—</dd></div></dl></section>
+<section><h2>Training loss</h2><p class="note">Each point averages 10 optimizer updates. Dashed lines mark saved checkpoints.</p>
+<svg class="plot" id="plot" viewBox="0 0 760 228" role="img" aria-label="Training loss by optimizer update. Use the arrow keys to inspect points." tabindex="0"></svg>
+<small id="readout">Waiting for loss values…</small></section>
+<section id="evaluation"><h2>MuJoCo picking trials</h2><p id="trial-progress" class="note">Loading recorded trials…</p>
+<table><thead><tr><th>Update</th><th>Trials</th><th>Picked</th><th>Released</th><th>Success</th></tr></thead><tbody id="score"></tbody></table>
+<p id="controls" class="note"></p>
+<div id="playback" hidden><label for="trial">Replay </label><select id="trial"></select><video id="replay" controls preload="metadata" playsinline></video><small id="outcome"></small></div></section>
+<p id="cadence" class="note">Checkpoints save every 1,000 optimizer updates.</p>
+<p>896 synthetic training episodes · 104 held out · Batch size 8 · Learning rate 0.00001</p>
+<p><a href="https://huggingface.co/plukplay/act_set_clean_20261203">Base ACT model</a> · <a href="https://huggingface.co/datasets/jonathanb582/mecharm270_apple_pick_one_synthetic_v1">Training dataset</a><span id="published" hidden> · <a id="url">Fine-tuned model</a></span></p><small id="stamp"></small>
+</main><script>
+const byId=id=>document.getElementById(id);
+let lossPoints=[], focusIndex=null, lastPlot='';
+const svg=(kind, attrs, value)=>{const n=document.createElementNS('http://www.w3.org/2000/svg',kind);for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);if(value!==undefined)n.textContent=value;return n};
+function drawLoss(s){
+  if(!s.loss_series?.length)return;
+  const key=s.loss_series.length+'/'+s.checkpoint+'/'+focusIndex;if(key===lastPlot)return;lastPlot=key;
+  lossPoints=s.loss_series;
+  const chart=byId('plot'),left=53,right=742,top=14,bottom=182,end=Math.max(10,lossPoints.at(-1)[0]);
+  const maxY=Math.max(0.1,Math.ceil(Math.max(...lossPoints.map(p=>p[1]))*10)/10);
+  const x=v=>left+(right-left)*v/end, y=v=>bottom-(bottom-top)*v/maxY, nodes=[];
+  for(let i=0;i<=4;i++){
+    const level=maxY*i/4,at=y(level);
+    nodes.push(svg('line',{x1:left,x2:right,y1:at,y2:at,class:'grid'}),svg('text',{x:left-8,y:at+4,'text-anchor':'end'},level.toFixed(2)));
+    const tick=Math.round(end*i/4);
+    nodes.push(svg('text',{x:x(tick),y:bottom+18,'text-anchor':i===0?'start':i===4?'end':'middle'},tick.toLocaleString()));
+  }
+  nodes.push(svg('text',{x:(left+right)/2,y:222,'text-anchor':'middle'},'Optimizer update'));
+  for(let i=s.save_every;i>0&&i<=s.checkpoint&&i<=end;i+=s.save_every)
+    nodes.push(svg('line',{x1:x(i),x2:x(i),y1:top,y2:bottom,class:'save'}));
+  nodes.push(svg('polyline',{points:lossPoints.map(([step,loss])=>x(step)+','+y(loss)).join(' '),class:'line'}));
+  const [step,loss]=lossPoints[focusIndex??lossPoints.length-1];
+  nodes.push(svg('circle',{cx:x(step),cy:y(loss),r:4.5,class:'focus'}));
+  chart.replaceChildren(...nodes);byId('readout').textContent='Update '+step.toLocaleString()+' · Training loss '+loss.toFixed(3);
+}
+let latest;
+let trials=[],trialVersion='';
+function selectReplay(){
+  const result=trials[Number(byId('trial').value)];if(!result)return;
+  byId('replay').src='evaluation/'+result.video;
+  const resultText=result.success?'Apple settled in the red basket':result.other_grasps.length?'Grasped a different fruit':result.picked_target?'Target grasped, placement incomplete':'Target not grasped';
+  byId('outcome').textContent=resultText+' · Closest cup-to-apple center '+result.minimum_tip_to_center_mm+' mm';
+}
+byId('trial').addEventListener('change',selectReplay);
+async function refreshTrials(){
+  try{
+    const response=await fetch('evaluation/summary.json',{cache:'no-store'});if(!response.ok)return;
+    const report=await response.json(),key=report.results.length+'/'+report.expected;if(key===trialVersion)return;trialVersion=key;
+    const first=!trials.length;trials=report.results;
+    byId('trial-progress').textContent=trials.length+' of '+report.expected+' trials finished · Up to '+report.horizon_seconds+' simulated seconds per trial · Starts near the tree';
+    const steps=[...new Set(trials.map(r=>r.checkpoint))].sort((a,b)=>a-b);
+    byId('score').replaceChildren(...steps.map(step=>{const rs=trials.filter(r=>r.checkpoint===step),tr=document.createElement('tr');for(const v of [step.toLocaleString(),rs.length,...['picked_target','released_target','success'].map(k=>rs.filter(r=>r[k]).length)]){const td=document.createElement('td');td.textContent=v;tr.append(td)}return tr}));
+    const select=byId('trial'),selected=select.value;
+    select.replaceChildren(...trials.map((r,i)=>new Option(r.checkpoint.toLocaleString()+' · '+r.cell.replaceAll('_',' ')+' · start '+(r.start_number??1),String(i))));
+    select.value=first?'0':selected;byId('playback').hidden=false;if(first)selectReplay();
+  }catch{}
+}
+refreshTrials();setInterval(refreshTrials,5000);
+async function showControls(){
+  try{const response=await fetch('evaluation/reference_results.json',{cache:'no-store'});if(!response.ok)return;
+  const rows=await response.json(),labels=rows.filter(r=>r.signal==='action');
+  byId('controls').textContent='Recorded actions completed '+labels.filter(r=>r.success).length+' of '+labels.length+' picks on the first start in each layout.';
+  }catch{}
+}
+showControls();
+byId('plot').addEventListener('pointermove',ev=>{
+  if(!lossPoints.length)return;
+  const rect=ev.currentTarget.getBoundingClientRect(), fraction=Math.max(0,Math.min(1,((ev.clientX-rect.left)*760/rect.width-53)/689));
+  const target=fraction*lossPoints.at(-1)[0];let i=0;while(i+1<lossPoints.length&&Math.abs(lossPoints[i+1][0]-target)<Math.abs(lossPoints[i][0]-target))i++;
+  focusIndex=i;drawLoss(latest);
+});
+byId('plot').addEventListener('pointerleave',()=>{focusIndex=null;if(latest)drawLoss(latest)});
+byId('plot').addEventListener('keydown',ev=>{if(!lossPoints.length||!['ArrowLeft','ArrowRight','Home','End'].includes(ev.key))return;ev.preventDefault();const i=focusIndex??lossPoints.length-1;focusIndex=ev.key==='Home'?0:ev.key==='End'?lossPoints.length-1:Math.max(0,Math.min(lossPoints.length-1,i+(ev.key==='ArrowLeft'?-1:1)));drawLoss(latest)});
+async function refresh(){try{const res=await fetch('status.json',{cache:'no-store'});if(!res.ok)return;const s=await res.json();latest=s;drawLoss(s);byId('stage').textContent=s.stage;byId('steps').textContent=s.step.toLocaleString()+' of '+s.target.toLocaleString()+' updates';byId('bar').max=s.target;byId('bar').value=s.step;byId('loss').textContent=s.loss??'—';byId('checkpoint').textContent=s.checkpoint?s.checkpoint.toLocaleString():'—';byId('eta').textContent=s.eta??'—';byId('stamp').textContent='Updated '+new Date(s.updated).toLocaleTimeString();if(s.url){byId('url').href=s.url;byId('published').hidden=false}}catch{byId('stamp').textContent='Waiting for the local trainer'}}refresh();setInterval(refresh,5000);
+</script></html>

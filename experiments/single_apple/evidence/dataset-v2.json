@@ -1,0 +1,15 @@
+{
+  "repo_id": "jonathanb582/mecharm270_apple_pick_one_v2",
+  "episodes": 1024,
+  "real": 24,
+  "simulation": 1000,
+  "frames": 236332,
+  "splits": {
+    "train": 912,
+    "validation": 106,
+    "test": 6
+  },
+  "url": "https://huggingface.co/datasets/jonathanb582/mecharm270_apple_pick_one_v2",
+  "commit": "929fe057c378b088830a683bf1c8bcd6814cbbe8",
+  "private": true
+}

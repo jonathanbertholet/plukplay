@@ -1,0 +1,38 @@
+{
+  "mode": "real_only",
+  "seed": 41,
+  "batch_size": 8,
+  "lr": 5e-05,
+  "checkpoints": [
+    1000,
+    2000,
+    5000
+  ],
+  "optimizer": "AdamW",
+  "weight_decay": 0.0001,
+  "clip_grad_norm": 1,
+  "windows_by_clip": {
+    "real_00-04": 78,
+    "real_01-03": 92,
+    "real_06-02": 51,
+    "real_10-01": 118,
+    "real_11-01": 103,
+    "real_11-03": 41,
+    "real_11-06": 45,
+    "real_12-01": 122,
+    "real_12-04": 46,
+    "real_13-02": 41,
+    "real_14-02": 48,
+    "real_15-02": 42,
+    "real_16-01": 109,
+    "real_17-01": 81,
+    "real_18-02": 49,
+    "real_19-02": 36
+  },
+  "objective": "masked smooth L1 joint deltas + pump binary cross entropy (logits)",
+  "base_sha256": "455df458739fa9a5aab4c52f0c34fe829d6123e9118bb6eb2dbad1ea23cd918b",
+  "trainable_parameters": 23026311,
+  "frozen_backbone_parameters": 11166912,
+  "source_mix": "8 real per batch",
+  "step": 5000
+}

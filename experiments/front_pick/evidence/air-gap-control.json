@@ -1,0 +1,10 @@
+{
+  "archived_proximity": {
+    "latched": true,
+    "minimum_pre_latch_mesh_gap_mm": 3.4753572405303728
+  },
+  "loaded_contact": {
+    "latched": false,
+    "minimum_pre_latch_mesh_gap_mm": 4.3139458474815395
+  }
+}

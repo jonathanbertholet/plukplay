@@ -20,8 +20,8 @@ The frozen controller completed **270/270 MuJoCo confirmation cases with 382 dep
 | Directory | What it contains |
 | --- | --- |
 | [`station/`](station/README.md) | Customized LeLab, the MechArm adapter, physical station MCP, and the [organizer revision and guard patch](station/UPSTREAM.md). |
-| [`simulation/`](simulation/) | The ElRobot rehearsal scene and MCP, with the shared MechArm twin runtime under [`simulation/mecharm/`](simulation/mecharm/). |
-| [`experiments/`](experiments/README.md) | The experiment catalogue and shared front-pick and waypoint ACT policy source. |
+| [`simulation/`](simulation/) | The ElRobot rehearsal scene and MCP, plus the [MechArm twin, scripted harvest and replay tools](simulation/mecharm/README.md). |
+| [`experiments/`](experiments/README.md) | Perception, magnet-guided control, single-apple data and direct ACT, and waypoint ACT source with dataset links, logs and results. |
 | [`tools/`](tools/) | [Launchers](tools/launchers/), the [operator console](tools/foundation/), the [ElRobot pilot](tools/pilot/README.md), and [Jetson setup](tools/jetson/README.md). |
 | [`config/`](config/) | Example configuration for the original event workflow. |
 

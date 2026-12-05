@@ -1,0 +1,4224 @@
+[
+  {
+    "stage": 1,
+    "suite": "fixed M6",
+    "original_summary": "data/front_pick_act/evaluation/stage1/orchard-rim-v4/20261203-223248-637682/summary.json",
+    "batch": "20261203-223248-637682",
+    "checkpoint_sha256": null,
+    "attempts": [
+      {
+        "actor": "Teacher",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.73333333333347,
+        "cup-contact.mp4": "/media/evaluation/stage1/orchard-rim-v4/20261203-223248-637682/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT 1",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.43333333333337,
+        "rollout.mp4": "/media/evaluation/stage1/orchard-rim-v4/20261203-223248-637682/act-1/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage1/orchard-rim-v4/20261203-223248-637682/act-1/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT 2",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.43333333333337,
+        "rollout.mp4": "/media/evaluation/stage1/orchard-rim-v4/20261203-223248-637682/act-2/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage1/orchard-rim-v4/20261203-223248-637682/act-2/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT 3",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.43333333333337,
+        "rollout.mp4": "/media/evaluation/stage1/orchard-rim-v4/20261203-223248-637682/act-3/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage1/orchard-rim-v4/20261203-223248-637682/act-3/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT 4",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.43333333333337,
+        "rollout.mp4": "/media/evaluation/stage1/orchard-rim-v4/20261203-223248-637682/act-4/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage1/orchard-rim-v4/20261203-223248-637682/act-4/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT 5",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.43333333333337,
+        "rollout.mp4": "/media/evaluation/stage1/orchard-rim-v4/20261203-223248-637682/act-5/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage1/orchard-rim-v4/20261203-223248-637682/act-5/cup-contact.mp4"
+      }
+    ]
+  },
+  {
+    "stage": 2,
+    "suite": "eight mounts, nominal",
+    "original_summary": "data/front_pick_act/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/summary.json",
+    "batch": "20261203-224924-134428",
+    "checkpoint_sha256": "b138691c066f1598acdc452a5ed426a174844e90b280c55838195367a727eed0",
+    "attempts": [
+      {
+        "actor": "Teacher",
+        "mount": "M3",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.03333333333351,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M3/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M3",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.833333333333464,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M3/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M3/act/cup-contact.mp4"
+      },
+      {
+        "actor": "Teacher",
+        "mount": "M7",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.73333333333347,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M7/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M7",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.43333333333337,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M7/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M7/act/cup-contact.mp4"
+      },
+      {
+        "actor": "Teacher",
+        "mount": "M1",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.400000000000155,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M1/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.033333333333395,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M1/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M1/act/cup-contact.mp4"
+      },
+      {
+        "actor": "Teacher",
+        "mount": "M5",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.70000000000014,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M5/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M5",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.43333333333337,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M5/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M5/act/cup-contact.mp4"
+      },
+      {
+        "actor": "Teacher",
+        "mount": "M8",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.70000000000014,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M8/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M8",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.43333333333337,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M8/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M8/act/cup-contact.mp4"
+      },
+      {
+        "actor": "Teacher",
+        "mount": "M2",
+        "status": "failed front",
+        "success": false,
+        "settled_seconds": 41.966666666666846,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M2/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M2",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 43.533333333333424,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M2/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M2/act/cup-contact.mp4"
+      },
+      {
+        "actor": "Teacher",
+        "mount": "M6",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.73333333333347,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M6/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M6",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.43333333333337,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M6/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M6/act/cup-contact.mp4"
+      },
+      {
+        "actor": "Teacher",
+        "mount": "M4",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.60000000000014,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M4/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M4",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.13333333333339,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M4/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-224924-134428/M4/act/cup-contact.mp4"
+      }
+    ]
+  },
+  {
+    "stage": 2,
+    "suite": "eight mounts, offsets",
+    "original_summary": "data/front_pick_act/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/summary.json",
+    "batch": "20261203-225156-675144",
+    "checkpoint_sha256": "b138691c066f1598acdc452a5ed426a174844e90b280c55838195367a727eed0",
+    "attempts": [
+      {
+        "actor": "Teacher",
+        "mount": "M3",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.00000000000018,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M3/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M3",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.833333333333464,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M3/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M3/act/cup-contact.mp4"
+      },
+      {
+        "actor": "Teacher",
+        "mount": "M7",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.73333333333347,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M7/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M7",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.43333333333337,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M7/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M7/act/cup-contact.mp4"
+      },
+      {
+        "actor": "Teacher",
+        "mount": "M1",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.400000000000155,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M1/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.033333333333395,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M1/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M1/act/cup-contact.mp4"
+      },
+      {
+        "actor": "Teacher",
+        "mount": "M5",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.70000000000014,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M5/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M5",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.43333333333337,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M5/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M5/act/cup-contact.mp4"
+      },
+      {
+        "actor": "Teacher",
+        "mount": "M8",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.70000000000014,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M8/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M8",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.43333333333337,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M8/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M8/act/cup-contact.mp4"
+      },
+      {
+        "actor": "Teacher",
+        "mount": "M2",
+        "status": "failed front",
+        "success": false,
+        "settled_seconds": 41.76666666666686,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M2/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M2",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 43.73333333333341,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M2/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M2/act/cup-contact.mp4"
+      },
+      {
+        "actor": "Teacher",
+        "mount": "M6",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.73333333333347,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M6/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M6",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.43333333333337,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M6/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M6/act/cup-contact.mp4"
+      },
+      {
+        "actor": "Teacher",
+        "mount": "M4",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 42.60000000000014,
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M4/teacher/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M4",
+        "status": "success",
+        "success": true,
+        "settled_seconds": 44.13333333333339,
+        "rollout.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M4/act/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage2/orchard-rim-v4/20261203-225156-675144/M4/act/cup-contact.mp4"
+      }
+    ]
+  },
+  {
+    "stage": 3,
+    "suite": "fruit selection",
+    "original_summary": "data/front_pick_act/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/summary.json",
+    "batch": "20261203-225627-723605",
+    "checkpoint_sha256": "b138691c066f1598acdc452a5ed426a174844e90b280c55838195367a727eed0",
+    "attempts": [
+      {
+        "actor": "ACT",
+        "mount": "M3",
+        "seed": 20000,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M3",
+            "seconds": 175.234,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.45,
+                15.65,
+                18.11
+              ]
+            },
+            "settled_s": 42.56666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                9.1,
+                7.58,
+                16.09
+              ]
+            },
+            "withdrawal_mm": 464.6715302384669
+          }
+        ],
+        "settled_seconds": 42.56666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20000/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20000/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M8",
+        "seed": 20001,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M8",
+            "seconds": 172.534,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.39,
+                14.23,
+                17.47
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.27,
+                14.45,
+                16.26
+              ]
+            },
+            "withdrawal_mm": 464.2385967145833
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20001/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20001/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M4",
+        "seed": 20003,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M4",
+            "seconds": 220.534,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.45,
+                14.17,
+                18.87
+              ]
+            },
+            "settled_s": 43.86666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -0.35,
+                13.7,
+                18.58
+              ]
+            },
+            "withdrawal_mm": 463.20792205057245
+          }
+        ],
+        "settled_seconds": 43.86666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20003/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20003/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1",
+        "seed": 20004,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M1",
+            "seconds": 161.734,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.21,
+                16.42,
+                17.51
+              ]
+            },
+            "settled_s": 43.766666666666666,
+            "basket_positions_mm": {
+              "apple_1": [
+                9.97,
+                15.89,
+                16.13
+              ]
+            },
+            "withdrawal_mm": 463.350773614924
+          }
+        ],
+        "settled_seconds": 43.766666666666666,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20004/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20004/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M7",
+        "seed": 20006,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M7",
+            "seconds": 179.134,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.39,
+                15.0,
+                17.93
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                6.7,
+                12.84,
+                17.86
+              ]
+            },
+            "withdrawal_mm": 465.0757907441315
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20006/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20006/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M2",
+        "seed": 20009,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M2",
+            "seconds": 163.534,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.37,
+                16.32,
+                17.86
+              ]
+            },
+            "settled_s": 43.266666666666666,
+            "basket_positions_mm": {
+              "apple_1": [
+                10.0,
+                2.72,
+                16.07
+              ]
+            },
+            "withdrawal_mm": 463.7472002801025
+          }
+        ],
+        "settled_seconds": 43.266666666666666,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20009/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20009/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M6",
+        "seed": 20017,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M6",
+            "seconds": 174.034,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.36,
+                15.87,
+                17.98
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                6.45,
+                16.6,
+                17.87
+              ]
+            },
+            "withdrawal_mm": 465.4810274629383
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.483,
+        "rollout.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20017/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20017/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M5",
+        "seed": 20021,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M5",
+            "seconds": 163.534,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.38,
+                15.18,
+                17.92
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                6.99,
+                12.58,
+                17.87
+              ]
+            },
+            "withdrawal_mm": 465.1838279617549
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20021/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage3/orchard-rim-v4/20261203-225627-723605/s20021/cup-contact.mp4"
+      }
+    ]
+  },
+  {
+    "stage": 4,
+    "suite": "initial sequential harvest",
+    "original_summary": "data/front_pick_act/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/summary.json",
+    "batch": "20261203-225746-417318",
+    "checkpoint_sha256": "b138691c066f1598acdc452a5ed426a174844e90b280c55838195367a727eed0",
+    "attempts": [
+      {
+        "actor": "ACT",
+        "mount": "M6, M7",
+        "seed": 10000,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M6",
+            "seconds": 174.934,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.36,
+                15.87,
+                17.98
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                6.44,
+                16.6,
+                17.87
+              ],
+              "apple_2": [
+                -162.26,
+                119.37,
+                176.76
+              ]
+            },
+            "withdrawal_mm": 465.4811945756869
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M7",
+            "seconds": 354.068,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.16,
+                -14.82,
+                18.57
+              ]
+            },
+            "settled_s": 44.833333333333336,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.3,
+                15.76,
+                17.87
+              ],
+              "apple_2": [
+                8.59,
+                -17.3,
+                16.09
+              ]
+            },
+            "withdrawal_mm": 447.7203135953214
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10000/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10000/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M7, M8",
+        "seed": 10001,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M7",
+            "seconds": 179.434,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.75,
+                15.16,
+                18.61
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                -162.42,
+                119.54,
+                126.09
+              ],
+              "apple_2": [
+                6.38,
+                13.93,
+                18.58
+              ]
+            },
+            "withdrawal_mm": 465.07950459681973
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M8",
+            "seconds": 351.668,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.35,
+                -14.96,
+                18.18
+              ]
+            },
+            "settled_s": 45.266666666666666,
+            "basket_positions_mm": {
+              "apple_1": [
+                0.69,
+                -15.22,
+                16.08
+              ],
+              "apple_2": [
+                6.52,
+                14.01,
+                18.58
+              ]
+            },
+            "withdrawal_mm": 446.68338133743697
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10001/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10001/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M4, M6",
+        "seed": 10002,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M4",
+            "seconds": 220.834,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.46,
+                14.17,
+                18.87
+              ]
+            },
+            "settled_s": 43.86666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -0.35,
+                13.7,
+                18.58
+              ],
+              "apple_2": [
+                -136.84,
+                107.78,
+                215.23
+              ]
+            },
+            "withdrawal_mm": 463.2079455623608
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M6",
+            "seconds": 393.368,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.7,
+                -16.04,
+                17.84
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                8.53,
+                10.62,
+                16.3
+              ],
+              "apple_2": [
+                1.57,
+                -17.33,
+                16.28
+              ]
+            },
+            "withdrawal_mm": 447.7536898929837
+          }
+        ],
+        "settled_seconds": 43.86666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10002/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10002/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M4, M7",
+        "seed": 10003,
+        "status": "Previous apple left its settled basket position",
+        "success": false,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M4",
+            "seconds": 220.534,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.46,
+                14.17,
+                18.87
+              ]
+            },
+            "settled_s": 43.86666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -0.35,
+                13.7,
+                18.58
+              ],
+              "apple_2": [
+                -162.26,
+                119.37,
+                176.76
+              ]
+            },
+            "withdrawal_mm": 463.20795285965175
+          }
+        ],
+        "settled_seconds": 43.86666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 1.69,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10003/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10003/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1, M2",
+        "seed": 10007,
+        "status": "stationary for 15 s",
+        "success": false,
+        "deposits": [],
+        "settled_seconds": 0.0,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10007/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10007/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M5, M7",
+        "seed": 10010,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M5",
+            "seconds": 162.334,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.38,
+                15.18,
+                17.92
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                6.99,
+                12.59,
+                17.87
+              ],
+              "apple_2": [
+                -162.26,
+                119.37,
+                176.76
+              ]
+            },
+            "withdrawal_mm": 465.18381876912326
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M7",
+            "seconds": 341.468,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.16,
+                -14.81,
+                18.57
+              ]
+            },
+            "settled_s": 44.1,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.21,
+                14.95,
+                17.87
+              ],
+              "apple_2": [
+                8.78,
+                -17.3,
+                16.09
+              ]
+            },
+            "withdrawal_mm": 447.7218657089969
+          }
+        ],
+        "settled_seconds": 44.1,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10010/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10010/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M2, M4",
+        "seed": 10011,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M2",
+            "seconds": 166.834,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.24,
+                15.08,
+                17.56
+              ]
+            },
+            "settled_s": 43.8,
+            "basket_positions_mm": {
+              "apple_1": [
+                -97.69,
+                94.19,
+                208.57
+              ],
+              "apple_2": [
+                6.78,
+                10.36,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 464.6130680447924
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M4",
+            "seconds": 387.068,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.4,
+                -15.51,
+                18.87
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -9.32,
+                -16.62,
+                16.07
+              ],
+              "apple_2": [
+                7.2,
+                14.21,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 445.6252440227714
+          }
+        ],
+        "settled_seconds": 43.8,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10011/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10011/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M6, M8",
+        "seed": 10013,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M6",
+            "seconds": 172.834,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.58,
+                14.39,
+                18.29
+              ]
+            },
+            "settled_s": 44.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -162.42,
+                119.54,
+                126.09
+              ],
+              "apple_2": [
+                7.64,
+                7.8,
+                16.26
+              ]
+            },
+            "withdrawal_mm": 465.1545807556346
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M8",
+            "seconds": 345.068,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -4.69,
+                -15.07,
+                19.77
+              ]
+            },
+            "settled_s": 43.766666666666666,
+            "basket_positions_mm": {
+              "apple_1": [
+                1.87,
+                -15.49,
+                16.07
+              ],
+              "apple_2": [
+                7.98,
+                15.2,
+                16.3
+              ]
+            },
+            "withdrawal_mm": 446.57813416630205
+          }
+        ],
+        "settled_seconds": 43.766666666666666,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10013/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10013/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M2, M3",
+        "seed": 10015,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M2",
+            "seconds": 166.534,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.24,
+                15.08,
+                17.56
+              ]
+            },
+            "settled_s": 43.8,
+            "basket_positions_mm": {
+              "apple_1": [
+                -68.26,
+                82.21,
+                198.76
+              ],
+              "apple_2": [
+                6.78,
+                10.36,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 464.613056049095
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M3",
+            "seconds": 341.468,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.59,
+                -14.32,
+                17.75
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -3.17,
+                -14.56,
+                16.28
+              ],
+              "apple_2": [
+                9.21,
+                14.39,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 447.24317771792255
+          }
+        ],
+        "settled_seconds": 43.8,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10015/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10015/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M5, M6",
+        "seed": 10016,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M5",
+            "seconds": 163.834,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.38,
+                15.18,
+                17.92
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                6.99,
+                12.58,
+                17.87
+              ],
+              "apple_2": [
+                -136.84,
+                107.78,
+                215.23
+              ]
+            },
+            "withdrawal_mm": 465.18382772462235
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M6",
+            "seconds": 336.368,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.57,
+                -15.55,
+                17.9
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.2,
+                13.72,
+                17.86
+              ],
+              "apple_2": [
+                2.18,
+                -17.3,
+                16.28
+              ]
+            },
+            "withdrawal_mm": 447.8990935522425
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10016/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10016/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M3, M5",
+        "seed": 10017,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M3",
+            "seconds": 175.534,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                5.79,
+                15.74,
+                16.71
+              ]
+            },
+            "settled_s": 43.86666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -126.5,
+                104.7,
+                163.61
+              ],
+              "apple_2": [
+                7.33,
+                13.69,
+                16.07
+              ]
+            },
+            "withdrawal_mm": 466.1090656275068
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M5",
+            "seconds": 339.068,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.0,
+                -15.19,
+                18.75
+              ]
+            },
+            "settled_s": 45.13333333333333,
+            "basket_positions_mm": {
+              "apple_1": [
+                3.38,
+                -16.04,
+                16.21
+              ],
+              "apple_2": [
+                8.98,
+                13.8,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 446.7997965487005
+          }
+        ],
+        "settled_seconds": 43.86666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10017/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10017/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M2, M6",
+        "seed": 10019,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M6",
+            "seconds": 173.734,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.58,
+                14.39,
+                18.29
+              ]
+            },
+            "settled_s": 44.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -32.63,
+                71.52,
+                151.3
+              ],
+              "apple_2": [
+                7.64,
+                7.8,
+                16.26
+              ]
+            },
+            "withdrawal_mm": 465.1545747760237
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M2",
+            "seconds": 337.568,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.64,
+                -14.2,
+                17.65
+              ]
+            },
+            "settled_s": 44.766666666666666,
+            "basket_positions_mm": {
+              "apple_1": [
+                -2.54,
+                -14.86,
+                16.21
+              ],
+              "apple_2": [
+                8.0,
+                14.17,
+                16.26
+              ]
+            },
+            "withdrawal_mm": 445.57431326518036
+          }
+        ],
+        "settled_seconds": 44.06666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10019/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10019/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M2, M7",
+        "seed": 10020,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M7",
+            "seconds": 179.434,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.75,
+                15.16,
+                18.61
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                -32.63,
+                71.52,
+                151.3
+              ],
+              "apple_2": [
+                6.38,
+                13.93,
+                18.58
+              ]
+            },
+            "withdrawal_mm": 465.0794978347214
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M2",
+            "seconds": 343.568,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.55,
+                -14.18,
+                17.65
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -1.55,
+                -14.55,
+                16.08
+              ],
+              "apple_2": [
+                6.97,
+                14.81,
+                18.58
+              ]
+            },
+            "withdrawal_mm": 445.64534838340745
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10020/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10020/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1, M7",
+        "seed": 10022,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M7",
+            "seconds": 178.534,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.39,
+                15.0,
+                17.93
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                6.71,
+                12.85,
+                17.86
+              ],
+              "apple_2": [
+                -46.57,
+                75.47,
+                120.05
+              ]
+            },
+            "withdrawal_mm": 465.0757881396796
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M1",
+            "seconds": 344.468,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.9,
+                -15.25,
+                17.34
+              ]
+            },
+            "settled_s": 44.766666666666666,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.1,
+                12.68,
+                17.86
+              ],
+              "apple_2": [
+                -3.74,
+                -17.33,
+                16.13
+              ]
+            },
+            "withdrawal_mm": 447.3374874653767
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10022/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10022/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M3, M7",
+        "seed": 10027,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M3",
+            "seconds": 174.934,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                5.79,
+                15.74,
+                16.71
+              ]
+            },
+            "settled_s": 43.86666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -162.26,
+                119.37,
+                176.76
+              ],
+              "apple_2": [
+                7.33,
+                13.69,
+                16.07
+              ]
+            },
+            "withdrawal_mm": 466.1090721704833
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M7",
+            "seconds": 354.068,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.09,
+                -15.19,
+                18.65
+              ]
+            },
+            "settled_s": 45.233333333333334,
+            "basket_positions_mm": {
+              "apple_1": [
+                3.01,
+                -14.79,
+                16.13
+              ],
+              "apple_2": [
+                8.99,
+                13.79,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 446.791717272947
+          }
+        ],
+        "settled_seconds": 43.86666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10027/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10027/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M2, M8",
+        "seed": 10028,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M8",
+            "seconds": 173.434,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.39,
+                14.23,
+                17.47
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.27,
+                14.45,
+                16.26
+              ],
+              "apple_2": [
+                -32.46,
+                71.9,
+                151.27
+              ]
+            },
+            "withdrawal_mm": 464.2383812352288
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M2",
+            "seconds": 339.368,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -6.15,
+                -15.46,
+                16.89
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.25,
+                14.14,
+                16.26
+              ],
+              "apple_2": [
+                -7.52,
+                -17.23,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 447.26868974359957
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10028/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10028/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1, M6",
+        "seed": 10029,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M6",
+            "seconds": 172.534,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.58,
+                14.39,
+                18.29
+              ]
+            },
+            "settled_s": 44.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -46.57,
+                75.47,
+                120.05
+              ],
+              "apple_2": [
+                7.64,
+                7.8,
+                16.26
+              ]
+            },
+            "withdrawal_mm": 465.15458045283754
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M1",
+            "seconds": 334.568,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -6.0,
+                -14.63,
+                17.29
+              ]
+            },
+            "settled_s": 44.766666666666666,
+            "basket_positions_mm": {
+              "apple_1": [
+                -2.7,
+                -15.97,
+                16.21
+              ],
+              "apple_2": [
+                7.74,
+                12.42,
+                16.26
+              ]
+            },
+            "withdrawal_mm": 445.0870273593098
+          }
+        ],
+        "settled_seconds": 44.06666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10029/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10029/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M5, M8",
+        "seed": 10036,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M5",
+            "seconds": 162.934,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.72,
+                14.95,
+                18.57
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                -162.42,
+                119.54,
+                126.09
+              ],
+              "apple_2": [
+                7.05,
+                14.32,
+                18.58
+              ]
+            },
+            "withdrawal_mm": 465.1232399559345
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M8",
+            "seconds": 335.168,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.35,
+                -14.96,
+                18.18
+              ]
+            },
+            "settled_s": 45.233333333333334,
+            "basket_positions_mm": {
+              "apple_1": [
+                2.44,
+                -15.83,
+                16.13
+              ],
+              "apple_2": [
+                6.86,
+                14.23,
+                18.58
+              ]
+            },
+            "withdrawal_mm": 446.6838483738778
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10036/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10036/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1, M4",
+        "seed": 10039,
+        "status": "stationary for 15 s",
+        "success": false,
+        "deposits": [],
+        "settled_seconds": 0.0,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.781,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10039/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10039/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M3, M4",
+        "seed": 10041,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M3",
+            "seconds": 174.934,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                5.79,
+                15.74,
+                16.71
+              ]
+            },
+            "settled_s": 43.86666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -97.69,
+                94.19,
+                208.57
+              ],
+              "apple_2": [
+                7.33,
+                13.69,
+                16.07
+              ]
+            },
+            "withdrawal_mm": 466.1090656921455
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M4",
+            "seconds": 395.168,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.49,
+                -15.49,
+                18.88
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -9.22,
+                -16.81,
+                16.11
+              ],
+              "apple_2": [
+                7.72,
+                14.04,
+                16.07
+              ]
+            },
+            "withdrawal_mm": 445.564509341466
+          }
+        ],
+        "settled_seconds": 43.86666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10041/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10041/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1, M8",
+        "seed": 10042,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M8",
+            "seconds": 171.334,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.39,
+                14.23,
+                17.47
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.27,
+                14.45,
+                16.26
+              ],
+              "apple_2": [
+                -46.57,
+                75.47,
+                120.05
+              ]
+            },
+            "withdrawal_mm": 464.2383789273318
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M1",
+            "seconds": 337.268,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.86,
+                -15.23,
+                17.32
+              ]
+            },
+            "settled_s": 44.766666666666666,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.24,
+                14.2,
+                16.26
+              ],
+              "apple_2": [
+                -3.67,
+                -17.33,
+                16.13
+              ]
+            },
+            "withdrawal_mm": 447.3757741515775
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10042/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10042/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1, M3",
+        "seed": 10043,
+        "status": "stationary for 15 s",
+        "success": false,
+        "deposits": [],
+        "settled_seconds": 0.0,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10043/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10043/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M4, M8",
+        "seed": 10046,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M8",
+            "seconds": 171.334,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.4,
+                14.23,
+                17.47
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.27,
+                14.45,
+                16.26
+              ],
+              "apple_2": [
+                -97.69,
+                94.19,
+                208.57
+              ]
+            },
+            "withdrawal_mm": 464.2385316454273
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M4",
+            "seconds": 376.868,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.45,
+                -14.51,
+                17.99
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.25,
+                14.26,
+                16.26
+              ],
+              "apple_2": [
+                -5.77,
+                -11.58,
+                16.22
+              ]
+            },
+            "withdrawal_mm": 447.23526473349415
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10046/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10046/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1, M5",
+        "seed": 10047,
+        "status": "stationary for 15 s",
+        "success": false,
+        "deposits": [],
+        "settled_seconds": 0.0,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10047/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10047/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M3, M8",
+        "seed": 10048,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M8",
+            "seconds": 173.734,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.99,
+                15.87,
+                18.9
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                -68.26,
+                82.21,
+                198.76
+              ],
+              "apple_2": [
+                -1.28,
+                16.92,
+                15.42
+              ]
+            },
+            "withdrawal_mm": 465.004390269876
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M3",
+            "seconds": 348.668,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.62,
+                -14.32,
+                17.74
+              ]
+            },
+            "settled_s": 44.86666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                1.42,
+                -13.03,
+                16.13
+              ],
+              "apple_2": [
+                -1.27,
+                16.92,
+                15.42
+              ]
+            },
+            "withdrawal_mm": 447.2293164796675
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10048/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10048/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M4, M5",
+        "seed": 10052,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M4",
+            "seconds": 204.034,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                5.85,
+                15.43,
+                16.82
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                -126.5,
+                104.7,
+                163.61
+              ],
+              "apple_2": [
+                9.66,
+                17.32,
+                16.07
+              ]
+            },
+            "withdrawal_mm": 465.0752765979224
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M5",
+            "seconds": 367.568,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.0,
+                -15.19,
+                18.75
+              ]
+            },
+            "settled_s": 45.13333333333333,
+            "basket_positions_mm": {
+              "apple_1": [
+                2.86,
+                -14.41,
+                16.08
+              ],
+              "apple_2": [
+                9.61,
+                17.33,
+                16.07
+              ]
+            },
+            "withdrawal_mm": 446.79979655548766
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 1.69,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10052/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10052/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M3, M6",
+        "seed": 10054,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M3",
+            "seconds": 174.034,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.45,
+                15.65,
+                18.11
+              ]
+            },
+            "settled_s": 42.56666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                9.33,
+                2.74,
+                16.14
+              ],
+              "apple_2": [
+                -136.84,
+                107.78,
+                215.23
+              ]
+            },
+            "withdrawal_mm": 464.6715311067806
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M6",
+            "seconds": 346.568,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.72,
+                -15.72,
+                18.01
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                9.74,
+                13.58,
+                16.14
+              ],
+              "apple_2": [
+                -1.81,
+                -17.27,
+                16.13
+              ]
+            },
+            "withdrawal_mm": 447.68402581533735
+          }
+        ],
+        "settled_seconds": 42.56666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10054/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10054/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M2, M5",
+        "seed": 10101,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M2",
+            "seconds": 166.834,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.19,
+                15.23,
+                17.45
+              ]
+            },
+            "settled_s": 43.666666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                -126.5,
+                104.7,
+                163.61
+              ],
+              "apple_2": [
+                6.57,
+                10.79,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 464.5968972515087
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M5",
+            "seconds": 330.368,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.13,
+                -15.28,
+                18.83
+              ]
+            },
+            "settled_s": 45.2,
+            "basket_positions_mm": {
+              "apple_1": [
+                2.9,
+                -16.56,
+                16.21
+              ],
+              "apple_2": [
+                6.9,
+                12.61,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 446.67258052092626
+          }
+        ],
+        "settled_seconds": 43.666666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.37,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10101/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-225746-417318/s10101/cup-contact.mp4"
+      }
+    ]
+  },
+  {
+    "stage": 4,
+    "suite": "revised sequential harvest",
+    "original_summary": "data/front_pick_act/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/summary.json",
+    "batch": "20261203-230302-535375",
+    "checkpoint_sha256": "b138691c066f1598acdc452a5ed426a174844e90b280c55838195367a727eed0",
+    "attempts": [
+      {
+        "actor": "ACT",
+        "mount": "M6, M7",
+        "seed": 10000,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M6",
+            "seconds": 174.934,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.36,
+                15.87,
+                17.98
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                6.44,
+                16.6,
+                17.87
+              ],
+              "apple_2": [
+                -162.26,
+                119.37,
+                176.76
+              ]
+            },
+            "withdrawal_mm": 465.4811945756869
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M7",
+            "seconds": 354.068,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.16,
+                -14.82,
+                18.57
+              ]
+            },
+            "settled_s": 44.833333333333336,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.3,
+                15.76,
+                17.87
+              ],
+              "apple_2": [
+                8.59,
+                -17.3,
+                16.09
+              ]
+            },
+            "withdrawal_mm": 447.7203135953214
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10000/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10000/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M7, M8",
+        "seed": 10001,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M7",
+            "seconds": 179.434,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.75,
+                15.16,
+                18.61
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                -162.42,
+                119.54,
+                126.09
+              ],
+              "apple_2": [
+                6.38,
+                13.93,
+                18.58
+              ]
+            },
+            "withdrawal_mm": 465.07950459681973
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M8",
+            "seconds": 351.668,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.35,
+                -14.96,
+                18.18
+              ]
+            },
+            "settled_s": 45.266666666666666,
+            "basket_positions_mm": {
+              "apple_1": [
+                0.69,
+                -15.22,
+                16.08
+              ],
+              "apple_2": [
+                6.52,
+                14.01,
+                18.58
+              ]
+            },
+            "withdrawal_mm": 446.68338133743697
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10001/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10001/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M4, M6",
+        "seed": 10002,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M4",
+            "seconds": 220.834,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.46,
+                14.17,
+                18.87
+              ]
+            },
+            "settled_s": 43.86666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -0.35,
+                13.7,
+                18.58
+              ],
+              "apple_2": [
+                -136.84,
+                107.78,
+                215.23
+              ]
+            },
+            "withdrawal_mm": 463.2079455623608
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M6",
+            "seconds": 393.368,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.7,
+                -16.04,
+                17.84
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                8.53,
+                10.62,
+                16.3
+              ],
+              "apple_2": [
+                1.57,
+                -17.33,
+                16.28
+              ]
+            },
+            "withdrawal_mm": 447.7536898929837
+          }
+        ],
+        "settled_seconds": 43.86666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10002/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10002/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M4, M7",
+        "seed": 10003,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M4",
+            "seconds": 220.534,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.46,
+                14.17,
+                18.87
+              ]
+            },
+            "settled_s": 43.86666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -0.35,
+                13.7,
+                18.58
+              ],
+              "apple_2": [
+                -162.26,
+                119.37,
+                176.76
+              ]
+            },
+            "withdrawal_mm": 463.20795285965175
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M7",
+            "seconds": 399.368,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -1.28,
+                -14.93,
+                24.49
+              ]
+            },
+            "settled_s": 44.9,
+            "basket_positions_mm": {
+              "apple_1": [
+                6.47,
+                14.71,
+                16.11
+              ],
+              "apple_2": [
+                4.43,
+                -16.52,
+                16.21
+              ]
+            },
+            "withdrawal_mm": 445.6210255874556
+          }
+        ],
+        "settled_seconds": 43.86666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 1.69,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10003/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10003/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1, M2",
+        "seed": 10007,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M1",
+            "seconds": 165.334,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.22,
+                14.32,
+                18.51
+              ]
+            },
+            "settled_s": 43.666666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                -32.63,
+                71.52,
+                151.3
+              ],
+              "apple_2": [
+                2.22,
+                -6.28,
+                16.11
+              ]
+            },
+            "withdrawal_mm": 463.69669142727804
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M2",
+            "seconds": 329.168,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.57,
+                -14.23,
+                17.65
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -1.76,
+                -14.74,
+                16.13
+              ],
+              "apple_2": [
+                7.95,
+                12.6,
+                16.07
+              ]
+            },
+            "withdrawal_mm": 445.60410398645803
+          }
+        ],
+        "settled_seconds": 43.666666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10007/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10007/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M5, M7",
+        "seed": 10010,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M5",
+            "seconds": 162.334,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.38,
+                15.18,
+                17.92
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                6.99,
+                12.59,
+                17.87
+              ],
+              "apple_2": [
+                -162.26,
+                119.37,
+                176.76
+              ]
+            },
+            "withdrawal_mm": 465.18381876912326
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M7",
+            "seconds": 341.468,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.16,
+                -14.81,
+                18.57
+              ]
+            },
+            "settled_s": 44.1,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.21,
+                14.95,
+                17.87
+              ],
+              "apple_2": [
+                8.78,
+                -17.3,
+                16.09
+              ]
+            },
+            "withdrawal_mm": 447.7218657089969
+          }
+        ],
+        "settled_seconds": 44.1,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10010/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10010/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M2, M4",
+        "seed": 10011,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M2",
+            "seconds": 166.834,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.24,
+                15.08,
+                17.56
+              ]
+            },
+            "settled_s": 43.8,
+            "basket_positions_mm": {
+              "apple_1": [
+                -97.69,
+                94.19,
+                208.57
+              ],
+              "apple_2": [
+                6.78,
+                10.36,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 464.6130680447924
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M4",
+            "seconds": 387.068,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.4,
+                -15.51,
+                18.87
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -9.32,
+                -16.62,
+                16.07
+              ],
+              "apple_2": [
+                7.2,
+                14.21,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 445.6252440227714
+          }
+        ],
+        "settled_seconds": 43.8,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10011/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10011/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M6, M8",
+        "seed": 10013,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M6",
+            "seconds": 172.834,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.58,
+                14.39,
+                18.29
+              ]
+            },
+            "settled_s": 44.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -162.42,
+                119.54,
+                126.09
+              ],
+              "apple_2": [
+                7.64,
+                7.8,
+                16.26
+              ]
+            },
+            "withdrawal_mm": 465.1545807556346
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M8",
+            "seconds": 345.068,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -4.69,
+                -15.07,
+                19.77
+              ]
+            },
+            "settled_s": 43.766666666666666,
+            "basket_positions_mm": {
+              "apple_1": [
+                1.87,
+                -15.49,
+                16.07
+              ],
+              "apple_2": [
+                7.98,
+                15.2,
+                16.3
+              ]
+            },
+            "withdrawal_mm": 446.57813416630205
+          }
+        ],
+        "settled_seconds": 43.766666666666666,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10013/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10013/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M2, M3",
+        "seed": 10015,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M2",
+            "seconds": 166.534,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.24,
+                15.08,
+                17.56
+              ]
+            },
+            "settled_s": 43.8,
+            "basket_positions_mm": {
+              "apple_1": [
+                -68.26,
+                82.21,
+                198.76
+              ],
+              "apple_2": [
+                6.78,
+                10.36,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 464.613056049095
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M3",
+            "seconds": 341.468,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.59,
+                -14.32,
+                17.75
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -3.17,
+                -14.56,
+                16.28
+              ],
+              "apple_2": [
+                9.21,
+                14.39,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 447.24317771792255
+          }
+        ],
+        "settled_seconds": 43.8,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10015/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10015/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M5, M6",
+        "seed": 10016,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M5",
+            "seconds": 163.834,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.38,
+                15.18,
+                17.92
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                6.99,
+                12.58,
+                17.87
+              ],
+              "apple_2": [
+                -136.84,
+                107.78,
+                215.23
+              ]
+            },
+            "withdrawal_mm": 465.18382772462235
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M6",
+            "seconds": 336.368,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.57,
+                -15.55,
+                17.9
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.2,
+                13.72,
+                17.86
+              ],
+              "apple_2": [
+                2.18,
+                -17.3,
+                16.28
+              ]
+            },
+            "withdrawal_mm": 447.8990935522425
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10016/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10016/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M3, M5",
+        "seed": 10017,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M3",
+            "seconds": 175.534,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                5.79,
+                15.74,
+                16.71
+              ]
+            },
+            "settled_s": 43.86666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -126.5,
+                104.7,
+                163.61
+              ],
+              "apple_2": [
+                7.33,
+                13.69,
+                16.07
+              ]
+            },
+            "withdrawal_mm": 466.1090656275068
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M5",
+            "seconds": 339.068,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.0,
+                -15.19,
+                18.75
+              ]
+            },
+            "settled_s": 45.13333333333333,
+            "basket_positions_mm": {
+              "apple_1": [
+                3.38,
+                -16.04,
+                16.21
+              ],
+              "apple_2": [
+                8.98,
+                13.8,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 446.7997965487005
+          }
+        ],
+        "settled_seconds": 43.86666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10017/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10017/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M2, M6",
+        "seed": 10019,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M6",
+            "seconds": 173.734,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.58,
+                14.39,
+                18.29
+              ]
+            },
+            "settled_s": 44.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -32.63,
+                71.52,
+                151.3
+              ],
+              "apple_2": [
+                7.64,
+                7.8,
+                16.26
+              ]
+            },
+            "withdrawal_mm": 465.1545747760237
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M2",
+            "seconds": 337.568,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.64,
+                -14.2,
+                17.65
+              ]
+            },
+            "settled_s": 44.766666666666666,
+            "basket_positions_mm": {
+              "apple_1": [
+                -2.54,
+                -14.86,
+                16.21
+              ],
+              "apple_2": [
+                8.0,
+                14.17,
+                16.26
+              ]
+            },
+            "withdrawal_mm": 445.57431326518036
+          }
+        ],
+        "settled_seconds": 44.06666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10019/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10019/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M2, M7",
+        "seed": 10020,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M7",
+            "seconds": 179.434,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.75,
+                15.16,
+                18.61
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                -32.63,
+                71.52,
+                151.3
+              ],
+              "apple_2": [
+                6.38,
+                13.93,
+                18.58
+              ]
+            },
+            "withdrawal_mm": 465.0794978347214
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M2",
+            "seconds": 343.568,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.55,
+                -14.18,
+                17.65
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -1.55,
+                -14.55,
+                16.08
+              ],
+              "apple_2": [
+                6.97,
+                14.81,
+                18.58
+              ]
+            },
+            "withdrawal_mm": 445.64534838340745
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10020/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10020/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1, M7",
+        "seed": 10022,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M7",
+            "seconds": 178.534,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.39,
+                15.0,
+                17.93
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                6.71,
+                12.85,
+                17.86
+              ],
+              "apple_2": [
+                -46.57,
+                75.47,
+                120.05
+              ]
+            },
+            "withdrawal_mm": 465.0757881396796
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M1",
+            "seconds": 344.168,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.93,
+                -15.33,
+                17.33
+              ]
+            },
+            "settled_s": 44.766666666666666,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.09,
+                12.55,
+                17.86
+              ],
+              "apple_2": [
+                -3.87,
+                -17.33,
+                16.13
+              ]
+            },
+            "withdrawal_mm": 447.29062448249016
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10022/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10022/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M3, M7",
+        "seed": 10027,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M3",
+            "seconds": 174.934,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                5.79,
+                15.74,
+                16.71
+              ]
+            },
+            "settled_s": 43.86666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -162.26,
+                119.37,
+                176.76
+              ],
+              "apple_2": [
+                7.33,
+                13.69,
+                16.07
+              ]
+            },
+            "withdrawal_mm": 466.1090721704833
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M7",
+            "seconds": 354.068,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.09,
+                -15.19,
+                18.65
+              ]
+            },
+            "settled_s": 45.233333333333334,
+            "basket_positions_mm": {
+              "apple_1": [
+                3.01,
+                -14.79,
+                16.13
+              ],
+              "apple_2": [
+                8.99,
+                13.79,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 446.791717272947
+          }
+        ],
+        "settled_seconds": 43.86666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10027/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10027/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M2, M8",
+        "seed": 10028,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M8",
+            "seconds": 173.434,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.39,
+                14.23,
+                17.47
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.27,
+                14.45,
+                16.26
+              ],
+              "apple_2": [
+                -32.46,
+                71.9,
+                151.27
+              ]
+            },
+            "withdrawal_mm": 464.2383812352288
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M2",
+            "seconds": 339.368,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -6.15,
+                -15.46,
+                16.89
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.25,
+                14.14,
+                16.26
+              ],
+              "apple_2": [
+                -7.52,
+                -17.23,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 447.26868974359957
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10028/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10028/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1, M6",
+        "seed": 10029,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M6",
+            "seconds": 172.534,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.58,
+                14.39,
+                18.29
+              ]
+            },
+            "settled_s": 44.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -46.57,
+                75.47,
+                120.05
+              ],
+              "apple_2": [
+                7.64,
+                7.8,
+                16.26
+              ]
+            },
+            "withdrawal_mm": 465.15458045283754
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M1",
+            "seconds": 334.568,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -6.0,
+                -14.63,
+                17.29
+              ]
+            },
+            "settled_s": 44.766666666666666,
+            "basket_positions_mm": {
+              "apple_1": [
+                -2.7,
+                -15.97,
+                16.21
+              ],
+              "apple_2": [
+                7.74,
+                12.42,
+                16.26
+              ]
+            },
+            "withdrawal_mm": 445.0870273593098
+          }
+        ],
+        "settled_seconds": 44.06666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10029/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10029/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M5, M8",
+        "seed": 10036,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M5",
+            "seconds": 162.934,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.72,
+                14.95,
+                18.57
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                -162.42,
+                119.54,
+                126.09
+              ],
+              "apple_2": [
+                7.05,
+                14.32,
+                18.58
+              ]
+            },
+            "withdrawal_mm": 465.1232399559345
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M8",
+            "seconds": 335.168,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.35,
+                -14.96,
+                18.18
+              ]
+            },
+            "settled_s": 45.233333333333334,
+            "basket_positions_mm": {
+              "apple_1": [
+                2.44,
+                -15.83,
+                16.13
+              ],
+              "apple_2": [
+                6.86,
+                14.23,
+                18.58
+              ]
+            },
+            "withdrawal_mm": 446.6838483738778
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10036/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10036/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1, M4",
+        "seed": 10039,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M1",
+            "seconds": 167.134,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                5.91,
+                14.52,
+                18.18
+              ]
+            },
+            "settled_s": 43.766666666666666,
+            "basket_positions_mm": {
+              "apple_1": [
+                -97.69,
+                94.19,
+                208.57
+              ],
+              "apple_2": [
+                6.4,
+                7.26,
+                16.07
+              ]
+            },
+            "withdrawal_mm": 463.9028361192019
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M4",
+            "seconds": 387.368,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.53,
+                -15.54,
+                18.88
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -4.45,
+                -17.33,
+                16.27
+              ],
+              "apple_2": [
+                7.55,
+                12.96,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 445.5377630298678
+          }
+        ],
+        "settled_seconds": 43.766666666666666,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.781,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10039/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10039/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M3, M4",
+        "seed": 10041,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M3",
+            "seconds": 174.934,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                5.79,
+                15.74,
+                16.71
+              ]
+            },
+            "settled_s": 43.86666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -97.69,
+                94.19,
+                208.57
+              ],
+              "apple_2": [
+                7.33,
+                13.69,
+                16.07
+              ]
+            },
+            "withdrawal_mm": 466.1090656921455
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M4",
+            "seconds": 395.168,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.49,
+                -15.49,
+                18.88
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -9.22,
+                -16.81,
+                16.11
+              ],
+              "apple_2": [
+                7.72,
+                14.04,
+                16.07
+              ]
+            },
+            "withdrawal_mm": 445.564509341466
+          }
+        ],
+        "settled_seconds": 43.86666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10041/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10041/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1, M8",
+        "seed": 10042,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M8",
+            "seconds": 171.334,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.39,
+                14.23,
+                17.47
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.27,
+                14.45,
+                16.26
+              ],
+              "apple_2": [
+                -46.57,
+                75.47,
+                120.05
+              ]
+            },
+            "withdrawal_mm": 464.2383789273318
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M1",
+            "seconds": 336.968,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.87,
+                -15.27,
+                17.31
+              ]
+            },
+            "settled_s": 44.766666666666666,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.25,
+                14.17,
+                16.26
+              ],
+              "apple_2": [
+                -3.82,
+                -17.33,
+                16.13
+              ]
+            },
+            "withdrawal_mm": 447.3373746413304
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10042/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10042/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1, M3",
+        "seed": 10043,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M1",
+            "seconds": 164.734,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.22,
+                14.32,
+                18.51
+              ]
+            },
+            "settled_s": 43.666666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                -68.26,
+                82.21,
+                198.76
+              ],
+              "apple_2": [
+                2.83,
+                -4.46,
+                16.19
+              ]
+            },
+            "withdrawal_mm": 463.695650399437
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M3",
+            "seconds": 339.368,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.41,
+                -14.3,
+                17.82
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                -2.23,
+                -14.7,
+                16.28
+              ],
+              "apple_2": [
+                8.24,
+                13.39,
+                16.27
+              ]
+            },
+            "withdrawal_mm": 447.3788106068976
+          }
+        ],
+        "settled_seconds": 43.666666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10043/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10043/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M4, M8",
+        "seed": 10046,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M8",
+            "seconds": 171.334,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.4,
+                14.23,
+                17.47
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.27,
+                14.45,
+                16.26
+              ],
+              "apple_2": [
+                -97.69,
+                94.19,
+                208.57
+              ]
+            },
+            "withdrawal_mm": 464.2385316454273
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M4",
+            "seconds": 376.868,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.45,
+                -14.51,
+                17.99
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                7.25,
+                14.26,
+                16.26
+              ],
+              "apple_2": [
+                -5.77,
+                -11.58,
+                16.22
+              ]
+            },
+            "withdrawal_mm": 447.23526473349415
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10046/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10046/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M1, M5",
+        "seed": 10047,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M1",
+            "seconds": 167.134,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.22,
+                14.32,
+                18.51
+              ]
+            },
+            "settled_s": 43.666666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                -126.5,
+                104.7,
+                163.61
+              ],
+              "apple_2": [
+                5.05,
+                -9.99,
+                16.11
+              ]
+            },
+            "withdrawal_mm": 463.6949636711308
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M5",
+            "seconds": 331.268,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -4.93,
+                -16.14,
+                19.09
+              ]
+            },
+            "settled_s": 45.36666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                1.98,
+                -16.7,
+                16.08
+              ],
+              "apple_2": [
+                8.82,
+                12.21,
+                16.19
+              ]
+            },
+            "withdrawal_mm": 446.58705275730017
+          }
+        ],
+        "settled_seconds": 43.666666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10047/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10047/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M3, M8",
+        "seed": 10048,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M8",
+            "seconds": 173.734,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.99,
+                15.87,
+                18.9
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                -68.26,
+                82.21,
+                198.76
+              ],
+              "apple_2": [
+                -1.28,
+                16.92,
+                15.42
+              ]
+            },
+            "withdrawal_mm": 465.004390269876
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M3",
+            "seconds": 348.668,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.62,
+                -14.32,
+                17.74
+              ]
+            },
+            "settled_s": 44.86666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                1.42,
+                -13.03,
+                16.13
+              ],
+              "apple_2": [
+                -1.27,
+                16.92,
+                15.42
+              ]
+            },
+            "withdrawal_mm": 447.2293164796675
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10048/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10048/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M4, M5",
+        "seed": 10052,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M4",
+            "seconds": 204.034,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                5.85,
+                15.43,
+                16.82
+              ]
+            },
+            "settled_s": 44.166666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                -126.5,
+                104.7,
+                163.61
+              ],
+              "apple_2": [
+                9.66,
+                17.32,
+                16.07
+              ]
+            },
+            "withdrawal_mm": 465.0752765979224
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M5",
+            "seconds": 367.568,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.0,
+                -15.19,
+                18.75
+              ]
+            },
+            "settled_s": 45.13333333333333,
+            "basket_positions_mm": {
+              "apple_1": [
+                2.86,
+                -14.41,
+                16.08
+              ],
+              "apple_2": [
+                9.61,
+                17.33,
+                16.07
+              ]
+            },
+            "withdrawal_mm": 446.79979655548766
+          }
+        ],
+        "settled_seconds": 44.166666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 1.69,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10052/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10052/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M3, M6",
+        "seed": 10054,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_1",
+            "mount": "M3",
+            "seconds": 174.034,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                6.45,
+                15.65,
+                18.11
+              ]
+            },
+            "settled_s": 42.56666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                9.33,
+                2.74,
+                16.14
+              ],
+              "apple_2": [
+                -136.84,
+                107.78,
+                215.23
+              ]
+            },
+            "withdrawal_mm": 464.6715311067806
+          },
+          {
+            "fruit": "apple_2",
+            "mount": "M6",
+            "seconds": 346.568,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                -5.72,
+                -15.72,
+                18.01
+              ]
+            },
+            "settled_s": 45.06666666666667,
+            "basket_positions_mm": {
+              "apple_1": [
+                9.74,
+                13.58,
+                16.14
+              ],
+              "apple_2": [
+                -1.81,
+                -17.27,
+                16.13
+              ]
+            },
+            "withdrawal_mm": 447.68402581533735
+          }
+        ],
+        "settled_seconds": 42.56666666666667,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.368,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10054/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10054/cup-contact.mp4"
+      },
+      {
+        "actor": "ACT",
+        "mount": "M2, M5",
+        "seed": 10101,
+        "status": "success",
+        "success": true,
+        "deposits": [
+          {
+            "fruit": "apple_2",
+            "mount": "M2",
+            "seconds": 166.834,
+            "release": {
+              "fruit": "apple_2",
+              "basket_offset_mm": [
+                6.19,
+                15.23,
+                17.45
+              ]
+            },
+            "settled_s": 43.666666666666664,
+            "basket_positions_mm": {
+              "apple_1": [
+                -126.5,
+                104.7,
+                163.61
+              ],
+              "apple_2": [
+                6.57,
+                10.79,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 464.5968972515087
+          },
+          {
+            "fruit": "apple_1",
+            "mount": "M5",
+            "seconds": 330.368,
+            "release": {
+              "fruit": "apple_1",
+              "basket_offset_mm": [
+                -5.13,
+                -15.28,
+                18.83
+              ]
+            },
+            "settled_s": 45.2,
+            "basket_positions_mm": {
+              "apple_1": [
+                2.9,
+                -16.56,
+                16.21
+              ],
+              "apple_2": [
+                6.9,
+                12.61,
+                16.08
+              ]
+            },
+            "withdrawal_mm": 446.67258052092626
+          }
+        ],
+        "settled_seconds": 43.666666666666664,
+        "nonapple_picks": [],
+        "distractor_motion_mm": 0.37,
+        "rollout.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10101/rollout.mp4",
+        "cup-contact.mp4": "/media/evaluation/stage4/orchard-rim-v4/20261203-230302-535375/s10101/cup-contact.mp4"
+      }
+    ]
+  }
+]

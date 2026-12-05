@@ -17,7 +17,8 @@ These notes cover the five commits on the original project main branch, the tree
 5. [Four-stage MuJoCo qualification](#four-stage-mujoco-qualification)
 6. [Physical transfer and 4 December work](#physical-transfer-and-4-december-work)
 7. [5 December · Station source and project records](#5-december--station-source-and-project-records)
-8. [Release and evidence index](#release-and-evidence-index)
+8. [6 December · Experiment source by approach](#6-december--experiment-source-by-approach)
+9. [Release and evidence index](#release-and-evidence-index)
 
 ## Initial context and ElRobot preparation
 
@@ -240,6 +241,11 @@ All four release receipts point to the same `orchard-rim-v4` ACT weight checksum
 - Reviewed all ten StartTrial1 standing-camera episodes and confirmed each hand-guided release into the red basket. Matched the Mac LeLab imports to the Hub inventory and found the same ACT weight digest across the four simulation and four recorded-station packages. Separately recorded the operator’s report of a high hands-off success rate for one apple at three locations and documented the 21 matching worker logs. [Three-location ACT runs](docs/lelab-runs/three-location-act.md) · [Physical video evidence](docs/lelab-runs/physical-evidence.md) · [Model revisions and imports](docs/lelab-runs/models.md)
 - Indexed the existing digital twin dashboard and later simulation results. The frozen controller completed **270/270 MuJoCo confirmation cases with 382 deposits**. The wider campaign spans **840 attempts and 63 failures**, including development and calibration. The 49/49 paired rerun in the earlier changelog remains a separate development result. [Digital twin evidence](docs/digital-twin/README.md)
 - Added a topic and approach index and moved the source into station, simulation, experiments, and tools directories. Grouped model-run records and digital twin evidence under the project guide. The experiments catalogue records each approach and what the project learned from it. [Project guide](docs/README.md) · [Experiments](experiments/README.md)
+
+## 6 December · Experiment source by approach
+
+- Imported the SAM review and RGB workflow, physical and synthetic single-pick data pipelines, ACT training and qualification scripts, experiment dashboards, and MechArm viewer and replay entry points. Updated the relocated tools to use the current station and experiment paths.
+- Linked each approach to its source, pinned datasets, selected logs, and per-attempt results. Added the original mask-review messages and rejection record, synthetic ACT training and evaluation excerpts, scripted batch outcomes, and waypoint qualification and physical-prediction records. [Experiment source and evidence](experiments/README.md#code-and-evidence)
 
 ## Release and evidence index
 

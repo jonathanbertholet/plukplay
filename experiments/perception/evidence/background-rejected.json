@@ -1,0 +1,4 @@
+{
+  "rejected_at": "2026-12-03T13:30:51.769738+00:00",
+  "reason": "Incorrect foreground/background isolation: floating face fragments and hard region boundaries. Do not train on or upload this version."
+}

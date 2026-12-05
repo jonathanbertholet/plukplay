@@ -1,0 +1,10 @@
+Colour-based masking rejected. Reviewing board, tool and task-overlapping arm/hand object masks.
+Loading SAM 2.1 tiny on mps
+
+Review frame 1/6: ep-00-frame-0000, 31.7% replaced, 18.5s.
+Review frame 2/6: ep-00-frame-0150, 22.9% replaced, 2.4s.
+Review frame 3/6: ep-06-frame-0000, 36.1% replaced, 0.7s.
+Review frame 4/6: ep-12-frame-0000, 29.1% replaced, 1.7s.
+Review frame 5/6: ep-19-frame-0000, 29.2% replaced, 0.6s.
+Review frame 6/6: ep-19-frame-0786, 41.2% replaced, 0.5s.
+Six difficult-frame SAM 2 candidates are ready for inspection; full regeneration has not started.
