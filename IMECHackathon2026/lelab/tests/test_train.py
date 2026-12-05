@@ -1,0 +1,306 @@
+# Copyright 2025 The HuggingFace Inc. team. All rights reserved.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+"""Tests for lelab.train — request schema and CLI builder."""
+
+from __future__ import annotations
+
+import pytest
+
+
+def _arg_value(cmd: list[str], flag: str) -> str:
+    """Return the value passed to `--flag`. Fails the test if absent."""
+    assert flag in cmd, f"{flag} missing from {cmd}"
+    return cmd[cmd.index(flag) + 1]
+
+
+def test_minimal_request_yields_well_formed_argv() -> None:
+    from lelab.train import TrainingRequest, build_training_command
+
+    req = TrainingRequest(dataset_repo_id="lerobot/pusht")
+    cmd = build_training_command(req, output_dir="/tmp/out")
+
+    assert cmd[:3] == ["python", "-m", "lerobot.scripts.lerobot_train"]
+    assert _arg_value(cmd, "--dataset.repo_id") == "lerobot/pusht"
+    assert _arg_value(cmd, "--policy.type") == "act"
+    assert _arg_value(cmd, "--steps") == "10000"
+    assert _arg_value(cmd, "--output_dir") == "/tmp/out"
+
+
+def test_optional_dataset_fields_only_present_when_set() -> None:
+    from lelab.train import TrainingRequest, build_training_command
+
+    req = TrainingRequest(dataset_repo_id="lerobot/pusht")
+    cmd = build_training_command(req, "/tmp/out")
+    assert "--dataset.revision" not in cmd
+    assert "--dataset.root" not in cmd
+    assert "--dataset.episodes" not in cmd
+
+    req2 = TrainingRequest(
+        dataset_repo_id="lerobot/pusht",
+        dataset_revision="v2",
+        dataset_root="/data",
+        dataset_episodes=[0, 1, 2],
+    )
+    cmd2 = build_training_command(req2, "/tmp/out")
+    assert _arg_value(cmd2, "--dataset.revision") == "v2"
+    assert _arg_value(cmd2, "--dataset.root") == "/data"
+    # `--dataset.episodes` is followed by 3 string-encoded ints.
+    idx = cmd2.index("--dataset.episodes")
+    assert cmd2[idx + 1 : idx + 4] == ["0", "1", "2"]
+
+
+def test_wandb_block_only_serialized_when_enabled() -> None:
+    from lelab.train import TrainingRequest, build_training_command
+
+    off = build_training_command(TrainingRequest(dataset_repo_id="x", wandb_enable=False), "/tmp/out")
+    assert _arg_value(off, "--wandb.enable") == "false"
+    assert "--wandb.project" not in off
+
+    on = build_training_command(
+        TrainingRequest(
+            dataset_repo_id="x",
+            wandb_enable=True,
+            wandb_project="proj",
+            wandb_entity="me",
+            wandb_run_id="abc",
+        ),
+        "/tmp/out",
+    )
+    assert _arg_value(on, "--wandb.enable") == "true"
+    assert _arg_value(on, "--wandb.project") == "proj"
+    assert _arg_value(on, "--wandb.entity") == "me"
+    assert _arg_value(on, "--wandb.run_id") == "abc"
+
+
+def test_push_to_hub_emits_repo_id_only_when_enabled() -> None:
+    from lelab.train import TrainingRequest, build_training_command
+
+    off = build_training_command(
+        TrainingRequest(dataset_repo_id="x", policy_push_to_hub=False, policy_repo_id="me/x"),
+        "/tmp/out",
+    )
+    assert _arg_value(off, "--policy.push_to_hub") == "false"
+    assert "--policy.repo_id" not in off
+
+    on = build_training_command(
+        TrainingRequest(dataset_repo_id="x", policy_push_to_hub=True, policy_repo_id="me/x"),
+        "/tmp/out",
+    )
+    assert _arg_value(on, "--policy.push_to_hub") == "true"
+    assert _arg_value(on, "--policy.repo_id") == "me/x"
+
+
+def test_seed_omitted_when_none() -> None:
+    from lelab.train import TrainingRequest, build_training_command
+
+    req = TrainingRequest(dataset_repo_id="x", seed=None)
+    cmd = build_training_command(req, "/tmp/out")
+    assert "--seed" not in cmd
+
+    req2 = TrainingRequest(dataset_repo_id="x", seed=42)
+    cmd2 = build_training_command(req2, "/tmp/out")
+    assert _arg_value(cmd2, "--seed") == "42"
+
+
+def test_training_request_validates_required_field() -> None:
+    from pydantic import ValidationError
+
+    from lelab.train import TrainingRequest
+
+    with pytest.raises(ValidationError):
+        TrainingRequest()  # dataset_repo_id is required
+
+
+def test_env_eval_freq_flag() -> None:
+    from lelab.train import TrainingRequest, build_training_command
+
+    cmd = build_training_command(TrainingRequest(dataset_repo_id="x", env_eval_freq=5000), "/tmp/out")
+    # LeRobot main renamed eval_freq -> env_eval_freq (top-level flag, underscore form).
+    assert _arg_value(cmd, "--env_eval_freq") == "5000"
+    assert "--eval_freq" not in cmd
+
+
+def test_cloud_target_emits_job_flags_and_skips_push_to_hub() -> None:
+    from lelab.jobs import JobTarget
+    from lelab.train import TrainingRequest, build_training_command
+
+    # push_to_hub is requested, but for a cloud target lerobot's submit_to_hf owns the
+    # model repo and _pod_forwarded_args drops --policy.* — so we must NOT emit them.
+    req = TrainingRequest(dataset_repo_id="x", policy_push_to_hub=True, policy_repo_id="me/x")
+    cmd = build_training_command(
+        req, "/tmp/out", job_target=JobTarget(runner="hf_cloud", flavor="a10g-small")
+    )
+    assert _arg_value(cmd, "--job.target") == "a10g-small"
+    assert _arg_value(cmd, "--job.tags") == '["lelab"]'
+    assert "--policy.push_to_hub" not in cmd
+    assert "--policy.repo_id" not in cmd
+    # An absolute host output_dir would be baked into the staged config and crash the
+    # pod (mkdir /Users ...); checkpoints go to the Hub repo, so it must be omitted.
+    assert "--output_dir" not in cmd
+    # Pod checkpoints are ephemeral, so they must be pushed to the Hub to be reachable.
+    assert _arg_value(cmd, "--save_checkpoint_to_hub") == "true"
+
+
+def test_cloud_resume_omits_save_checkpoint_to_hub() -> None:
+    from lelab.jobs import JobTarget
+    from lelab.train import TrainingRequest, build_training_command
+
+    # On a cloud resume, submit_to_hf never sets policy.repo_id before validate(), so
+    # --save_checkpoint_to_hub would abort the submit. It must be suppressed.
+    req = TrainingRequest(dataset_repo_id="x", save_checkpoint=True, resume=True)
+    cmd = build_training_command(
+        req, "/tmp/out", job_target=JobTarget(runner="hf_cloud", flavor="a10g-small")
+    )
+    assert "--save_checkpoint_to_hub" not in cmd
+    assert _arg_value(cmd, "--job.target") == "a10g-small"
+
+
+def test_local_target_keeps_push_to_hub() -> None:
+    from lelab.jobs import JobTarget
+    from lelab.train import TrainingRequest, build_training_command
+
+    req = TrainingRequest(dataset_repo_id="x", policy_push_to_hub=True, policy_repo_id="me/x")
+    cmd = build_training_command(req, "/tmp/out", job_target=JobTarget(runner="local"))
+    assert _arg_value(cmd, "--policy.push_to_hub") == "true"
+    assert _arg_value(cmd, "--policy.repo_id") == "me/x"
+    assert "--job.target" not in cmd
+
+
+def test_groot_policy_flags_are_emitted_only_for_groot() -> None:
+    from lelab.train import TrainingRequest, build_training_command
+
+    req = TrainingRequest(
+        dataset_repo_id="x",
+        policy_type="groot",
+        policy_base_model_path="nvidia/GR00T-N1.7-3B",
+        policy_embodiment_tag="new_embodiment",
+        policy_chunk_size=16,
+        policy_n_action_steps=16,
+        policy_use_relative_actions=True,
+        policy_relative_exclude_joints=["gripper"],
+        policy_use_bf16=True,
+    )
+    cmd = build_training_command(req, "/tmp/out")
+
+    assert _arg_value(cmd, "--policy.base_model_path") == "nvidia/GR00T-N1.7-3B"
+    assert _arg_value(cmd, "--policy.embodiment_tag") == "new_embodiment"
+    assert _arg_value(cmd, "--policy.chunk_size") == "16"
+    assert _arg_value(cmd, "--policy.n_action_steps") == "16"
+    assert _arg_value(cmd, "--policy.use_relative_actions") == "true"
+    assert _arg_value(cmd, "--policy.relative_exclude_joints") == '["gripper"]'
+    assert _arg_value(cmd, "--policy.use_bf16") == "true"
+
+    non_groot = build_training_command(
+        TrainingRequest(
+            dataset_repo_id="x",
+            policy_type="act",
+            policy_base_model_path="nvidia/GR00T-N1.7-3B",
+            policy_embodiment_tag="new_embodiment",
+            policy_chunk_size=16,
+            policy_n_action_steps=16,
+            policy_use_relative_actions=True,
+            policy_relative_exclude_joints=["gripper"],
+            policy_use_bf16=True,
+        ),
+        "/tmp/out",
+    )
+    assert "--policy.base_model_path" not in non_groot
+    assert "--policy.embodiment_tag" not in non_groot
+    assert "--policy.chunk_size" not in non_groot
+    assert "--policy.n_action_steps" not in non_groot
+    assert "--policy.use_relative_actions" not in non_groot
+    assert "--policy.relative_exclude_joints" not in non_groot
+    assert "--policy.use_bf16" not in non_groot
+
+
+def test_pretrained_policy_path_replaces_policy_type() -> None:
+    from lelab.train import TrainingRequest, build_training_command
+
+    cmd = build_training_command(
+        TrainingRequest(
+            dataset_repo_id="x",
+            policy_type="diffusion",
+            policy_path="/models/checkpoint/pretrained_model",
+        ),
+        "/tmp/out",
+    )
+
+    assert "--policy.path=/models/checkpoint/pretrained_model" in cmd
+    assert "--policy.device=cuda" in cmd
+    assert "--policy.use_amp=false" in cmd
+    assert "--policy.push_to_hub=false" in cmd
+    assert "--policy.path" not in cmd
+    assert "--policy.device" not in cmd
+    assert "--policy.type" not in cmd
+
+
+def test_diffusion_policy_flags_are_emitted_only_for_diffusion() -> None:
+    from lelab.train import TrainingRequest, build_training_command
+
+    req = TrainingRequest(
+        dataset_repo_id="x",
+        policy_type="diffusion",
+        diffusion_n_obs_steps=3,
+        diffusion_horizon=48,
+        diffusion_n_action_steps=24,
+        diffusion_noise_scheduler_type="DDIM",
+        diffusion_num_train_timesteps=50,
+        diffusion_prediction_type="sample",
+        diffusion_clip_sample=False,
+        diffusion_clip_sample_range=1.5,
+        diffusion_do_mask_loss_for_padding=True,
+    )
+    cmd = build_training_command(req, "/tmp/out")
+
+    assert _arg_value(cmd, "--policy.n_obs_steps") == "3"
+    assert _arg_value(cmd, "--policy.horizon") == "48"
+    assert _arg_value(cmd, "--policy.n_action_steps") == "24"
+    assert _arg_value(cmd, "--policy.noise_scheduler_type") == "DDIM"
+    assert _arg_value(cmd, "--policy.num_train_timesteps") == "50"
+    assert _arg_value(cmd, "--policy.prediction_type") == "sample"
+    assert _arg_value(cmd, "--policy.clip_sample") == "false"
+    assert _arg_value(cmd, "--policy.clip_sample_range") == "1.5"
+    assert _arg_value(cmd, "--policy.do_mask_loss_for_padding") == "true"
+
+    non_diffusion = build_training_command(
+        TrainingRequest(
+            dataset_repo_id="x",
+            policy_type="act",
+            diffusion_horizon=48,
+            diffusion_noise_scheduler_type="DDIM",
+        ),
+        "/tmp/out",
+    )
+    assert "--policy.horizon" not in non_diffusion
+    assert "--policy.noise_scheduler_type" not in non_diffusion
+
+
+def test_cloud_finetune_accepts_hub_root_and_rejects_specific_checkpoint() -> None:
+    from lelab.jobs import JobTarget
+    from lelab.train import TrainingRequest, build_training_command
+
+    target = JobTarget(runner="hf_cloud", flavor="a10g-small")
+    root_cmd = build_training_command(
+        TrainingRequest(dataset_repo_id="x", policy_path="user/model@root"),
+        "/tmp/out",
+        job_target=target,
+    )
+    assert "--policy.path=user/model" in root_cmd
+
+    with pytest.raises(ValueError, match="specific Hub checkpoint"):
+        build_training_command(
+            TrainingRequest(dataset_repo_id="x", policy_path="user/model@checkpoints/001000"),
+            "/tmp/out",
+            job_target=target,
+        )

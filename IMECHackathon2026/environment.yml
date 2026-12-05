@@ -1,0 +1,14 @@
+# Conda environment for the MechArm270 / LeLab station.
+#   conda env create -f environment.yml
+#   conda activate IMEChackathon
+#   ./launch.sh
+# LeLab and the MechArm adapter run from source (not installed).
+name: IMEChackathon
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - git
+  - pip:
+      - -r requirements.txt
