@@ -2,7 +2,7 @@
 
 The project operator reported on 5 December that the **one-apple, three-location ACT runs had a high success rate without hand guidance**. The runs used the real MechArm270 connected directly to the Mac. The available record of that observation gives no pick-by-pick tally. The software logs provide timing and run outcomes without per-pick labels, so the exact physical success rate remains unquantified.
 
-The run series used [`plukplay/act_1apple_3positions` at revision `ced890d`](https://huggingface.co/plukplay/act_1apple_3positions/tree/ced890d941f99fd84cda17a74dbd604f740915e3), checkpoint **10,000**, with [62 demonstration episodes in the three-position training dataset](https://huggingface.co/datasets/plukplay/set_1apple_3positions/tree/3171dc7c652650822a902a6b7074ff08474fc2e4). The Mac dashboard records the checkpoint and PID for each of the 21 worker logs. The worker starts and terminal events below come from the original files. [Model import and Hub inventory](models.md) · [Source log excerpts](three-location-act-milestones.jsonl)
+The run series used [`plukplay/act_1apple_3positions` at revision `ced890d`](https://huggingface.co/plukplay/act_1apple_3positions/tree/ced890d941f99fd84cda17a74dbd604f740915e3), checkpoint **10,000**, with [62 demonstration episodes in the three-position training dataset](https://huggingface.co/datasets/plukplay/set_1apple_3positions/tree/3171dc7c652650822a902a6b7074ff08474fc2e4). The Mac dashboard records the checkpoint and PID for each of the 21 worker logs. The worker starts and terminal events below come from the original files. [Checkpoint identity and Hub evidence](models.md#three-location-checkpoint-evidence) · [Source log excerpts](three-location-act-milestones.jsonl)
 
 ## Run chronology
 
