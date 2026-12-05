@@ -1,0 +1,11 @@
+episode,episode_video_start_seconds,last_pre_release_frame_shown,pump_state_off_frame,pump_state_off_video_seconds,post_release_frame_shown,post_release_video_seconds,visual_outcome,control_mode
+0,0.000,658,660,22.000,666,22.200,apple visible in red basket after release,hand-guided demonstration
+1,24.733,654,656,46.600,662,46.800,apple visible in red basket after release,hand-guided demonstration
+2,48.400,668,670,70.733,676,70.933,apple visible in red basket after release,hand-guided demonstration
+3,71.967,639,641,93.333,647,93.533,apple visible in red basket after release,hand-guided demonstration
+4,94.833,655,657,116.733,663,116.933,apple visible in red basket after release,hand-guided demonstration
+5,117.400,646,648,139.000,654,139.200,apple visible in red basket after release,hand-guided demonstration
+6,139.533,650,652,161.267,653,161.300,apple visible in red basket after release,hand-guided demonstration
+7,161.333,721,723,185.433,729,185.633,apple visible in red basket after release,hand-guided demonstration
+8,187.433,690,692,210.500,698,210.700,apple visible in red basket after release,hand-guided demonstration
+9,210.933,702,704,234.400,710,234.600,apple visible in red basket after release,hand-guided demonstration
