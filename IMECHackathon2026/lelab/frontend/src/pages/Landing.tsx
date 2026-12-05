@@ -189,6 +189,8 @@ const Landing = () => {
         acc[cam.name] = {
           type: cam.type,
           camera_index: cam.camera_index,
+          device_name: cam.device_name,
+          unique_id: cam.unique_id,
           width: cam.width,
           height: cam.height,
           fps: cam.fps,
@@ -202,6 +204,8 @@ const Landing = () => {
         {
           type: string;
           camera_index?: number;
+          device_name?: string;
+          unique_id?: string;
           width: number;
           height: number;
           fps?: number;

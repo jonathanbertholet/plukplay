@@ -15,7 +15,9 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { RobotRecord } from "@/hooks/useRobots";
+import StationCameraFeed from "@/components/control/StationCameraFeed";
 import RobotSelector from "./RobotSelector";
+import PumpControls from "./PumpControls";
 
 interface RobotTileProps {
   robot: RobotRecord | null;
@@ -41,7 +43,9 @@ const RobotTile: React.FC<RobotTileProps> = ({
   onDelete,
 }) => {
   const [confirmDelete, setConfirmDelete] = useState(false);
-  const status = robot ? (robot.is_clean ? "Ready" : "Needs configuration") : null;
+  const needsCalibration = robot?.robot_type === "mecharm270" &&
+    !!robot.follower_port.trim() && !robot.calibration_verified;
+  const status = !robot ? null : robot.is_clean ? "Ready" : needsCalibration ? "Calibration required" : "Needs configuration";
   const teleopDisabled = !robot || !robot.is_clean;
 
   return (
@@ -104,24 +108,33 @@ const RobotTile: React.FC<RobotTileProps> = ({
           <TooltipTrigger asChild>
             <div className="w-full">
               <Button
-                onClick={() => onTeleop(robot)}
-                disabled={teleopDisabled}
+                onClick={() => needsCalibration ? onConfigure(robot.name) : onTeleop(robot)}
+                disabled={teleopDisabled && !needsCalibration}
                 className={`w-full ${
-                  teleopDisabled
+                  needsCalibration
+                    ? "bg-blue-600 hover:bg-blue-700 text-white"
+                    : teleopDisabled
                     ? "bg-red-500/30 hover:bg-red-500/30 text-red-200 cursor-not-allowed"
                     : "bg-yellow-500 hover:bg-yellow-600 text-white"
                 }`}
               >
-                Teleoperation
+                {needsCalibration ? "Verify factory calibration" : "Teleoperation"}
               </Button>
             </div>
           </TooltipTrigger>
-          {teleopDisabled && (
+          {teleopDisabled && !needsCalibration && (
             <TooltipContent>
               Configure the robot first.
             </TooltipContent>
           )}
         </Tooltip>
+      )}
+
+      {robot?.robot_type === "mecharm270" && (
+        <>
+          <PumpControls key={robot.name} robotName={robot.name} />
+          <StationCameraFeed />
+        </>
       )}
 
       {robot && (

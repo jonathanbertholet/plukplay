@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Make an OAK-D (Lite) appear as a standard USB webcam using DepthAI's UVC mode.
 
-Intended for Windows, where the Linux v4l2loopback bridge (oakd_bridge.py) is not
-available; it also works on Linux. While this script runs, the OAK-D's colour
+Intended for macOS and Windows, where the Linux v4l2loopback bridge
+(oakd_bridge.py) is not available; it also works on Linux. While this script
+runs, the OAK-D's colour
 camera enumerates as a USB Video Class webcam named "OAKD-Virtual", which LeLab
 (and any other camera app) lists like a normal camera. No extra drivers or
 virtual-camera software are needed.
@@ -11,8 +12,9 @@ virtual-camera software are needed.
     python scripts/oakd_uvc_bridge.py --resolution 480p   # 640x480, matches the Linux bridge
     python scripts/oakd_uvc_bridge.py --resolution 1080p
 
-Keep it running while LeLab uses the camera; stop it with Ctrl+C. The first time,
-Windows may take a few seconds to install the generic webcam driver.
+Keep it running while LeLab uses the camera; stop it with Ctrl+C. On macOS,
+allow the USB accessory to connect if prompted. The first time, Windows may
+take a few seconds to install the generic webcam driver.
 """
 
 import argparse
@@ -36,8 +38,12 @@ def parse_args(argv=None) -> argparse.Namespace:
         "--resolution", choices=sorted(RESOLUTIONS), default="720p",
         help="webcam resolution (480p = 640x480, center-cropped to 4:3)",
     )
-    parser.add_argument("--fps", type=int, default=30)
+    parser.add_argument("--fps", type=int, default=30, help="Requested RGB sensor rate (default: 30)")
     parser.add_argument("--name", default=CAMERA_NAME, help="webcam name shown by the OS")
+    parser.add_argument(
+        "--wait", action="store_true",
+        help="wait for an OAK-D to be connected instead of exiting when none is found",
+    )
     return parser.parse_args(argv)
 
 
@@ -94,21 +100,42 @@ def main(argv=None) -> int:
     if int(str(getattr(dai, "__version__", "2")).split(".")[0]) >= 3:
         print('This bridge uses the DepthAI v2 API; install "depthai<3".', file=sys.stderr)
         return 1
-    if not dai.Device.getAllAvailableDevices():
-        print(
-            "DepthAI found no OAK-D. Check the USB cable (use a USB3 port) and that no "
-            "other program (e.g. another bridge) is using the camera.",
-            file=sys.stderr,
-        )
-        return 1
-
-    pipeline = build_pipeline(dai, args.resolution, args.fps, args.name)
-    width, height = RESOLUTIONS[args.resolution]
     try:
+        devices = dai.Device.getAllAvailableDevices()
+        if not devices and args.wait:
+            print(
+                "Waiting for an OAK-D on USB. Connect it with a USB3 data cable and "
+                "allow the accessory if macOS asks. Ctrl+C to stop.",
+                flush=True,
+            )
+            while not devices:
+                time.sleep(1)
+                devices = dai.Device.getAllAvailableDevices()
+        if not devices:
+            print(
+                "DepthAI found no OAK-D. Check the USB cable (use a USB3 port) and that no "
+                "other program (e.g. another bridge) is using the camera. "
+                "Use --wait to wait for it to be connected.",
+                file=sys.stderr,
+            )
+            return 1
+
+        print("OAK-D detected; starting the USB webcam pipeline...", flush=True)
+        pipeline = build_pipeline(dai, args.resolution, args.fps, args.name)
+        width, height = RESOLUTIONS[args.resolution]
         with dai.Device(pipeline) as device:
+            for sensor in device.getConnectedCameraFeatures():
+                if sensor.socket == dai.CameraBoardSocket.CAM_A:
+                    rates = [mode.maxFps for mode in sensor.configs
+                             if (mode.width, mode.height) == (1920, 1080) and mode.maxFps > 0]
+                    print(f"RGB sensor on CAM_A: {sensor.sensorName}", flush=True)
+                    if rates and args.fps > max(rates):
+                        raise RuntimeError(f"{sensor.sensorName} reports a {max(rates):g} fps maximum "
+                                           f"in the 1080p source mode; the bridge was asked for {args.fps} fps")
             print(
                 f"{READY_MARKER} OAK-D is now a USB webcam named \"{args.name}\" "
-                f"({width}x{height} @ {args.fps} fps). Keep this window open; Ctrl+C to stop.",
+                f"({width}x{height}, RGB sensor requested at {args.fps} fps). "
+                "Keep this window open; Ctrl+C to stop.",
                 flush=True,
             )
             while not device.isClosed():

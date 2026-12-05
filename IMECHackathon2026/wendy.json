@@ -1,0 +1,13 @@
+{
+  "appId": "northstar-lelab",
+  "version": "0.1.0",
+  "platform": "wendyos",
+  "env": { "LELAB_TUNNEL_ORIGIN": "http://127.0.0.1:18000" },
+  "entitlements": [
+    { "type": "network", "mode": "host" },
+    { "type": "persist", "name": "northstar-lelab-data", "path": "/root/.cache/huggingface" },
+    { "type": "serial", "device": "ttyACM0" },
+    { "type": "camera" },
+    { "type": "gpu" }
+  ]
+}

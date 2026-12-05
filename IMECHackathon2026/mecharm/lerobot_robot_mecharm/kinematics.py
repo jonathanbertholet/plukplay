@@ -47,14 +47,21 @@ def _origin(xyz, rpy):
 _ORIGINS = tuple(_origin(xyz, rpy) for xyz, rpy in _JOINT_ORIGINS)
 
 
-def forward_kinematics(joints_deg):
-    """Return the 4x4 base-to-flange transform (metres) for joint angles in degrees."""
+def joint_frames(joints_deg):
+    """Return the six base-to-link transforms in joint order."""
+    frames = []
     transform = np.eye(4)
     for origin, angle in zip(_ORIGINS, np.radians(joints_deg), strict=True):
         c, s = np.cos(angle), np.sin(angle)
         rotation = np.array([[c, -s, 0, 0], [s, c, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]])
         transform = transform @ origin @ rotation
-    return transform
+        frames.append(transform)
+    return np.stack(frames)
+
+
+def forward_kinematics(joints_deg):
+    """Return the 4x4 base-to-flange transform (metres) for joint angles in degrees."""
+    return joint_frames(joints_deg)[-1]
 
 
 def _pose_error(transform, target_position, target_rotation, full_orientation=False):

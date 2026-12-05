@@ -48,7 +48,7 @@ REQUIRED_PATHS = {
 def test_app_exposes_required_endpoints() -> None:
     from lelab.server import app
 
-    paths = {route.path for route in app.routes}
+    paths = {getattr(route, "path", None) for route in app.routes}
     missing = REQUIRED_PATHS - paths
     assert not missing, f"missing routes: {missing}"
 
@@ -85,13 +85,15 @@ def _spa_mounted(client: TestClient) -> bool:
     return any(getattr(route, "name", None) == "frontend" for route in client.app.routes)
 
 
-def test_spa_deep_link_serves_index_html(client: TestClient) -> None:
+@pytest.mark.parametrize("path", ["/", "/recording", "/plukplay/1", "/plukplay/4"])
+def test_spa_deep_link_serves_index_html(client: TestClient, path: str) -> None:
     """A browser hard-reload of a client-side route returns the SPA shell, not a 404."""
     if not _spa_mounted(client):
         pytest.skip("frontend/dist not built; SPA not mounted")
-    response = client.get("/recording", headers=BROWSER_ACCEPT)
+    response = client.get(path, headers=BROWSER_ACCEPT)
     assert response.status_code == 200
     assert response.text.lstrip().lower().startswith("<!doctype html")
+    assert response.headers["cache-control"] == "no-store"
 
 
 def test_spa_fallback_does_not_mask_api_404(client: TestClient) -> None:

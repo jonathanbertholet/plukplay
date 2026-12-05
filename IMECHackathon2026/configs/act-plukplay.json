@@ -1,0 +1,24 @@
+{
+  "dataset": {
+    "repo_id": "jonathanb582/set_clean_20261203_131039"
+  },
+  "policy": {
+    "type": "act",
+    "device": "mps",
+    "use_amp": false,
+    "push_to_hub": false
+  },
+  "output_dir": "outputs/train/act_plukplay",
+  "job_name": "act_plukplay",
+  "steps": 20000,
+  "batch_size": 8,
+  "num_workers": 2,
+  "seed": 1000,
+  "log_freq": 100,
+  "save_freq": 2000,
+  "save_checkpoint": true,
+  "env_eval_freq": 0,
+  "wandb": {
+    "enable": false
+  }
+}

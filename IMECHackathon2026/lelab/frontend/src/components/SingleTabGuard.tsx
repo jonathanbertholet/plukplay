@@ -1,117 +1,107 @@
-import { useCallback, useEffect, useRef, useState, ReactNode } from "react";
+import { useEffect, useRef, useState, ReactNode } from "react";
+import { useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
-type Peer = { id: string; openedAt: number; lastSeen: number };
-
-const CHANNEL = "lelab-tabs-v1";
-const HEARTBEAT_MS = 1000;
-const PEER_TIMEOUT_MS = 3000;
+const CONTROL_LOCK = "lelab-robot-control";
+type Ownership = "checking" | "primary" | "blocked";
 
 const SingleTabGuard = ({ children }: { children: ReactNode }) => {
-  const [isPrimary, setIsPrimary] = useState(true);
-  const peersRef = useRef<Map<string, Peer>>(new Map());
-  const myIdRef = useRef<string>("");
-  const myOpenedAtRef = useRef<number>(0);
-  const channelRef = useRef<BroadcastChannel | null>(null);
-
-  const recompute = useCallback(() => {
-    const peers = peersRef.current;
-    const cutoff = Date.now() - PEER_TIMEOUT_MS;
-    for (const [id, peer] of peers) {
-      if (peer.lastSeen < cutoff) peers.delete(id);
-    }
-    let winnerId = myIdRef.current;
-    let winnerOpenedAt = myOpenedAtRef.current;
-    for (const peer of peers.values()) {
-      if (
-        peer.openedAt < winnerOpenedAt ||
-        (peer.openedAt === winnerOpenedAt && peer.id < winnerId)
-      ) {
-        winnerId = peer.id;
-        winnerOpenedAt = peer.openedAt;
-      }
-    }
-    setIsPrimary(winnerId === myIdRef.current);
-  }, []);
+  const { pathname, key, state } = useLocation();
+  const [endedLocation, setEndedLocation] = useState<string | null>(null);
+  const needsControl = /^\/(?:teleoperation|mecharm-teleoperation|recording)(?:\/|$)/.test(pathname)
+    && endedLocation !== key
+    && (pathname !== "/mecharm-teleoperation" || !!state?.control_token);
+  const [lease, setLease] = useState<{ required: boolean; state: Ownership }>({ required: false, state: "checking" });
+  const takeOverRef = useRef<() => void>(() => {});
 
   useEffect(() => {
-    if (typeof window === "undefined" || typeof BroadcastChannel === "undefined") {
+    const ended = () => setEndedLocation(key);
+    window.addEventListener("lelab:control-session-ended", ended);
+    return () => window.removeEventListener("lelab:control-session-ended", ended);
+  }, [key]);
+
+  useEffect(() => {
+    if (!needsControl || !navigator.locks) {
+      // The backend still enforces session ownership on browsers without Web Locks.
+      setLease({ required: needsControl, state: "primary" });
       return;
     }
-
-    myIdRef.current = crypto.randomUUID();
-    myOpenedAtRef.current = Date.now();
-
-    const channel = new BroadcastChannel(CHANNEL);
-    channelRef.current = channel;
-
-    const send = (type: string) => {
-      channel.postMessage({
-        type,
-        id: myIdRef.current,
-        openedAt: myOpenedAtRef.current,
+    let disposed = false;
+    let generation = 0;
+    let ownership: Ownership = "checking";
+    let release: (() => void) | null = null;
+    const update = (state: Ownership) => {
+      ownership = state;
+      if (!disposed) setLease({ required: true, state });
+    };
+    const acquire = (steal = false) => {
+      const attempt = ++generation;
+      release?.();
+      release = null;
+      void navigator.locks.request(
+        CONTROL_LOCK,
+        steal ? { mode: "exclusive", steal: true } : { mode: "exclusive", ifAvailable: true },
+        async (lock) => {
+          if (disposed || attempt !== generation) return;
+          if (!lock) {
+            update("blocked");
+            return;
+          }
+          update("primary");
+          await new Promise<void>((resolve) => { release = resolve; });
+          if (!disposed && attempt === generation) update("blocked");
+        },
+      ).catch(() => {
+        // A takeover rejects the previous holder's request. Unmounting the
+        // controls also removes key handlers and runs their session cleanup.
+        if (!disposed && attempt === generation) {
+          release?.();
+          release = null;
+          update("blocked");
+        }
       });
     };
-
-    channel.onmessage = (e) => {
-      const msg = e.data;
-      if (!msg || msg.id === myIdRef.current) return;
-      const peers = peersRef.current;
-
-      if (msg.type === "HEARTBEAT") {
-        peers.set(msg.id, {
-          id: msg.id,
-          openedAt: msg.openedAt,
-          lastSeen: Date.now(),
-        });
-      } else if (msg.type === "RELEASE") {
-        peers.delete(msg.id);
-      } else if (msg.type === "TAKEOVER") {
-        peers.set(msg.id, {
-          id: msg.id,
-          openedAt: msg.openedAt,
-          lastSeen: Date.now(),
-        });
-        // Move ourselves behind the taker so the election flips.
-        if (myOpenedAtRef.current <= msg.openedAt) {
-          myOpenedAtRef.current = msg.openedAt + 1;
-        }
-      }
-      recompute();
+    takeOverRef.current = () => acquire(true);
+    acquire();
+    const regainIfFree = () => {
+      if (ownership !== "primary" && document.visibilityState === "visible") acquire();
     };
-
-    send("HEARTBEAT");
     const interval = setInterval(() => {
-      send("HEARTBEAT");
-      recompute();
-    }, HEARTBEAT_MS);
-
-    const onUnload = () => send("RELEASE");
-    window.addEventListener("beforeunload", onUnload);
-
-    return () => {
-      window.removeEventListener("beforeunload", onUnload);
-      clearInterval(interval);
-      send("RELEASE");
-      channel.close();
-      channelRef.current = null;
+      regainIfFree();
+    }, 2000);
+    const onPageHide = () => {
+      ++generation;
+      release?.();
+      release = null;
+      update("blocked");
     };
-  }, [recompute]);
+    window.addEventListener("pagehide", onPageHide);
+    window.addEventListener("pageshow", regainIfFree);
+    window.addEventListener("focus", regainIfFree);
+    document.addEventListener("visibilitychange", regainIfFree);
+    return () => {
+      disposed = true;
+      ++generation;
+      clearInterval(interval);
+      release?.();
+      takeOverRef.current = () => {};
+      window.removeEventListener("pagehide", onPageHide);
+      window.removeEventListener("pageshow", regainIfFree);
+      window.removeEventListener("focus", regainIfFree);
+      document.removeEventListener("visibilitychange", regainIfFree);
+    };
+  }, [needsControl]);
 
-  const takeOver = useCallback(() => {
-    myOpenedAtRef.current = 0;
-    channelRef.current?.postMessage({
-      type: "TAKEOVER",
-      id: myIdRef.current,
-      openedAt: 0,
-    });
-    recompute();
-  }, [recompute]);
+  const ownership = lease.required === needsControl ? lease.state : "checking";
+  if (!needsControl || ownership === "primary") return <>{children}</>;
 
   return (
     <>
-      {children}
-      {!isPrimary && (
+      {ownership === "checking" ? (
+        <div className="min-h-screen flex items-center justify-center bg-black text-gray-300" role="status">
+          Preparing robot controls…
+        </div>
+      ) : (
         <div
           className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-sm"
           role="dialog"
@@ -119,13 +109,14 @@ const SingleTabGuard = ({ children }: { children: ReactNode }) => {
         >
           <div className="mx-4 max-w-md space-y-4 rounded-lg border bg-background p-6 text-center shadow-lg">
             <h2 className="text-lg font-semibold">
-              LeLab is already open in another tab
+              Robot controls are open in another tab
             </h2>
             <p className="text-sm text-muted-foreground">
-              Only one tab can control the robot at a time. Switch back to the
-              original tab, or take over here — the other tab will lock.
+              You can browse the dashboard in multiple tabs. One tab at a time
+              owns robot controls. Taking over ends the other tab's control
+              session; start a new session here afterwards.
             </p>
-            <Button onClick={takeOver}>Use this tab</Button>
+            <Button onClick={() => takeOverRef.current()}>Use this tab</Button>
           </div>
         </div>
       )}

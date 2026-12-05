@@ -18,6 +18,7 @@ export interface ApiRequestOptions {
   method?: string;
   body?: unknown;
   signal?: AbortSignal;
+  cache?: RequestCache;
   /** Human-readable label for the error message, e.g. "Start training". */
   action?: string;
 }
@@ -31,9 +32,10 @@ export async function apiRequest<T = unknown>(
   baseUrl: string,
   fetcher: Fetcher,
   path: string,
-  { method = "GET", body, signal, action }: ApiRequestOptions = {}
+  { method = "GET", body, signal, action, cache }: ApiRequestOptions = {}
 ): Promise<T> {
   const init: RequestInit = { method, signal };
+  if (cache) init.cache = cache;
   if (body !== undefined) init.body = JSON.stringify(body);
 
   const url = `${baseUrl}${path}`;

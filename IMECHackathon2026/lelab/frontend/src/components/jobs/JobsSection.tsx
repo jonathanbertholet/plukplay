@@ -413,8 +413,9 @@ const JobsSection: React.FC = () => {
         </Collapsible>
       ) : null}
 
-      {inferenceJob ? (
+      {inferenceModalOpen && inferenceJob ? (
         <InferenceModal
+          key={inferenceJob.id}
           open={inferenceModalOpen}
           onOpenChange={setInferenceModalOpen}
           robot={selectedRecord}

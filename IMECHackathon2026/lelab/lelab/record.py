@@ -21,6 +21,7 @@ import threading
 import time
 import traceback
 from datetime import datetime
+from pathlib import Path
 from typing import Any, Literal
 
 from pydantic import BaseModel
@@ -69,6 +70,10 @@ _MECHARM_COMMAND_MAX_AGE_S = 2.0
 _mecharm_commands: queue.Queue[tuple[float, str]] = queue.Queue(maxsize=_MECHARM_QUEUE_SIZE)
 # Latest measured joints/pump, served by /recording-status for the live model and gauges.
 _mecharm_observation: dict[str, float] = {}
+_mecharm_observed_at: float | None = None
+_stage4_sample = None
+_mecharm_commands_executed = 0
+_mecharm_commands_rejected = 0
 # "teleop" (servos enforced, keyboard steps) or "hand" (servos released, guided by hand).
 _mecharm_control_mode = "teleop"
 MECHARM_MODE_COMMANDS = {"mode-teleop": "teleop", "mode-hand": "hand"}
@@ -275,7 +280,10 @@ def handle_start_recording(request: RecordingRequest) -> dict[str, Any]:
         _mecharm_control_error, \
         _mecharm_observation, \
         _mecharm_control_mode, \
-        _mecharm_heartbeat
+        _mecharm_heartbeat, \
+        _mecharm_commands_executed, \
+        _mecharm_commands_rejected, \
+        _mecharm_observed_at
 
     from . import rollout as _rollout, teleoperate as _teleoperate
 
@@ -302,6 +310,9 @@ def handle_start_recording(request: RecordingRequest) -> dict[str, Any]:
         _mecharm_control_token = None
         _mecharm_control_error = None
         _mecharm_observation = {}
+        _mecharm_observed_at = None
+        _mecharm_commands_executed = 0
+        _mecharm_commands_rejected = 0
         _mecharm_control_mode = request.mecharm_control_mode
         while not _mecharm_commands.empty():
             _mecharm_commands.get_nowait()
@@ -535,6 +546,9 @@ def handle_recording_status() -> dict[str, Any]:
 
     status = {
         "recording_active": recording_active,
+        "commands_executed": _mecharm_commands_executed,
+        "commands_rejected": _mecharm_commands_rejected,
+        "observed_at": _mecharm_observed_at,
         "recording_paused": recording_paused,
         "current_phase": current_phase,  # "preparing", "recording", "resetting", "paused", "completed"
         "session_ended": session_ended,  # New field to indicate session completion
@@ -568,12 +582,14 @@ def handle_recording_status() -> dict[str, Any]:
             status["servos_released"] = bool(getattr(current_robot, "servos_released", False))
             status["step_scale"] = getattr(current_robot, "step_scale", None)
 
-    # Carry the failure reason and how much of the session survived it, so the
-    # frontend can offer a partial dataset for upload and only send the user
-    # home when nothing was saved.
-    if current_phase == "error" and last_recording_info:
-        status["error"] = last_recording_info.get("error", "Unknown error")
-        status["saved_episodes"] = last_recording_info.get("saved_episodes", 0)
+    # The worker clears its live episode counter on exit. Report the final
+    # saved count for successful and failed sessions from the retained summary.
+    if session_ended and last_recording_info:
+        status["saved_episodes"] = last_recording_info.get(
+            "saved_episodes", last_recording_info.get("num_episodes", 0)
+        )
+        if current_phase == "error":
+            status["error"] = last_recording_info.get("error", "Unknown error")
 
     # Add episode information if recording is active
     if recording_active and recording_config:
@@ -628,13 +644,13 @@ def enqueue_mecharm_command(key: str, sent_at: float) -> None:
         raise ValueError("Command queue is full; wait for the arm to catch up") from exc
 
 
-def _sync_mecharm_control_mode(robot) -> bool:
+def _sync_mecharm_control_mode(robot, mode) -> bool:
     """Release or enforce the servos to match the selected mode; True if changed."""
     released = bool(getattr(robot, "servos_released", False))
-    if _mecharm_control_mode == "hand" and not released:
+    if mode == "hand" and not released:
         robot.release_servos()
         return True
-    if _mecharm_control_mode == "teleop" and released:
+    if mode == "teleop" and released:
         robot.focus_servos()
         return True
     return False
@@ -653,14 +669,18 @@ def mecharm_record_loop(*, robot, events, fps, control_time_s, single_task, data
     from lerobot.utils.constants import ACTION, OBS_STR
     from lerobot.utils.feature_utils import build_dataset_frame
     from lerobot.utils.robot_utils import precise_sleep
+    from .control_commands import command_finished
 
     from .teleoperate import (
         MECHARM_CARTESIAN_COMMANDS,
         MECHARM_ORIENTATION_COMMANDS,
+        MECHARM_PUMP_COMMANDS,
         MECHARM_STEP_SCALE_COMMANDS,
     )
 
     global _mecharm_control_error, _mecharm_observation, _mecharm_control_mode
+    global _mecharm_commands_executed, _mecharm_commands_rejected, _mecharm_observed_at
+    global _stage4_sample
     started = time.monotonic()
     last_action = None
     while time.monotonic() - started < control_time_s:
@@ -671,11 +691,17 @@ def mecharm_record_loop(*, robot, events, fps, control_time_s, single_task, data
             break
         tick = time.monotonic()
         observation = robot.get_observation()
+        _mecharm_observed_at = time.time()
         _mecharm_observation = {
             key: float(value)
             for key, value in observation.items()
             if key.endswith(".pos") or key == "pump"
         }
+        if "standing_cam" in observation and "pump" in observation:
+            # Keep one coherent observation from this owner. Preview inference runs outside this loop.
+            _stage4_sample = (_mecharm_control_token, tick, observation["standing_cam"].copy(),
+                              [*(_mecharm_observation[f"joint{i}.pos"] for i in range(1, 7)),
+                               _mecharm_observation["pump"]])
         if last_action is None:
             last_action = {key: observation[key] for key in robot.action_features}
         try:
@@ -685,12 +711,19 @@ def mecharm_record_loop(*, robot, events, fps, control_time_s, single_task, data
         else:
             if time.time() - sent_at > _MECHARM_COMMAND_MAX_AGE_S:
                 _mecharm_control_error = "Command expired before execution"
+                _mecharm_commands_rejected += 1
             else:
                 try:
                     if key in MECHARM_MODE_COMMANDS:
-                        _mecharm_control_mode = MECHARM_MODE_COMMANDS[key]
+                        mode = MECHARM_MODE_COMMANDS[key]
+                        if _sync_mecharm_control_mode(robot, mode) and mode == "teleop":
+                            last_action = _measured_action(robot, observation)
+                        _mecharm_control_mode = mode
                     elif key == "p":
                         robot.set_pump(not bool(observation["pump"]))
+                        last_action["pump"] = float(robot.pump_commanded)
+                    elif key in MECHARM_PUMP_COMMANDS:
+                        robot.set_pump(MECHARM_PUMP_COMMANDS[key])
                         last_action["pump"] = float(robot.pump_commanded)
                     elif key in MECHARM_JOINT_COMMANDS:
                         last_action = robot.move_joint(*MECHARM_JOINT_COMMANDS[key])
@@ -703,12 +736,13 @@ def mecharm_record_loop(*, robot, events, fps, control_time_s, single_task, data
                     else:
                         raise ValueError(f"Unsupported MechArm command {key!r}")
                     _mecharm_control_error = None
+                    _mecharm_commands_executed += 1
                 except ValueError as exc:
                     _mecharm_control_error = str(exc)
+                    _mecharm_commands_rejected += 1
                     logger.warning("MechArm command rejected: %s", exc)
-        if _sync_mecharm_control_mode(robot) and _mecharm_control_mode == "teleop":
-            # Servos re-enforced where the hand left the arm: continue from there.
-            last_action = {**_measured_action(robot, observation)}
+            command_finished(sent_at, key, _mecharm_control_error)
+        _sync_mecharm_control_mode(robot, _mecharm_control_mode)
         if _mecharm_control_mode == "hand":
             last_action = _measured_action(robot, observation)
         if dataset is not None:
@@ -921,6 +955,7 @@ def record_with_web_events(cfg: RecordConfig, web_events: dict) -> LeRobotDatase
     from lerobot.scripts.lerobot_record import record_loop
     from lerobot.teleoperators import make_teleoperator_from_config
     from lerobot.utils.feature_utils import hw_to_dataset_features
+    from lerobot.utils.constants import HF_LEROBOT_HOME
     from lerobot.utils.utils import log_say
 
     global current_phase, phase_start_time, current_episode, saved_episodes, current_robot, recording_paused
@@ -941,6 +976,16 @@ def record_with_web_events(cfg: RecordConfig, web_events: dict) -> LeRobotDatase
     dataset_features = {**action_features, **obs_features}
 
     if cfg.resume:
+        if cfg.dataset.root is None:
+            cache_root = Path(HF_LEROBOT_HOME).resolve()
+            dataset_root = (cache_root / cfg.dataset.repo_id).resolve()
+            if dataset_root == cache_root or cache_root not in dataset_root.parents:
+                raise ValueError(f"Invalid local dataset id: {cfg.dataset.repo_id}")
+        else:
+            dataset_root = Path(cfg.dataset.root).expanduser().resolve()
+        if not (dataset_root / "meta" / "info.json").is_file():
+            raise ValueError(f"Local dataset metadata not found at {dataset_root}")
+        cfg.dataset.root = dataset_root
         num_cameras = len(robot.cameras) if hasattr(robot, "cameras") else 0
         dataset = LeRobotDataset.resume(
             cfg.dataset.repo_id,

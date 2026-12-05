@@ -5,10 +5,33 @@ export interface AvailableCamera {
   index: number;
   name: string;
   deviceId: string;
+  uniqueId?: string;
   available: boolean;
 }
 
 const norm = (s: string) => s.toLowerCase().replace(/\s+/g, " ").trim();
+
+export interface CameraBinding {
+  device_name?: string;
+  device_id?: string;
+  unique_id?: string;
+  camera_index?: number;
+}
+
+export function resolveCamera(binding: CameraBinding, inventory: AvailableCamera[]) {
+  const live = inventory.filter((camera) => camera.available);
+  if (binding.unique_id) return live.find((camera) => camera.uniqueId === binding.unique_id);
+  if (binding.device_id) {
+    const match = live.find((camera) => camera.deviceId === binding.device_id &&
+      (!binding.device_name || camera.name === binding.device_name));
+    if (match || !binding.device_name) return match;
+  }
+  if (binding.device_name) {
+    const matches = live.filter((camera) => camera.name === binding.device_name);
+    return matches.length === 1 ? matches[0] : undefined;
+  }
+  return live.find((camera) => camera.index === binding.camera_index);
+}
 
 interface UseAvailableCamerasOptions {
   /** When false, do nothing. Use to gate on modal open. */
@@ -52,6 +75,7 @@ export function useAvailableCameras({
       const backendCams: {
         index: number;
         name?: string;
+        unique_id?: string;
         available: boolean;
       }[] = data.cameras ?? [];
 
@@ -76,6 +100,7 @@ export function useAvailableCameras({
           index: cam.index,
           name: label,
           deviceId: match?.deviceId ?? "",
+          uniqueId: cam.unique_id,
           available: cam.available,
         };
       });

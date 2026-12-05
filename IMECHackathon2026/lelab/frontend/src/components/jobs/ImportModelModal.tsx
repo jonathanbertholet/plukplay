@@ -61,13 +61,13 @@ const ImportModelModal: React.FC<Props> = ({ open, onOpenChange, onImported }) =
         <div className="space-y-4 py-4">
           <div className="space-y-2">
             <Label htmlFor="source" className="text-sm font-medium text-gray-300">
-              Local path or Hugging Face repo id
+              Local path, Hugging Face repo ID or URL
             </Label>
             <Input
               id="source"
               value={source}
               onChange={(e) => setSource(e.target.value)}
-              placeholder="/path/to/pretrained_model  or  user/my-policy"
+              placeholder="/path/to/pretrained_model or https://huggingface.co/user/my-policy"
               className="bg-gray-800 border-gray-700 text-white"
             />
           </div>

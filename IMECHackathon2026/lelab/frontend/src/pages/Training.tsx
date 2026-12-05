@@ -750,13 +750,14 @@ const MonitoringMode: React.FC<{ jobId: string }> = ({ jobId }) => {
             </>
           )}
         </div>
-        <InferenceModal
+        {inferenceModalOpen && <InferenceModal
+          key={jobId}
           open={inferenceModalOpen}
           onOpenChange={setInferenceModalOpen}
           robot={selectedRecord}
           jobId={jobId}
           initialStep={selectedStep}
-        />
+        />}
         <TrainingLogs logs={logs} logContainerRef={logContainerRef} />
       </div>
     </div>

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lerobot_robot_mecharm_twin"
+version = "0.1.0"
+description = "MechArm270 and apple-picking environment in MuJoCo; simulation only"
+requires-python = ">=3.12"
+dependencies = ["mujoco==4.1.0", "numpy>=2,<3", "pillow>=11"]
+
+[project.optional-dependencies]
+training = ["gymnasium>=1,<2"]
+replay = ["pyarrow>=18"]
+
+[tool.setuptools.packages.find]
+include = ["mecharm_twin*", "lerobot_robot_mecharm_twin*"]
+
+[tool.setuptools.package-data]
+mecharm_twin = ["*.json", "harvest_assets/*.png", "harvest_assets/*.obj"]

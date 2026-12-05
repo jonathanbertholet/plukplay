@@ -1,6 +1,16 @@
 import { Fetcher, apiRequest } from "./apiClient";
 
 export interface StartInferenceRequest {
+  robot_name?: string;
+  plukplay?: {
+    mode: "step" | "approach" | "run" | "supervised";
+    same_camera_setup: boolean;
+    use_training_poses?: boolean;
+    registered_tree_confirmed: boolean;
+    mount_pixels?: Record<string, [number, number]>;
+    poses?: Record<string, number[]>;
+    feedback?: string;
+  };
   follower_port: string;
   follower_config: string;
   policy_ref: string;
@@ -8,6 +18,8 @@ export interface StartInferenceRequest {
   cameras: Record<string, {
     type: string;
     camera_index?: number;
+    device_name?: string;
+    unique_id?: string;
     width: number;
     height: number;
     fps?: number;
@@ -32,15 +44,25 @@ export interface InferenceStatus {
   log_path: string | null;
   exited?: boolean;
   exit_code?: number | null;
+  error?: string | null;
   cameras?: string[];
+  awaiting_operator?: "lift" | "release" | null;
+  plukplay_mode?: "step" | "approach" | "run" | "supervised" | null;
+  qualification?: "unscored";
+}
+
+export function confirmSupervisedAction(baseUrl: string, fetcher: Fetcher, runId: string, gate: "lift" | "release") {
+  return apiRequest(baseUrl, fetcher, "/inference/supervised/confirm", {
+    method: "POST", body: { run_id: runId, gate }, action: "Authorize " + gate,
+  });
 }
 
 export async function startInference(
   baseUrl: string,
   fetcher: Fetcher,
   request: StartInferenceRequest,
-): Promise<{ message: string; log_path: string }> {
-  return apiRequest<{ message: string; log_path: string }>(
+): Promise<{ message: string; log_path: string; run_id?: string }> {
+  return apiRequest(
     baseUrl,
     fetcher,
     "/start-inference",
@@ -51,10 +73,18 @@ export async function startInference(
 export async function stopInference(
   baseUrl: string,
   fetcher: Fetcher,
+  runId?: string,
 ): Promise<{ message: string }> {
-  return apiRequest<{ message: string }>(baseUrl, fetcher, "/stop-inference", {
+  return apiRequest<{ message: string }>(baseUrl, fetcher, runId ? "/inference/stop" : "/stop-inference", {
     method: "POST",
+    body: runId ? { run_id: runId } : undefined,
     action: "Stop inference",
+  });
+}
+
+export function heartbeatInference(baseUrl: string, fetcher: Fetcher, runId: string) {
+  return apiRequest<InferenceStatus>(baseUrl, fetcher, "/inference/heartbeat", {
+    method: "POST", body: { run_id: runId }, action: "Monitor PlukPlay",
   });
 }
 

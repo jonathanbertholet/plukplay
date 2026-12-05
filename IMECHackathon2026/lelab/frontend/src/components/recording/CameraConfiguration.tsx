@@ -17,8 +17,9 @@ import {
   CollapsibleTrigger,
 } from "@/components/ui/collapsible";
 import { useToast } from "@/hooks/use-toast";
-import { useAvailableCameras } from "@/hooks/useAvailableCameras";
+import { resolveCamera, useAvailableCameras } from "@/hooks/useAvailableCameras";
 import { useCameraStream } from "@/hooks/useCameraStream";
+import { StationCameraImage, stationCameraStreamUrl } from "@/components/control/StationCameraFeed";
 
 // Sentinels distinguish "leave unset" (auto-detect / platform default) from an
 // explicit choice. Radix Select disallows an empty-string value, so we map these
@@ -43,9 +44,12 @@ export interface CameraConfig {
   type: string;
   camera_index?: number; // cv2 index — what the recorder opens
   device_id: string; // Browser deviceId matched to the cv2 index by AVFoundation localizedName
+  device_name?: string; // Native device name, also used by the local MCP snapshot route
+  unique_id?: string; // Native camera identifier, when the capture backend supplies one
   width: number;
   height: number;
   fps?: number;
+  source_fps?: number; // Distinct frames per second when a bridge advertises a faster capture mode.
   fourcc?: string; // 4-char OpenCV pixel format (e.g. "MJPG"); undefined = auto-detect
   backend?: string; // Cv2Backends name (e.g. "AVFOUNDATION"); undefined = platform default
 }
@@ -76,20 +80,19 @@ const CameraConfiguration: React.FC<CameraConfigurationProps> = ({
   const [selectedCameraIndex, setSelectedCameraIndex] = useState<string>("");
   const [cameraName, setCameraName] = useState("");
 
-  // cv2's AVFoundation order is uniqueID-sorted, so plugging/unplugging a
-  // device between sessions shifts indices. The browser device_id stays
-  // stable per-origin, so use it to refresh each seeded camera's
-  // camera_index — otherwise the recorder opens the wrong physical device
-  // and the dropdown's "already added" check guards a stale index.
+  // Device order can change when a virtual camera or USB device disconnects.
   useEffect(() => {
     if (availableCameras.length === 0 || cameras.length === 0) return;
     let changed = false;
     const refreshed = cameras.map((cam) => {
-      if (!cam.device_id) return cam;
-      const match = availableCameras.find((m) => m.deviceId === cam.device_id);
-      if (match && match.index !== cam.camera_index) {
+      const match = resolveCamera(cam, availableCameras);
+      if (match && (
+        match.index !== cam.camera_index || (match.deviceId && match.deviceId !== cam.device_id) ||
+        match.name !== cam.device_name || match.uniqueId !== cam.unique_id
+      )) {
         changed = true;
-        return { ...cam, camera_index: match.index };
+        return { ...cam, camera_index: match.index, device_id: match.deviceId || cam.device_id,
+          device_name: match.name, unique_id: match.uniqueId };
       }
       return cam;
     });
@@ -147,9 +150,11 @@ const CameraConfiguration: React.FC<CameraConfigurationProps> = ({
       type: "opencv",
       camera_index: selectedCamera.index,
       device_id: selectedCamera.deviceId,
+      device_name: selectedCamera.name,
+      unique_id: selectedCamera.uniqueId,
       width: 640,
       height: 480,
-      fps: 30,
+      fps: 60,
     };
 
     onCamerasChange([...cameras, newCamera]);
@@ -346,15 +351,16 @@ const CameraPreview: React.FC<CameraPreviewProps> = ({
   onRemove,
   onUpdate,
 }) => {
-  const { videoRef, hasError: streamError } = useCameraStream(
-    camera.device_id,
-    paused
-  );
-  const showVideo = !paused && camera.device_id && !streamError;
+  const networkPreview = !!stationCameraStreamUrl && camera.device_name === "Northstar-Standing-Camera";
+  const browserDeviceId = networkPreview ? "" : camera.device_id;
+  const { videoRef, hasError: streamError } = useCameraStream(browserDeviceId, paused);
+  const showVideo = !paused && browserDeviceId && !streamError;
   return (
     <div className="bg-gray-900 rounded-lg border border-gray-700 overflow-hidden">
       <div className="aspect-[4/3] bg-gray-800 relative">
-        {showVideo ? (
+        {!paused && networkPreview ? (
+          <StationCameraImage />
+        ) : showVideo ? (
           <video
             ref={videoRef}
             autoPlay
@@ -432,7 +438,7 @@ const CameraPreview: React.FC<CameraPreviewProps> = ({
               <div className="flex items-center gap-2">
                 <span className="w-16">FPS:</span>
                 <NumberInput
-                  value={camera.fps ?? 30}
+                  value={camera.fps ?? 60}
                   onChange={(v) => {
                     if (v !== undefined) onUpdate({ fps: v });
                   }}

@@ -32,9 +32,12 @@ class MechArm270Config(RobotConfig):
     # ticks stalled, 0.2 s -> 2/90, 0.3 s -> 0/90. The firmware interpolates between
     # targets, so motion stays smooth.
     policy_command_interval_s: float = 0.3
+    policy_j1_deadband_deg: float = 0.0
 
     def __post_init__(self):
         super().__post_init__()
+        if not 0 <= self.policy_j1_deadband_deg <= 1.5:
+            raise ValueError("policy_j1_deadband_deg must be between 0 and 1.5 degrees")
         if not 1 <= self.speed <= 10:
             raise ValueError("speed must be between 1 and 10")
         if not 0 < self.max_relative_target <= 2:

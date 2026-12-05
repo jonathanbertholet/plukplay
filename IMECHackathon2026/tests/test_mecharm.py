@@ -2,6 +2,7 @@
 
 import sys
 from types import SimpleNamespace
+from unittest.mock import Mock
 
 import numpy as np
 import pytest
@@ -9,6 +10,24 @@ from lerobot_robot_mecharm import MechArm270Config
 from lerobot_robot_mecharm.mecharm270 import JOINT_KEYS
 
 from lerobot.robots import make_robot_from_config
+
+
+@pytest.mark.parametrize(("policy_control", "initial", "negotiated"), [
+    (True, 30., 60.), (True, 30., 30.), (True, 60., 60.), (False, 30., 30.), (False, 60., 60.),
+])
+def test_mac_camera_reads_back_native_fps(policy_control, initial, negotiated):
+    import cv2
+    from lerobot_robot_mecharm.camera import AVFoundationCamera
+
+    capture = Mock()
+    capture.get.side_effect = [initial, negotiated]
+    camera = SimpleNamespace(videocapture=capture, config=SimpleNamespace(fps=60), negotiate_fps=policy_control)
+    AVFoundationCamera._validate_fps(camera)
+    if policy_control and initial != 60:
+        capture.set.assert_called_once_with(cv2.CAP_PROP_FPS, 60.)
+    else:
+        capture.set.assert_not_called()
+    assert camera.fps == negotiated
 
 
 class FakeController:
@@ -211,7 +230,8 @@ def test_pump_commands_are_recorded_as_commanded_state(robot):
     sent = device.send_action({**dict.fromkeys(JOINT_KEYS, 0.0), "pump": 1.0})
     assert sent["pump"] == 1.0
     assert device.get_observation()["pump"] == 1.0
-    assert controller.outputs == [(2, 0), (5, 1), (2, 1), (5, 0)]
+    # Off disables the motor, pulses the exhaust, then de-energizes both outputs.
+    assert controller.outputs == [(5, 1), (2, 0), (5, 1), (2, 1), (2, 1), (5, 0)]
     assert controller.commands == []
 
 

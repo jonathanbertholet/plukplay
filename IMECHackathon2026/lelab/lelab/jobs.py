@@ -33,8 +33,10 @@ import time
 from collections.abc import Callable, Iterable
 from datetime import datetime
 from pathlib import Path
+from .plukplay_releases import plukplay_checkpoint, plukplay_scenario, training_pose_profile
 from queue import Empty, Queue
 from typing import Literal, Protocol, runtime_checkable
+from urllib.parse import urlsplit
 
 from pydantic import BaseModel
 
@@ -561,15 +563,38 @@ def _list_imported_local(path: str) -> list[JobCheckpoint]:
     return []
 
 
-def _list_imported_hub(api, repo_id: str) -> list[JobCheckpoint]:
+def _import_model_repo_id(source: str) -> str:
+    """Accept a Hub model's repository ID or its browser URL."""
+    if "://" not in source:
+        return source
+    url = urlsplit(source)
+    if url.scheme not in {"http", "https"} or url.netloc.lower() not in {
+        "huggingface.co", "www.huggingface.co",
+    }:
+        raise ValueError("Use a Hugging Face model URL or a repository ID such as user/my-policy.")
+    repo_id = url.path.strip("/")
+    if len(repo_id.split("/")) != 2:
+        raise ValueError("Use the model's repository URL: https://huggingface.co/user/my-policy.")
+    from huggingface_hub.utils import validate_repo_id
+
+    validate_repo_id(repo_id)
+    return repo_id
+
+
+def _list_imported_hub(api, repo_id: str, *, raise_on_error: bool = False) -> list[JobCheckpoint]:
     """Auto-detect the layout of an imported Hub model repo.
 
     A checkpoints/<step>/pretrained_model tree → reuse the tree parse.
     Otherwise, a root config.json → a single step-0 checkpoint with a
     'repo@root' ref (the whole repo is the pretrained_model)."""
+    ref = f"{repo_id}@root"
+    if plukplay_scenario(ref):
+        return [JobCheckpoint(step=0, source="hub", ref=ref)]
     try:
         files = api.list_repo_files(repo_id, repo_type="model")
     except Exception:
+        if raise_on_error:
+            raise
         return []
     tree = _hub_checkpoints_from_files(files, repo_id)
     if tree:
@@ -598,6 +623,8 @@ def _read_checkpoint_config(ckpt: JobCheckpoint) -> dict[str, object]:
     if ckpt.source == "local":
         with open(Path(ckpt.ref) / "config.json") as f:
             return json.load(f)
+    if scenario := plukplay_scenario(ckpt.ref):
+        return json.loads((plukplay_checkpoint(scenario, ckpt.ref) / "config.json").read_text())
     from huggingface_hub import hf_hub_download
 
     m = _HUB_CKPT_REF_RE.match(ckpt.ref)
@@ -613,6 +640,35 @@ def _read_checkpoint_config(ckpt: JobCheckpoint) -> dict[str, object]:
     local_path = hf_hub_download(repo_id=repo_id, filename=filename, repo_type="model")
     with open(local_path) as f:
         return json.load(f)
+
+
+def policy_config_summary(checkpoint: JobCheckpoint) -> dict[str, object]:
+    cfg = _read_checkpoint_config(checkpoint)
+    policy_type = cfg.get("type")
+    if scenario := plukplay_scenario(checkpoint.ref):
+        has_training_poses = scenario == 1 and training_pose_profile(
+            scenario, plukplay_checkpoint(scenario, checkpoint.ref)) is not None
+        return {"policy_type": policy_type, "image_features": {"standing_cam": {"width": 640, "height": 480}},
+                "requires_task": False, "plukplay_scenario": scenario, "policy_ref": checkpoint.ref,
+                "has_training_poses": has_training_poses}
+    image_features: dict[str, dict[str, int]] = {}
+    for full_name, feat in (cfg.get("input_features") or {}).items():
+        if feat.get("type") != "VISUAL":
+            continue
+        shape = feat.get("shape") or []
+        if len(shape) != 3:
+            continue
+        _channels, height, width = shape
+        # The policy keys are 'observation.images.<name>'; the rollout CLI
+        # takes just the suffix.
+        name = full_name.split(".")[-1]
+        image_features[name] = {"height": int(height), "width": int(width)}
+    return {
+        "policy_ref": checkpoint.ref,
+        "policy_type": policy_type,
+        "image_features": image_features,
+        "requires_task": policy_type in _LANGUAGE_CONDITIONED_POLICY_TYPES,
+    }
 
 
 def _generate_job_id(policy_type: str, dataset_repo_id: str) -> str:
@@ -862,7 +918,7 @@ class JobRegistry:
         """Register an externally-trained model as a pointer-only pseudo-job.
 
         `source` is either an existing local directory (its path is stored in
-        output_dir) or, failing that, a Hugging Face repo id (stored in
+        output_dir) or, failing that, a Hugging Face repo id or URL (stored in
         hf_repo_id). The source must expose at least one checkpoint under the
         auto-detect rules, else ValueError. Nothing is copied; delete only
         removes the pointer."""
@@ -879,7 +935,11 @@ class JobRegistry:
         else:
             from .utils.hf_auth import shared_hf_api
 
-            ckpts = _list_imported_hub(shared_hf_api(), src)
+            src = _import_model_repo_id(src)
+            try:
+                ckpts = _list_imported_hub(shared_hf_api(), src, raise_on_error=True)
+            except Exception as exc:
+                raise ValueError(f"Could not read Hugging Face model {src!r}: {exc}") from exc
             output_dir, hf_repo_id = "", src
             label = src
 
@@ -910,7 +970,11 @@ class JobRegistry:
             hf_repo_id=hf_repo_id,
         )
         with self._lock:
-            self._records[job_id] = record
+            suffix = 2
+            while record.id in self._records:
+                record.id = f"{job_id}_{suffix}"
+                suffix += 1
+            self._records[record.id] = record
             self._persist(record, force=True)
         self._notify_change()
         return record
@@ -1112,25 +1176,7 @@ class JobRegistry:
         match = next((c for c in ckpts if c.step == step), None)
         if match is None:
             raise FileNotFoundError(f"No checkpoint at step {step} for job {record.id}")
-        cfg = _read_checkpoint_config(match)
-        policy_type = cfg.get("type")
-        image_features: dict[str, dict[str, int]] = {}
-        for full_name, feat in (cfg.get("input_features") or {}).items():
-            if feat.get("type") != "VISUAL":
-                continue
-            shape = feat.get("shape") or []
-            if len(shape) != 3:
-                continue
-            _channels, height, width = shape
-            # The policy keys are 'observation.images.<name>'; the rollout CLI
-            # takes just the suffix.
-            name = full_name.split(".")[-1]
-            image_features[name] = {"height": int(height), "width": int(width)}
-        return {
-            "policy_type": policy_type,
-            "image_features": image_features,
-            "requires_task": policy_type in _LANGUAGE_CONDITIONED_POLICY_TYPES,
-        }
+        return policy_config_summary(match)
 
     def delete(self, job_id: str) -> None:
         with self._lock:

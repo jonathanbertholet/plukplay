@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "northstar-lelab": {
+      "command": "${PROJECT_ROOT}/.venv/bin/python",
+      "args": ["${PROJECT_ROOT}/scripts/lelab_mcp.py"]
+    }
+  }
+}

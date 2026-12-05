@@ -11,12 +11,14 @@ description = "LeLab + LeRobot environment for the MechArm270 M5 and OAK-D Lite"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     # LeRobot, pinned to the version the bundled LeLab is written against.
-    "lerobot[core_scripts,fastwam,feetech,training] @ git+https://github.com/huggingface/lerobot.git@v0.6.0",
+    "lerobot[core_scripts,fastwam,feetech,smolvla,training] @ git+https://github.com/huggingface/lerobot.git@v0.6.0",
     # LeLab web server.
     "fastapi[standard]>=0.115.12",
     "websockets>=15.0.1",
     "uvicorn>=0.24.0",
     "psutil>=5.9.0",
+    # Local STDIO MCP adapter for agent access to the LeLab API.
+    "mcp>=1.30,<2",
     # MechArm270 M5 serial SDK (exact version the adapter is written against).
     "pymycobot==3.9.7",
     # OAK-D Lite -> webcam bridge (scripts/oakd_bridge.py uses the DepthAI v2 API).

@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { ArrowLeft, Loader2, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useApi } from "@/contexts/ApiContext";
@@ -17,6 +17,8 @@ import {
 import {
   InferenceStatus,
   getInferenceStatus,
+  heartbeatInference,
+  confirmSupervisedAction,
   stopInference,
 } from "@/lib/inferenceApi";
 
@@ -31,10 +33,13 @@ function formatTime(seconds: number): string {
 
 const Inference: React.FC = () => {
   const navigate = useNavigate();
+  const { state } = useLocation();
+  const runId: string | undefined = state?.plukplayRunId;
   const { baseUrl, fetchWithHeaders } = useApi();
   const { toast } = useToast();
   const [status, setStatus] = useState<InferenceStatus | null>(null);
   const [showStopConfirm, setShowStopConfirm] = useState(false);
+  const [approving, setApproving] = useState(false);
   const navigatedAwayRef = useRef(false);
   const [cameraArea, setCameraArea] = useState({ w: 0, h: 0 });
   const cameraAreaObserver = useRef<ResizeObserver | null>(null);
@@ -59,26 +64,27 @@ const Inference: React.FC = () => {
     let cancelled = false;
     const stopIfHung = async () => {
       try {
-        await stopInference(baseUrl, fetchWithHeaders);
+        await stopInference(baseUrl, fetchWithHeaders, runId);
       } catch {
         // The next status poll will surface the failure if it persists.
       }
     };
     const tick = async () => {
       try {
-        const next = await getInferenceStatus(baseUrl, fetchWithHeaders);
+        const next = await (runId ? heartbeatInference(baseUrl, fetchWithHeaders, runId)
+                                  : getInferenceStatus(baseUrl, fetchWithHeaders));
         if (cancelled) return;
         setStatus(next);
         // Auto-bounce home once the run is done.
         if (!next.inference_active && !navigatedAwayRef.current) {
           navigatedAwayRef.current = true;
-          if (next.exited) {
+          if (next.exited || runId) {
             toast({
-              title: "Inference finished",
+              title: next.exit_code === 0 ? "Inference finished" : "Inference stopped",
               description:
                 next.exit_code === 0
-                  ? "Run completed."
-                  : `Exit code ${next.exit_code}. See ${next.log_path}.`,
+                  ? (next.qualification === "unscored" ? `Supervised M6 route completed. Pick unscored. Log: ${next.log_path}` : `Run completed. Log: ${next.log_path}`)
+                  : `${next.error ?? `Exit code ${next.exit_code}`}. Log: ${next.log_path}`,
               variant: next.exit_code === 0 ? "default" : "destructive",
             });
           }
@@ -123,12 +129,12 @@ const Inference: React.FC = () => {
       cancelled = true;
       clearInterval(id);
     };
-  }, [baseUrl, fetchWithHeaders, navigate, toast]);
+  }, [baseUrl, fetchWithHeaders, navigate, runId, state?.supervised, toast]);
 
   const handleStop = async () => {
     setShowStopConfirm(false);
     try {
-      await stopInference(baseUrl, fetchWithHeaders);
+      await stopInference(baseUrl, fetchWithHeaders, runId);
       // Status poll will catch the inactive state and navigate home.
     } catch (e) {
       toast({
@@ -287,8 +293,26 @@ const Inference: React.FC = () => {
             />
           </div>
 
+          {runId && status.awaiting_operator && (
+            <Button className="mb-3 h-auto whitespace-normal py-4" disabled={approving}
+              onClick={async () => {
+                const gate = status.awaiting_operator;
+                if (!gate) return;
+                setApproving(true);
+                try {
+                  await confirmSupervisedAction(baseUrl, fetchWithHeaders, runId, gate);
+                  setStatus((s) => s && s.awaiting_operator === gate ? { ...s, awaiting_operator: null } : s);
+                } catch (error) {
+                  toast({ title: "Couldn’t authorize " + gate, description: error instanceof Error ? error.message : String(error), variant: "destructive" });
+                } finally {
+                  setApproving(false);
+                }
+              }}>
+              {status.awaiting_operator === "lift" ? "Continue with lift" : "Apple over red basket · release"}
+            </Button>
+          )}
           <Button
-            onClick={() => setShowStopConfirm(true)}
+            onClick={() => runId && (status.plukplay_mode === "supervised" || state?.supervised) ? void handleStop() : setShowStopConfirm(true)}
             disabled={!status.inference_active}
             className="w-full flex-shrink-0 bg-red-500 hover:bg-red-600 text-white font-semibold py-6 text-lg disabled:opacity-50"
           >

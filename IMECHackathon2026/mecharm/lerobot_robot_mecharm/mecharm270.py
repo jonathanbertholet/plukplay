@@ -16,17 +16,29 @@ Motion model (measured on firmware 1.3):
 
 import logging
 import math
+import platform
 import threading
 import time
+from dataclasses import replace
 from functools import cached_property
 from numbers import Real
 
 import numpy as np
+from serial import SerialException
 
 from lerobot.cameras import make_cameras_from_configs
+from lerobot.cameras.configs import Cv2Backends
 from lerobot.robots.robot import Robot
 
 from .config import MechArm270Config
+from .waypoint import compensate_joint1
+from .tree_boundary import (
+    HOME_BLOCKED_MESSAGE,
+    PROFILE,
+    TreeBoundaryViolation,
+    require_tree_clearance,
+    tree_boundary_enabled,
+)
 
 JOINT_KEYS = tuple(f"joint{index}.pos" for index in range(1, 7))
 JOINT_LIMITS = (
@@ -63,7 +75,15 @@ PUMP_OFF_BELOW = 0.4
 # A reading reused from the observation is "fresh" for this long (seconds).
 FRESH_READING_S = 0.25
 READ_ATTEMPTS = 3
+# Each SDK call already retries missing replies. Give an active policy one
+# extra read before latching a stop, with no new motion command during recovery.
+POLICY_READ_ATTEMPTS = 4
+READ_RETRY_DELAY_S = 0.05
 logger = logging.getLogger(__name__)
+
+
+class JointReadError(RuntimeError):
+    """The controller could not provide a valid joint position."""
 
 
 class MechArm270(Robot):
@@ -75,7 +95,25 @@ class MechArm270(Robot):
     def __init__(self, config: MechArm270Config):
         super().__init__(config)
         self.config = config
-        self.cameras = make_cameras_from_configs(config.cameras)
+        self.cameras = {}
+        for name, camera_config in config.cameras.items():
+            if (
+                camera_config.type == "opencv"
+                and camera_config.backend == Cv2Backends.ANY
+                and isinstance(camera_config.index_or_path, int)
+                and platform.system() == "Darwin"
+            ):
+                # Match LeLab's macOS camera discovery and use native FPS readback.
+                camera_config = replace(camera_config, backend=Cv2Backends.AVFOUNDATION)
+            if (
+                camera_config.type == "opencv"
+                and camera_config.backend == Cv2Backends.AVFOUNDATION
+            ):
+                from .camera import AVFoundationCamera
+
+                self.cameras[name] = AVFoundationCamera(camera_config, negotiate_fps=config.policy_control)
+            else:
+                self.cameras.update(make_cameras_from_configs({name: camera_config}))
         self._controller = None
         self._stopped = False
         self._serial_lock = threading.RLock()
@@ -89,6 +127,8 @@ class MechArm270(Robot):
         self._pump_key = "pump.pos" if config.policy_control else "pump"
         self._last_write_time = 0.0
         self._last_measured: tuple[float, list[float]] | None = None
+        self._joint_read_failed = False
+        self._tree_boundary_enabled = tree_boundary_enabled()
 
     @cached_property
     def action_features(self):
@@ -150,7 +190,8 @@ class MechArm270(Robot):
     @property
     def _servo_speed(self):
         scaled = round(self.config.speed * self._step_scale)
-        return max(1, min(MAX_SERVO_SPEED, scaled))
+        speed_cap = 3 if self._tree_boundary_enabled else MAX_SERVO_SPEED
+        return max(1, min(speed_cap, scaled))
 
     @property
     def setpoint(self):
@@ -171,6 +212,8 @@ class MechArm270(Robot):
             raise RuntimeError("MechArm is already connected")
         if not self.is_calibrated:
             self.calibrate()
+        if self._tree_boundary_enabled and self.config.home_on_connect:
+            raise TreeBoundaryViolation(HOME_BLOCKED_MESSAGE)
 
         from pymycobot import MechArm270 as Controller
 
@@ -193,6 +236,9 @@ class MechArm270(Robot):
                     "MechArm power is off or its status could not be read"
                 )
             self._setpoint = self._read_angles(controller)
+            self._check_measured_tree_position(self._setpoint)
+            if self._tree_boundary_enabled:
+                logger.info("MechArm tree boundary active (%s)", PROFILE)
             if self.config.pump_enabled:
                 self.set_pump(False)
             if self.config.home_on_connect:
@@ -215,6 +261,8 @@ class MechArm270(Robot):
             raise
         self._stopped = False
         self._servos_released = False
+        self._last_measured = None
+        self._joint_read_failed = False
 
     def _move_home(self):
         """Enforce the servos and move to HOME_POSE, waiting until the arm arrives."""
@@ -247,25 +295,57 @@ class MechArm270(Robot):
         logger.info("MechArm at home pose (measured=%s)", measured)
 
     @staticmethod
-    def _read_angles(controller):
+    def _read_angles(controller, *, attempts: int = READ_ATTEMPTS):
         """Read the six joint angles, retrying a dropped or garbled serial reply."""
-        for attempt in range(READ_ATTEMPTS):
-            angles = controller.get_angles()
-            if (
-                isinstance(angles, (tuple, list))
-                and len(angles) == len(JOINT_KEYS)
-                and all(isinstance(v, Real) and math.isfinite(v) for v in angles)
-            ):
-                return [float(value) for value in angles]
-            if attempt < READ_ATTEMPTS - 1:
-                time.sleep(0.02)
-        raise RuntimeError("MechArm returned invalid joint readings")
+        serial_port = getattr(controller, "_serial_port", None)
+        try:
+            for attempt in range(attempts):
+                if attempt:
+                    time.sleep(READ_RETRY_DELAY_S * attempt)
+                    # Discard late or partial replies before requesting a fresh pose.
+                    if serial_port is not None:
+                        try:
+                            serial_port.reset_input_buffer()
+                        except Exception as error:
+                            raise JointReadError("MechArm could not clear its serial input buffer") from error
+                angles = controller.get_angles()
+                if (
+                    isinstance(angles, (tuple, list))
+                    and len(angles) == len(JOINT_KEYS)
+                    and all(isinstance(v, Real) and math.isfinite(v) for v in angles)
+                ):
+                    if attempt:
+                        logger.warning("MechArm joint feedback recovered on read attempt %d", attempt + 1)
+                    return [float(value) for value in angles]
+        except SerialException as error:
+            raise JointReadError("MechArm serial connection failed while reading joints") from error
+        raise JointReadError(
+            f"MechArm returned invalid joint readings after {attempts} attempts. Last reply: {angles!r}"
+        )
+
+    def _read_live_angles(self):
+        if self._joint_read_failed:
+            raise JointReadError("MechArm joint feedback was lost. Reconnect before moving the arm.")
+        attempts = POLICY_READ_ATTEMPTS if self.config.policy_control else READ_ATTEMPTS
+        try:
+            return self._read_angles(self._controller, attempts=attempts)
+        except JointReadError:
+            if self.config.policy_control:
+                self._joint_read_failed = True
+                self._last_measured = None
+                self._stopped = True
+                try:
+                    self._controller.stop()
+                except Exception:
+                    logger.exception("Could not send MechArm stop after loss of joint feedback")
+            raise
 
     def get_observation(self):
         with self._serial_lock:
             if not self.is_connected:
                 raise RuntimeError("MechArm is not connected")
-            angles = self._read_angles(self._controller)
+            angles = self._read_live_angles()
+            self._check_measured_tree_position(angles)
             self._last_measured = (time.monotonic(), angles)
             observation = dict(zip(JOINT_KEYS, angles, strict=True))
             if self.config.pump_enabled:
@@ -293,6 +373,7 @@ class MechArm270(Robot):
     def _check_tracking(self):
         """Compare measured angles with the last setpoint before commanding more."""
         measured = self._read_angles(self._controller)
+        self._check_measured_tree_position(measured)
         deviation = [abs(m - s) for m, s in zip(measured, self._setpoint, strict=True)]
         worst = max(range(len(deviation)), key=deviation.__getitem__)
         if deviation[worst] <= TRACKING_TOLERANCE_DEG * max(1.0, self._step_scale):
@@ -307,8 +388,22 @@ class MechArm270(Robot):
             f"commanded={self._setpoint}, measured={measured}"
         )
 
-    def _write_angles(self, targets):
+    def _check_measured_tree_position(self, measured):
+        if self._tree_boundary_enabled and not self._servos_released:
+            try:
+                require_tree_clearance(measured)
+            except TreeBoundaryViolation as error:
+                self._stopped = True
+                self._controller.stop()
+                raise RuntimeError(
+                    "Measured arm pose entered the tree clearance margin. "
+                    "The arm was stopped. Inspect the station before resuming."
+                ) from error
+
+    def _write_angles(self, targets, *, measured=None):
         """Send SEND_ANGLES once, without waiting for the reply firmware never sends."""
+        if self._tree_boundary_enabled:
+            require_tree_clearance(measured, self._setpoint, targets)
         controller = self._controller
         speed = self._servo_speed
         if all(hasattr(controller, name) for name in ("_write", "_flatten", "_angle2int")):
@@ -318,6 +413,15 @@ class MechArm270(Robot):
                 class_name=type(controller).__name__, angles=targets, speed=speed
             )
             encoded = [controller._angle2int(angle) for angle in targets]
+            if self.config.policy_control and measured is not None:
+                # The SDK truncates toward zero to integer hundredths. Bound
+                # the encoded step too, including when moving toward zero.
+                step = self.config.max_relative_target
+                encoded = [
+                    min(math.floor((q + step) * 100 + 1e-8),
+                        max(math.ceil((q - step) * 100 - 1e-8), value))
+                    for q, value in zip(measured, encoded, strict=True)
+                ]
             # DataProcessor._mesg only encodes the packet; MechArm270._mesg would
             # also write it and then block reading for a reply.
             command, _, _ = DataProcessor._mesg(
@@ -332,20 +436,22 @@ class MechArm270(Robot):
         else:
             controller.send_angles(list(targets), speed)
 
-    def _command_joints(self, targets, *, tracking_checked=False):
+    def _command_joints(self, targets, *, measured=None):
         """Validate, tracking-check and send absolute joint targets (degrees)."""
         for key, target, (lower, upper) in zip(JOINT_KEYS, targets, JOINT_LIMITS, strict=True):
             if not isinstance(target, Real) or not math.isfinite(target):
                 raise ValueError(f"{key} must be a finite number")
             if not lower <= target <= upper:
                 raise ValueError(f"{key} is outside the configured joint limits")
-        if not tracking_checked:
-            self._check_tracking()
+        if measured is None:
+            measured = self._check_tracking()
         targets = [float(target) for target in targets]
         if targets == self._setpoint:
             return
         try:
-            self._write_angles(targets)
+            self._write_angles(targets, measured=measured)
+        except TreeBoundaryViolation:
+            raise
         except Exception:
             self._stopped = True
             try:
@@ -394,6 +500,9 @@ class MechArm270(Robot):
                 self.set_pump(bool(pump))
             return self._sent_action()
 
+    def _policy_time(self):
+        return time.monotonic()
+
     def _send_policy_action(self, action):
         """Follow absolute targets from a policy without stopping the rollout for
         ordinary conditions: out-of-range targets are clipped, each step is bounded
@@ -410,12 +519,13 @@ class MechArm270(Robot):
             values[key] = float(value)
         with self._serial_lock:
             self._require_ready()
-            now = time.monotonic()
+            now = self._policy_time()
             if self._last_measured is not None and now - self._last_measured[0] <= FRESH_READING_S:
                 measured = list(self._last_measured[1])
             else:
-                measured = self._read_angles(self._controller)
+                measured = self._read_live_angles()
                 self._last_measured = (now, measured)
+            self._check_measured_tree_position(measured)
             deviation = [abs(m - s) for m, s in zip(measured, self._setpoint, strict=True)]
             worst = max(range(len(deviation)), key=deviation.__getitem__)
             if deviation[worst] > POLICY_TRACKING_LIMIT_DEG:
@@ -427,6 +537,10 @@ class MechArm270(Robot):
                     f"commanded={self._setpoint}, measured={measured}"
                 )
             limit = self.config.max_relative_target
+            if self.config.policy_j1_deadband_deg:
+                values[JOINT_KEYS[0]] = compensate_joint1(
+                    values[JOINT_KEYS[0]], measured[0], self.config.policy_j1_deadband_deg
+                )
             targets = []
             for key, present, (lower, upper) in zip(
                 JOINT_KEYS, measured, JOINT_LIMITS, strict=True
@@ -437,7 +551,12 @@ class MechArm270(Robot):
             change = max(abs(t - s) for t, s in zip(targets, self._setpoint, strict=True))
             due = now - self._last_write_time >= self.config.policy_command_interval_s
             if due and change >= POLICY_DEADBAND_DEG:
-                self._command_joints(targets, tracking_checked=True)
+                try:
+                    self._command_joints(targets, measured=measured)
+                except TreeBoundaryViolation:
+                    self._stopped = True
+                    self._controller.stop()
+                    raise
                 self._last_write_time = now
             if self.config.pump_enabled:
                 level = values[self._pump_key]
@@ -551,9 +670,12 @@ class MechArm270(Robot):
         with self._serial_lock:
             if self._controller is None:
                 raise RuntimeError("MechArm is not connected")
+            if self._tree_boundary_enabled:
+                require_tree_clearance(self._read_angles(self._controller))
             self._controller.focus_all_servos()
             self._setpoint = self._read_angles(self._controller)
             self._servos_released = False
+            self._check_measured_tree_position(self._setpoint)
 
     def set_pump(self, enabled: bool):
         """Command the course suction pump; output state cannot be read back."""
@@ -565,14 +687,8 @@ class MechArm270(Robot):
             if enabled and self._stopped:
                 raise RuntimeError("MechArm is stopped")
             try:
-                if enabled:
-                    self._controller.set_basic_output(2, 1)
-                    self._controller.set_basic_output(5, 0)
-                else:
-                    try:
-                        self._controller.set_basic_output(2, 0)
-                    finally:
-                        self._controller.set_basic_output(5, 1)
+                from .pump import command_pump
+                command_pump(self._controller, enabled, port=self.config.port)
             except Exception:
                 self._pump_state = None
                 self._stopped = True

@@ -379,7 +379,7 @@ const Upload = () => {
                   <div>
                     <span className="text-gray-400">Episodes Recorded:</span>
                     <p className="text-white text-2xl font-bold text-green-400">
-                      {datasetInfo.saved_episodes || datasetInfo.num_episodes}
+                      {datasetInfo.saved_episodes ?? datasetInfo.num_episodes ?? 0}
                     </p>
                     {datasetInfo.total_frames && (
                       <p className="text-gray-400 text-sm">

@@ -39,12 +39,15 @@ from typing import Any, Literal
 from pydantic import BaseModel
 
 from .inference_preview import PREVIEW_CAMERAS_ENV, PREVIEW_DIR_ENV, preview_filename
+from .plukplay_releases import PlukPlayOptions
 from .utils.config import setup_follower_calibration_file
 
 logger = logging.getLogger(__name__)
 
 
 class InferenceRequest(BaseModel):
+    robot_name: str | None = None
+    plukplay: PlukPlayOptions | None = None
     follower_port: str
     follower_config: str
     policy_ref: str  # opaque ref returned by /jobs/{id}/checkpoints
@@ -72,10 +75,18 @@ def _policy_action_dim(policy_path: str) -> int | None:
     return None
 
 
+class WaypointFeedbackRequired(ValueError):
+    """The generic motor rollout cannot supply the waypoint instrument channels."""
+
+
 def _robot_args(request: InferenceRequest, policy_path: str) -> list[str]:
     """lerobot-rollout ``--robot.*`` flags for the selected robot."""
     if request.robot_type == "mecharm270":
         action_dim = _policy_action_dim(policy_path)
+        if action_dim == 26 and (Path(policy_path) / "waypoints.json").is_file():
+            raise WaypointFeedbackRequired("This PlukPlay waypoint model needs the instrumented decoder. "
+                             "Use scripts/plukplay.py approach or run from the localhost station. "
+                             "Powered qualification requires registered pick geometry and independent seal, rim and basket feedback.")
         if action_dim not in (None, MECHARM_JOINT_COUNT, MECHARM_JOINT_COUNT + 1):
             raise ValueError(
                 f"This policy outputs {action_dim} action values; a MechArm270 policy needs "
@@ -110,6 +121,7 @@ _inference_proc: subprocess.Popen | None = None
 _inference_started_at: float | None = None
 _inference_rollout_started_at: float | None = None
 _inference_meta: dict[str, Any] = {}
+_plukplay_results: dict[str, dict] = {}
 # Guards mutations to the globals above; held only for the short critical
 # sections in start/stop/status.
 _state_lock = threading.Lock()
@@ -125,6 +137,48 @@ _preview_lock = threading.Lock()
 # UI can present a "rollout time" separate from the multi-second policy
 # load + bus connect + camera connect setup overhead.
 _ROLLOUT_START_MARKER = "Rollout setup complete"
+
+
+def _remember_plukplay(meta, result):
+    if run_id := meta.get("plukplay_id"):
+        if meta.get("plukplay_mode") == "supervised":
+            result.update(plukplay_mode="supervised", qualification="unscored")
+        _plukplay_results[run_id] = result
+        if len(_plukplay_results) > 16:
+            del _plukplay_results[next(iter(_plukplay_results))]
+
+
+def plukplay_heartbeat(run_id):
+    status = handle_inference_status()
+    with _state_lock:
+        if run_id in _plukplay_results:
+            return _plukplay_results[run_id]
+        if run_id != _inference_meta.get("plukplay_id"):
+            raise ValueError("Unknown or expired PlukPlay run")
+        with _preview_lock:
+            lease = _inference_preview_dir / "heartbeat"
+            if not 0 <= time.time() - lease.stat().st_mtime < 3:
+                raise ValueError("The operator heartbeat expired; this run cannot resume")
+            lease.touch(exist_ok=True)
+            if _inference_meta.get("plukplay_mode") == "supervised":
+                status["awaiting_operator"] = next((gate for gate in ("lift", "release")
+                    if (lease.parent / f"pending-{gate}").exists()), None)
+        return status
+
+
+def confirm_supervised_action(run_id, gate):
+    with _state_lock, _preview_lock:
+        if (gate not in ("lift", "release") or not inference_active or _inference_proc is None
+                or _inference_proc.poll() is not None or not run_id or run_id != _inference_meta.get("plukplay_id")
+                or _inference_meta.get("plukplay_mode") != "supervised" or _inference_preview_dir is None):
+            raise ValueError("This supervised run is no longer active")
+        directory = _inference_preview_dir
+        if not 0 <= time.time() - (directory / "heartbeat").stat().st_mtime < 3:
+            raise ValueError("The operator heartbeat expired")
+        try:
+            (directory / f"pending-{gate}").rename(directory / f"approved-{gate}")
+        except FileNotFoundError as error:
+            raise ValueError(f"The arm is not waiting for {gate} authorization") from error
 
 
 def _pump_stdout(proc: subprocess.Popen, log_handle) -> None:
@@ -153,6 +207,8 @@ def _pump_stdout(proc: subprocess.Popen, log_handle) -> None:
     finally:
         with contextlib.suppress(Exception):
             log_handle.close()
+        with contextlib.suppress(Exception):
+            proc.stdout.close()
 
 
 def _detect_device() -> str:
@@ -382,7 +438,7 @@ def inference_camera_feed_frames(cam_key: str, fps: float = 15.0):
         time.sleep(interval)
 
 
-def handle_start_inference(request: InferenceRequest) -> dict[str, Any]:
+def handle_start_inference(request: InferenceRequest, *, plukplay: dict | None = None) -> dict[str, Any]:
     """Start a one-shot rollout subprocess. Returns a dict — the route
     layer turns it into a JSON response or HTTPException as appropriate."""
     global inference_active, _inference_proc, _inference_started_at
@@ -398,6 +454,13 @@ def handle_start_inference(request: InferenceRequest) -> dict[str, Any]:
             }
         if not request.follower_port.strip():
             return {"success": False, "status_code": 400, "message": "MechArm serial port is required"}
+        from lerobot_robot_mecharm.tree_boundary import HOME_BLOCKED_MESSAGE, tree_boundary_enabled
+
+        try:
+            if request.home_before_start and tree_boundary_enabled():
+                return {"success": False, "status_code": 400, "message": HOME_BLOCKED_MESSAGE}
+        except ValueError as error:
+            return {"success": False, "status_code": 400, "message": str(error)}
 
     # Mutex with teleop and recording: all three drive the same serial bus.
     from . import record as _record, teleoperate as _teleoperate
@@ -432,27 +495,38 @@ def handle_start_inference(request: InferenceRequest) -> dict[str, Any]:
     try:
         policy_path = _resolve_policy_path(request.policy_ref)
 
-        cmd = [
-            sys.executable,
-            "-m",
-            "lelab.inference_preview",
-            "--strategy.type=base",
-            f"--policy.path={policy_path}",
-            f"--policy.device={_detect_device()}",
-            *_robot_args(request, policy_path),
-            f"--task={request.task}",
-            f"--duration={request.duration_s}",
-            *_rollout_inference_args(policy_path),
-        ]
-        if request.cameras:
-            cmd.append(f"--robot.cameras={_format_cameras_arg(request.cameras)}")
+        if plukplay is not None:
+            cmd = [sys.executable, "-m", "lelab.plukplay_power", json.dumps({
+                **plukplay, "port": request.follower_port, "cameras": request.cameras,
+                "checkpoint": policy_path,
+                "duration_s": request.duration_s, "server_pid": os.getpid(),
+            }, allow_nan=False)]
+        else:
+            cmd = [
+                sys.executable,
+                "-m",
+                "lelab.inference_preview",
+                "--strategy.type=base",
+                f"--policy.path={policy_path}",
+                f"--policy.device={_detect_device()}",
+                *_robot_args(request, policy_path),
+                f"--task={request.task}",
+                f"--duration={request.duration_s}",
+                *_rollout_inference_args(policy_path),
+            ]
+            if request.cameras:
+                cmd.append(f"--robot.cameras={_format_cameras_arg(request.cameras)}")
 
-        log_dir = Path.home() / ".cache" / "huggingface" / "lerobot" / "inference_logs"
+        cache_root = os.getenv("HF_LEROBOT_HOME") or Path.home() / ".cache" / "huggingface" / "lerobot"
+        log_dir = Path(cache_root) / "inference_logs"
         log_dir.mkdir(parents=True, exist_ok=True)
-        log_path = log_dir / f"{int(time.time())}.log"
+        log_path = log_dir / f"{time.time_ns()}.log"
         log_handle = log_path.open("w", buffering=1)
 
         env = os.environ.copy()
+        if plukplay is not None:
+            from lerobot_robot_mecharm.tree_boundary import PROFILE, PROFILE_ENV
+            env[PROFILE_ENV] = PROFILE
         env["PYTHONUNBUFFERED"] = "1"
         preview_dir = None
         if request.cameras:
@@ -460,6 +534,8 @@ def handle_start_inference(request: InferenceRequest) -> dict[str, Any]:
             preview_dir.mkdir()
             env[PREVIEW_DIR_ENV] = str(preview_dir)
             env[PREVIEW_CAMERAS_ENV] = json.dumps(list(request.cameras))
+            if plukplay is not None:
+                (preview_dir / "heartbeat").touch()
         # Feed a single newline into stdin so SOFollower.calibrate()'s
         # `input("Press ENTER to use the calibration file ...")` returns "" and
         # writes the existing calibration to the motors instead of hanging
@@ -498,7 +574,8 @@ def handle_start_inference(request: InferenceRequest) -> dict[str, Any]:
             inference_active = False
         if "preview_dir" in locals() and preview_dir is not None:
             shutil.rmtree(preview_dir, ignore_errors=True)
-        return {"success": False, "status_code": 500, "message": f"Failed to start inference: {exc}"}
+        return {"success": False, "status_code": 422 if isinstance(exc, WaypointFeedbackRequired) else 500,
+                "message": f"Failed to start inference: {exc}"}
 
     with _state_lock:
         _inference_proc = proc
@@ -509,19 +586,23 @@ def handle_start_inference(request: InferenceRequest) -> dict[str, Any]:
             "robot_type": request.robot_type,
             "duration_s": request.duration_s,
             "log_path": str(log_path),
+            "plukplay_id": plukplay["run_id"] if plukplay else None,
+            "plukplay_mode": plukplay["mode"] if plukplay else None,
         }
-    with _preview_lock:
-        _inference_preview_dir = preview_dir
-        _inference_camera_keys = list(request.cameras) if preview_dir is not None else []
+        with _preview_lock:
+            _inference_preview_dir = preview_dir
+            _inference_camera_keys = list(request.cameras) if preview_dir is not None else []
     logger.info("Inference started: pid=%s policy=%s", proc.pid, policy_path)
     return {"success": True, "message": "Inference started", "log_path": str(log_path)}
 
 
-def handle_stop_inference() -> dict[str, Any]:
+def handle_stop_inference(*, plukplay_id: str | None = None) -> dict[str, Any]:
     global inference_active, _inference_proc, _inference_started_at
     global _inference_rollout_started_at, _inference_meta
 
     with _state_lock:
+        if plukplay_id is not None and _inference_meta.get("plukplay_id") != plukplay_id:
+            return {"success": False, "status_code": 409, "message": "This PlukPlay run has ended"}
         if not inference_active or _inference_proc is None:
             return {"success": False, "status_code": 409, "message": "No inference is active"}
         proc = _inference_proc
@@ -538,12 +619,16 @@ def handle_stop_inference() -> dict[str, Any]:
         logger.exception("Stop inference: %s", exc)
 
     with _state_lock:
+        if _inference_proc is not proc:
+            return {"success": True, "message": "Inference stopped"}
+        _remember_plukplay(_inference_meta, {"inference_active": False, "exit_code": None,
+                                            "error": "Stopped by operator", "log_path": _inference_meta.get("log_path")})
         inference_active = False
         _inference_proc = None
         _inference_started_at = None
         _inference_rollout_started_at = None
         _inference_meta = {}
-    _close_preview_frames()
+        _close_preview_frames()
     return {"success": True, "message": "Inference stopped"}
 
 
@@ -570,7 +655,7 @@ def handle_inference_status() -> dict[str, Any]:
             # have to send the user digging through the cache.
             error = _extract_error_from_log(finished_meta.get("log_path")) if rc else None
             outcome = _classify_outcome(rc, finished_rollout_started is not None, error)
-            return {
+            result = {
                 "inference_active": False,
                 "exited": True,
                 "exit_code": rc,
@@ -585,6 +670,8 @@ def handle_inference_status() -> dict[str, Any]:
                 "rollout_elapsed_s": 0,
                 "elapsed_s": 0,
             }
+            _remember_plukplay(finished_meta, result)
+            return result
         elapsed = (time.time() - _inference_started_at) if _inference_started_at else 0
         rollout_elapsed = time.time() - _inference_rollout_started_at if _inference_rollout_started_at else 0
         return {
@@ -595,6 +682,7 @@ def handle_inference_status() -> dict[str, Any]:
             "rollout_elapsed_s": rollout_elapsed,
             "duration_s": _inference_meta.get("duration_s"),
             "policy_ref": _inference_meta.get("policy_ref"),
+            "plukplay_mode": _inference_meta.get("plukplay_mode"),
             "log_path": _inference_meta.get("log_path"),
             "cameras": list(_inference_camera_keys),
         }

@@ -58,8 +58,11 @@ export const useRobots = () => {
         const next: Record<string, RobotRecord> = {};
         for (const r of data.robots ?? []) next[r.name] = r;
         setRecords(next);
-        // Drop the selection if the underlying record vanished (deleted from another tab)
-        setSelectedName((prev) => (prev && prev in next ? prev : null));
+        const names = Object.keys(next);
+        setSelectedName((prev) => {
+          if (prev && names.includes(prev)) return prev;
+          return names.length === 1 ? names[0] : null;
+        });
       } catch (e) {
         if (!cancelled) {
           console.error("Failed to fetch robots:", e);

@@ -11,6 +11,7 @@ import Calibration from "@/pages/Calibration";
 import Recording from "@/pages/Recording";
 import Training from "@/pages/Training";
 import Inference from "@/pages/Inference";
+import PlukPlay from "@/pages/PlukPlay";
 import EditDataset from "@/pages/EditDataset";
 import RerecordEpisode from "@/pages/RerecordEpisode";
 import VisualizeDataset from "@/pages/VisualizeDataset";
@@ -48,6 +49,7 @@ function App() {
                         <Route path="/training" element={<Training />} />
                         <Route path="/training/:jobId" element={<Training />} />
                         <Route path="/inference" element={<Inference />} />
+                        <Route path="/plukplay/:stage" element={<PlukPlay />} />
                         <Route path="/calibration" element={<Calibration />} />
                         <Route path="/edit-dataset" element={<EditDataset />} />
                         <Route path="/rerecord" element={<RerecordEpisode />} />

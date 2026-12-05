@@ -27,6 +27,7 @@ from lerobot.teleoperators.so_leader import SO101Leader, SO101LeaderConfig
 
 from .utils.config import setup_calibration_files
 from .utils.devices import safe_disconnect_device
+from .control_commands import command_finished
 
 logger = logging.getLogger(__name__)
 
@@ -45,6 +46,7 @@ MECHARM_QUEUE_SIZE = 8
 MECHARM_COMMAND_MAX_AGE_S = 2.0
 mecharm_commands: queue.Queue[tuple[float, str]] = queue.Queue(maxsize=MECHARM_QUEUE_SIZE)
 mecharm_observation: dict[str, float] = {}
+mecharm_observed_at: float | None = None
 mecharm_error: str | None = None
 mecharm_command_error: str | None = None
 # Per-session counts of executed / rejected commands, so a client can tell how
@@ -68,6 +70,7 @@ MECHARM_ORIENTATION_COMMANDS = {
 }
 MECHARM_SERVO_COMMANDS = ("release", "focus")
 MECHARM_STEP_SCALE_COMMANDS = {"slower": -1, "faster": 1}
+MECHARM_PUMP_COMMANDS = {"pump-on": True, "pump-off": False}
 active_robot_type = "so101"
 _stop_requested = threading.Event()
 
@@ -311,7 +314,7 @@ def _start_mecharm_teleoperation(request: TeleoperateRequest) -> dict[str, Any]:
     from lerobot_robot_mecharm import MechArm270, MechArm270Config
 
     global current_robot, teleoperation_thread, mecharm_control_token
-    global mecharm_heartbeat, mecharm_observation, mecharm_error, mecharm_command_error
+    global mecharm_heartbeat, mecharm_observation, mecharm_observed_at, mecharm_error, mecharm_command_error
     global mecharm_commands_executed, mecharm_commands_rejected
 
     if not request.calibration_verified or not request.interlock_confirmed:
@@ -334,6 +337,7 @@ def _start_mecharm_teleoperation(request: TeleoperateRequest) -> dict[str, Any]:
         robot.connect()
         robot.configure()
         mecharm_observation = robot.get_observation()
+        mecharm_observed_at = time.time()
     except Exception:
         if robot.is_connected:
             _cleanup_mecharm(robot)
@@ -373,6 +377,7 @@ def enqueue_mecharm_command(key: str, sent_at: float) -> None:
         and key not in MECHARM_ORIENTATION_COMMANDS
         and key not in MECHARM_SERVO_COMMANDS
         and key not in MECHARM_STEP_SCALE_COMMANDS
+        and key not in MECHARM_PUMP_COMMANDS
     ):
         raise ValueError("Unsupported MechArm teleoperation command")
     if abs(time.time() - sent_at) > 0.5:
@@ -388,7 +393,7 @@ def _mecharm_worker(robot) -> None:
     from .record import MECHARM_JOINT_COMMANDS
 
     global teleoperation_active, current_robot, mecharm_control_token
-    global mecharm_observation, mecharm_error, mecharm_command_error
+    global mecharm_observation, mecharm_observed_at, mecharm_error, mecharm_command_error
     global mecharm_commands_executed, mecharm_commands_rejected
 
     try:
@@ -405,6 +410,8 @@ def _mecharm_worker(robot) -> None:
                         raise ValueError("Command expired before execution")
                     if key == "p":
                         robot.set_pump(not robot.pump_commanded)
+                    elif key in MECHARM_PUMP_COMMANDS:
+                        robot.set_pump(MECHARM_PUMP_COMMANDS[key])
                     elif key in MECHARM_STEP_SCALE_COMMANDS:
                         robot.change_step_scale(MECHARM_STEP_SCALE_COMMANDS[key])
                     elif key == "release":
@@ -423,7 +430,9 @@ def _mecharm_worker(robot) -> None:
                     mecharm_command_error = str(error)
                     mecharm_commands_rejected += 1
                     logger.warning("MechArm teleoperation command rejected: %s", error)
+                command_finished(sent_at, key, mecharm_command_error)
             mecharm_observation = robot.get_observation()
+            mecharm_observed_at = time.time()
     except Exception as error:
         mecharm_error = str(error)
         logger.exception("MechArm teleoperation failed: %s", error)
@@ -487,6 +496,7 @@ def handle_teleoperation_status() -> dict[str, Any]:
         "teleoperation_active": teleoperation_active,
         "robot_type": active_robot_type,
         "observation": dict(mecharm_observation),
+        "observed_at": mecharm_observed_at,
         "error": mecharm_error,
         "control_error": mecharm_command_error,
         "commands_executed": mecharm_commands_executed,

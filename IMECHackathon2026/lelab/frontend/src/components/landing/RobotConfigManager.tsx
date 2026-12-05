@@ -72,7 +72,7 @@ const RobotConfigManager: React.FC<RobotConfigManagerProps> = ({
       } else {
         toast({
           title: "Error Starting Teleoperation",
-          description: data.message || "Failed to start.",
+          description: data.message || (typeof data.detail === "string" ? data.detail : "Failed to start."),
           variant: "destructive",
         });
       }

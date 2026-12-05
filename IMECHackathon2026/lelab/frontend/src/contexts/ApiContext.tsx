@@ -16,6 +16,12 @@ const httpToWs = (url: string): string => url.replace(/^http(s?):/, "ws$1:");
 const resolveInitialBaseUrl = (): string => {
   if (typeof window === "undefined") return DEFAULT_LOCALHOST;
 
+  const { hostname, origin, port, pathname } = window.location;
+  const isLoopback = hostname === "localhost" || hostname === "127.0.0.1";
+  const localDashboard = isLoopback && (port === "8000" || port === "18000");
+  // The powered run and its heartbeat must reach the station serving the form.
+  if (localDashboard && /^\/plukplay\/[1-4]\/?$/.test(pathname)) return origin;
+
   const fromQuery = new URLSearchParams(window.location.search).get("api");
   if (fromQuery) {
     try {
@@ -28,7 +34,8 @@ const resolveInitialBaseUrl = (): string => {
     }
   }
 
-  return window.localStorage.getItem(STORAGE_KEY) || DEFAULT_LOCALHOST;
+  const dashboardOrigin = localDashboard ? origin : DEFAULT_LOCALHOST;
+  return window.localStorage.getItem(STORAGE_KEY) || dashboardOrigin;
 };
 
 export const ApiProvider: React.FC<{ children: ReactNode }> = ({

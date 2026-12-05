@@ -170,11 +170,12 @@ def find_available_ports():
     except ImportError as exc:
         raise ImportError("pyserial library is required. Install it with: pip install pyserial") from exc
 
-    if platform.system() == "Windows":
-        # List COM ports using pyserial
+    if platform.system() in {"Windows", "Darwin"}:
+        # Native COM ports on Windows and /dev/cu.* callout ports on macOS.
+        # Globbing tty* on macOS also includes unrelated terminal devices.
         ports = [port.device for port in list_ports.comports()]
-    else:  # Linux/macOS
-        # List /dev/tty* ports for Unix-based systems
+    else:  # Linux
+        # Preserve the Linux tty device discovery used by the station.
         ports = [str(path) for path in Path("/dev").glob("tty*")]
     return sorted(ports)
 
@@ -269,6 +270,11 @@ def get_default_robot_port(robot_type: RobotSide) -> str:
         return saved_port
     if platform.system() == "Windows":
         return "COM3"
+    if platform.system() == "Darwin":
+        return next(
+            (port for port in find_available_ports() if "usb" in Path(port).name.lower()),
+            "/dev/cu.usbserial",
+        )
     return "/dev/ttyUSB0"
 
 

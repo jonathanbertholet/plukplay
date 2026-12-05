@@ -6,6 +6,11 @@ them back on the robot, using a customised [LeLab](https://github.com/huggingfac
 web interface on top of [LeRobot](https://github.com/huggingface/lerobot) v0.6.0.
 An **OAK-D Lite** camera is exposed as a normal webcam.
 
+In this Northstar checkout, start with the [Apple Picking project knowledge
+base](../docs/apple-picking/README.md) for the challenge requirements, equipment,
+team workflow, learning plan, and working templates. This README remains the
+detailed station software guide.
+
 ![Teleoperation page: live 3D model, end-effector and joint controls, sensors](docs/screenshots/teleoperation.png)
 
 Everything lives in this folder and is referenced by relative paths: copy or
@@ -20,6 +25,8 @@ them as packages.
 
 ## Contents
 
+For agent access to the local station, see [LeLab MCP support](docs/MCP.md).
+
 1. [What is in this folder](#what-is-in-this-folder)
 2. [Safety](#safety)
 3. [Requirements](#requirements)
@@ -31,10 +38,11 @@ them as packages.
 9. [Training a policy](#training-a-policy)
 10. [Running a policy on the robot](#running-a-policy-on-the-robot)
 11. [Working directly with LeRobot (CLI, new models)](#working-directly-with-lerobot)
-12. [Windows](#windows)
-13. [Configuration reference](#configuration-reference)
-14. [Troubleshooting](#troubleshooting)
-15. [Architecture and status](#architecture-and-status)
+12. [macOS](#macos)
+13. [Windows](#windows)
+14. [Configuration reference](#configuration-reference)
+15. [Troubleshooting](#troubleshooting)
+16. [Architecture and status](#architecture-and-status)
 
 ## What is in this folder
 
@@ -76,12 +84,12 @@ them as packages.
 
 | | |
 |---|---|
-| OS | Ubuntu 24.04 (tested). Windows 10/11 is supported with the steps in [Windows](#windows) (not yet tested on hardware). |
+| OS | Ubuntu 24.04 (tested). See [macOS](#macos) for Apple Silicon and [Windows](#windows) for Windows 10/11; hardware workflows on these platforms remain untested. |
 | Python | 3.12 (installed by uv/Conda for you) |
 | Tools | `git`, and **either** [uv](https://docs.astral.sh/uv/) **or** Conda/Miniconda |
 | GPU | Optional; an NVIDIA GPU makes training practical |
 | Disk / network | ~10–15 GB (PyTorch + LeRobot); internet access during installation |
-| Hardware | MechArm270 M5 over USB serial (`/dev/ttyACM0` on Linux, `COM3` etc. on Windows), suction pump on the arm's IO; optional OAK-D Lite and/or USB webcams |
+| Hardware | MechArm270 M5 over USB serial (`/dev/ttyACM0` on Linux, `/dev/cu.usbserial*` on macOS, `COM3` etc. on Windows), suction pump on the arm's IO; optional OAK-D Lite and/or USB webcams |
 
 ## Installation
 
@@ -94,6 +102,8 @@ cd IMEChackathon2026        # or whatever you named it
 ```
 
 ### 2. One-time system setup (needs sudo)
+
+This step is for Ubuntu only. On a Mac, use the [macOS setup](#macos).
 
 ```bash
 ./scripts/setup_system.sh
@@ -152,6 +162,9 @@ If ROS is sourced in your shell, its pytest plugins interfere. Run
 ```
 
 It opens `http://localhost:8000` in your browser. Stop it with **Ctrl+C**.
+
+For the four PlukPlay waypoint releases, use the
+[local USB setup, powered first step and harvest commands](../docs/apple-picking/software.md#plukplay-on-this-mac).
 
 **Which Python:** the active Conda environment if one is activated, otherwise
 `./.venv`, otherwise `python3`.
@@ -229,6 +242,22 @@ after 2 s. **Release all** cuts servo torque, so you can move the arm by hand
 is. Steps that need too much joint motion are shrunk automatically. Steps near
 full stretch or a joint limit are refused, with the reason shown in an amber
 banner.
+
+### Independent suction pump
+
+On the home page, the MechArm robot card has separate **Pump on** and **Pump off**
+buttons. They work without starting teleoperation. During teleoperation or
+recording, the existing worker sends the pump command; otherwise LeLab briefly
+opens the serial connection for pump IO only. Finish calibration or stop policy
+inference before using these independent controls.
+
+**Pump off** disables suction, opens the exhaust for one second, then returns
+both outputs to their inactive levels. The **Last command** label reports only
+what software sent; it is not a vacuum or motor sensor. The same independent
+control is available through the [MCP tools](docs/MCP.md).
+
+You can keep the dashboard open in multiple tabs. A browser lock limits active
+robot control pages to one tab; a takeover ends the previous tab's session.
 
 ## Recording a dataset
 
@@ -397,6 +426,56 @@ robot.move_cartesian(axis=2, direction=1)   # 5 mm up (base frame)
 robot.move_joint(joint_id=1, direction=-1)  # joint 1 by -1°
 robot.disconnect()
 ```
+
+## macOS
+
+Create a fresh Python environment on the Mac. A `.venv` copied from Linux
+contains Linux executables and absolute paths and cannot be reused; move it
+aside before installing. The frontend is already built, so Node.js is only
+needed when changing the frontend.
+
+With Homebrew installed, run from this folder:
+
+```bash
+brew install uv ffmpeg git-lfs
+GIT_LFS_SKIP_SMUDGE=1 uv sync --locked --no-dev
+./launch.sh --no-open
+```
+
+Git LFS is needed if your Git configuration enables LFS filters. Skipping
+its media downloads avoids fetching LeRobot's sample datasets and model assets;
+the Python package still installs from the pinned commit.
+
+Open `http://localhost:8000` yourself. Stop the server with **Ctrl+C** in its
+terminal. `launch.sh` skips the Linux camera setup on macOS and requires no sudo.
+
+For the MechArm, use **Find** in Calibration to select its `/dev/cu.*` USB
+serial port. The default chooses a detected USB port when one is available.
+For training on Apple Silicon, choose **MPS (Apple Silicon)** under the advanced
+device settings, or **CPU** if a policy does not support MPS.
+
+Standard USB webcams use macOS camera access; allow the app running Python
+(such as Terminal or Codex) under **System Settings → Privacy & Security →
+Camera** when prompted.
+
+For the OAK-D Lite, use the native USB webcam bridge instead of Linux's
+`/dev/video9` loopback device. Connect the camera using a USB 3 data cable and
+approve **Allow accessory to connect** if macOS asks. In a separate terminal,
+from this folder, run:
+
+```bash
+.venv/bin/python -u scripts/oakd_uvc_bridge.py --resolution 480p --wait
+```
+
+The bridge waits if the camera is not connected yet. Keep that process running
+alongside LeLab. Once it reports `OAKD_UVC_READY`,
+refresh LeLab's camera list and select **OAKD-Virtual**. Use **640×480 at
+30 fps** in the camera settings. The camera's index is assigned by macOS, so
+do not assume Linux's index 9. Stop the bridge with **Ctrl+C**; unplug and
+reconnect the camera before using it with another DepthAI process if necessary.
+The bridge loads a temporary pipeline and does not flash the camera's firmware.
+
+Robot motion, recording and training have not been tested on this Mac.
 
 ## Windows
 

@@ -135,7 +135,13 @@ const RecordingModal: React.FC<RecordingModalProps> = ({
               {robotType === "mecharm270" ? (
                 <div className="space-y-3">
                   <Label htmlFor="mecharmPort">MechArm serial port</Label>
-                  <Input id="mecharmPort" value={mecharmPort} onChange={(e) => setMecharmPort(e.target.value)} />
+                  <Input
+                    id="mecharmPort"
+                    value={mecharmPort}
+                    onChange={(e) => setMecharmPort(e.target.value)}
+                    className="bg-gray-800 border-gray-600 text-white"
+                    placeholder="/dev/cu.usbserial-… or COM3"
+                  />
                   <p className="text-sm text-amber-300">Pump is commanded off at start and stop; this may release an object. Software stop cannot disconnect power.</p>
                   <label className="flex items-start gap-2 text-sm"><Checkbox checked={calibrationVerified} onCheckedChange={(v) => setCalibrationVerified(v === true)} />I verified manufacturer calibration.</label>
                   <label className="flex items-start gap-2 text-sm"><Checkbox checked={interlockConfirmed} onCheckedChange={(v) => setInterlockConfirmed(v === true)} />I verified the interlocked barrier and safe landing area.</label>

@@ -1,0 +1,140 @@
+{
+  "profile": "starttrial1-m6",
+  "joint_order": [
+    "joint1.pos",
+    "joint2.pos",
+    "joint3.pos",
+    "joint4.pos",
+    "joint5.pos",
+    "joint6.pos"
+  ],
+  "units": "degrees",
+  "poses": {
+    "M6.approach": [
+      -76.9298,
+      -1.0428,
+      29.3193,
+      89.2306,
+      97.8455,
+      44.38
+    ],
+    "M6.align_far": [
+      -71.0126,
+      -2.3671,
+      30.5257,
+      92.0357,
+      92.6317,
+      44.38
+    ],
+    "M6.align_near": [
+      -64.8766,
+      -3.0893,
+      31.1765,
+      94.9301,
+      87.2266,
+      44.38
+    ],
+    "M6.contact": [
+      -58.6598,
+      -3.1899,
+      31.2462,
+      97.9139,
+      81.7726,
+      44.38
+    ],
+    "carry.clear": [
+      -75.05,
+      42.53,
+      -28.03,
+      94.21,
+      78.75,
+      45.08
+    ],
+    "carry.above_basket": [
+      -68.64,
+      67.06,
+      -44.56,
+      92.54,
+      58.71,
+      42.89
+    ],
+    "drop.1": [
+      -66.79,
+      75.58,
+      -44.29,
+      92.63,
+      48.77,
+      41.66
+    ]
+  },
+  "start_recording": {
+    "dataset": "jonathanb582/starttrial1_20261204_091602",
+    "revision": "a9bbf8dde45f466c0175ab37f563a53bcf37c537",
+    "episode": 7,
+    "source_mount": "M3",
+    "source_contact_frame": 456,
+    "carry_frames": [
+      605,
+      660
+    ],
+    "release_pose_frame": 722,
+    "pump_off_frame": 723
+  },
+  "mount_transfer": {
+    "dataset": "jonathanb582/set_clean_20261203_131039",
+    "revision": "84fb01f73d81f5b30b9c0b4b5b0a14fbc5fcaeb5",
+    "measured_pairs": [
+      {
+        "episode": 8,
+        "m3_frame": 355,
+        "m6_frame": 534,
+        "displacement_mm": [
+          -29.236,
+          74.4,
+          -5.889
+        ]
+      },
+      {
+        "episode": 11,
+        "m3_frame": 328,
+        "m6_frame": 566,
+        "displacement_mm": [
+          -26.924,
+          73.518,
+          -7.726
+        ]
+      }
+    ],
+    "mean_displacement_mm": [
+      -28.08,
+      73.959,
+      -6.808
+    ],
+    "difference_between_pairs_mm": 3.082
+  },
+  "source_feature": "observation.state",
+  "tool_length_mm": 93.24,
+  "front_standoff_mm": 30,
+  "board_outward_unit_vector": [
+    -0.8789784,
+    -0.4768475,
+    -0.0036561
+  ],
+  "method": "Transfer the mean within-episode M3-to-M6 cup displacement to the recorded M3 hold, retaining the cup pointing direction. Retract along the measured board normal for standoff.",
+  "assumptions": "Board orientation relative to the arm matches the paired recordings. The red basket and arm base match starttrial1. Loaded M6 contact is estimated.",
+  "source_parquet_sha256": {
+    "starttrial1_20261204_091602": {
+      "data/chunk-000/file-000.parquet": "7b83c56bdecfae26611660c0b1d19d5133d4b74ca9127f6221285f01591ba04a"
+    },
+    "set_clean_20261203_131039": {
+      "data/chunk-000/file-000.parquet": "ad91dd3a014cdcf743ca025b6bb6b51fe4e63b9a13dcc1c62da8bf665723e194",
+      "data/chunk-000/file-001.parquet": "bb50eb07fd614080e4a5ef868c3dd0889244bf43f203d7cd2c5aa3cdbd1f26bc",
+      "data/chunk-000/file-002.parquet": "ae8249d41fcfcb32948e50820b8623efb2e79ea99c98e9f2dd8e9c717c7680db",
+      "data/chunk-000/file-003.parquet": "619a298c3e9464218e1fd4af6fec1fb3d2e2fbb80704b2d22da9c6cb11ac79b8",
+      "data/chunk-000/file-004.parquet": "71d166ead092b414599d865dd8a7384933991ace3f42076547e48d88e9447e6c",
+      "data/chunk-000/file-005.parquet": "1a7a98dd9f191a9b6fc67a4b6753478659caac76a5615f95ce60bac5691a6d69",
+      "data/chunk-000/file-006.parquet": "9f6c2c5ea1968fdd2f961787e3e8c2cd60550a90e64f306dfd5db6e8c457cdcd",
+      "data/chunk-000/file-007.parquet": "d84d7997bd56d592cf75e34c83745e4214f93fc486e30ac9570ac51025b0059f"
+    }
+  }
+}

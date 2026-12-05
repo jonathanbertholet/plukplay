@@ -236,7 +236,17 @@ const Recording = () => {
 
         if (!status.recording_active && status.session_ended) {
           if (status.error) {
-            toast({ title: "Recording stopped", description: status.error, variant: "destructive" });
+            const hasSavedEpisodes = (status.saved_episodes ?? 0) > 0;
+            toast({
+              title: hasSavedEpisodes ? "Recording stopped" : "Recording failed — no episodes saved",
+              description: status.error,
+              variant: "destructive",
+              duration: 15000,
+            });
+            if (!hasSavedEpisodes) {
+              navigate("/", { replace: true });
+              return;
+            }
           }
           const datasetInfo = {
             dataset_repo_id:

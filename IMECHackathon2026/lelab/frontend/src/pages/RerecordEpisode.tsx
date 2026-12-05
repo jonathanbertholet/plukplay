@@ -16,6 +16,10 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NumberInput } from "@/components/ui/number-input";
+import { Checkbox } from "@/components/ui/checkbox";
+import MechArmControlModeSwitch, {
+  type MechArmControlMode,
+} from "@/components/control/MechArmControlModeSwitch";
 import { useApi } from "@/contexts/ApiContext";
 import { useToast } from "@/hooks/use-toast";
 import { useRobots } from "@/hooks/useRobots";
@@ -42,6 +46,7 @@ interface DatasetMeta {
   repo_id: string;
   num_episodes: number | null;
   num_frames: number | null;
+  fps: number | null;
   loadable: boolean;
 }
 
@@ -229,6 +234,8 @@ const RerecordEpisode: React.FC = () => {
   const [episodeTimeS, setEpisodeTimeS] = useState(60);
   const [resetTimeS, setResetTimeS] = useState(15);
   const [cameras, setCameras] = useState<CameraConfig[]>([]);
+  const [mecharmControlMode, setMecharmControlMode] = useState<MechArmControlMode>("hand");
+  const [interlockConfirmed, setInterlockConfirmed] = useState(false);
 
   // ── Action state ──
   const [working, setWorking] = useState(false);
@@ -291,6 +298,10 @@ const RerecordEpisode: React.FC = () => {
     setCameras(selectedRecord ? [...(selectedRecord.cameras ?? [])] : []);
   }, [selectedRecord]);
 
+  useEffect(() => {
+    setInterlockConfirmed(false);
+  }, [selectedRecord, selectedDataset]);
+
   // Sync task from first episode
   useEffect(() => {
     if (episodes.length > 0 && !singleTask) {
@@ -323,11 +334,16 @@ const RerecordEpisode: React.FC = () => {
     !!selectedDataset &&
     !!selectedRecord &&
     selectedRecord.is_clean &&
+    (selectedRecord.robot_type !== "mecharm270" || (
+      selectedRecord.calibration_verified &&
+      !!selectedRecord.follower_port.trim() &&
+      interlockConfirmed
+    )) &&
     !!singleTask.trim() &&
     !working;
 
   const handleStart = useCallback(async () => {
-    if (!selectedDataset || !selectedRecord) return;
+    if (!canStart || !selectedDataset || !selectedRecord) return;
 
     setWorking(true);
 
@@ -367,6 +383,8 @@ const RerecordEpisode: React.FC = () => {
           acc[cam.name] = {
             type: cam.type,
             camera_index: cam.camera_index,
+            device_name: cam.device_name,
+            unique_id: cam.unique_id,
             width: cam.width,
             height: cam.height,
             fps: cam.fps,
@@ -384,6 +402,10 @@ const RerecordEpisode: React.FC = () => {
           : numNewEpisodes;
 
       const recordingConfig = {
+        robot_type: selectedRecord.robot_type,
+        calibration_verified: selectedRecord.calibration_verified,
+        interlock_confirmed: interlockConfirmed,
+        mecharm_control_mode: mecharmControlMode,
         leader_port: selectedRecord.leader_port,
         follower_port: selectedRecord.follower_port,
         leader_config: selectedRecord.leader_config,
@@ -393,7 +415,7 @@ const RerecordEpisode: React.FC = () => {
         num_episodes: nToRecord,
         episode_time_s: episodeTimeS,
         reset_time_s: resetTimeS,
-        fps: 30,
+        fps: datasets.find((dataset) => dataset.repo_id === selectedDataset)?.fps ?? 30,
         video: true,
         push_to_hub: false,
         resume: true,
@@ -410,6 +432,10 @@ const RerecordEpisode: React.FC = () => {
       setWorking(false);
     }
   }, [
+    canStart,
+    datasets,
+    interlockConfirmed,
+    mecharmControlMode,
     selectedDataset,
     selectedRecord,
     selectedEpisodes,
@@ -614,6 +640,34 @@ const RerecordEpisode: React.FC = () => {
                 <p className="mt-2 text-xs text-amber-400">
                   This robot needs calibration before recording.
                 </p>
+              )}
+              {selectedRecord?.robot_type === "mecharm270" && (
+                <div className="mt-4 space-y-3">
+                  <p className="text-sm text-gray-400">
+                    Serial port: <span className="font-mono text-gray-200">{selectedRecord.follower_port}</span>
+                  </p>
+                  <Label>How will you move the robot while recording?</Label>
+                  <MechArmControlModeSwitch
+                    value={mecharmControlMode}
+                    onChange={setMecharmControlMode}
+                  />
+                  {mecharmControlMode === "hand" && (
+                    <p className="text-sm text-amber-300">
+                      Support the arm before starting: hand guiding releases the servos,
+                      and the arm can drop under its own weight.
+                    </p>
+                  )}
+                  <p className="text-sm text-amber-300">
+                    The pump is commanded off at start and stop, which may release an object.
+                  </p>
+                  <label className="flex items-start gap-2 text-sm">
+                    <Checkbox
+                      checked={interlockConfirmed}
+                      onCheckedChange={(value) => setInterlockConfirmed(value === true)}
+                    />
+                    I verified the interlocked barrier and safe landing area.
+                  </label>
+                </div>
               )}
             </div>
 

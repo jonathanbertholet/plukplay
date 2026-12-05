@@ -114,6 +114,8 @@ def main() -> int:
 
     bridge = None
     if "--help" not in sys.argv[1:]:
+        if tree_profile := os.environ.get("LELAB_MECHARM_TREE_BOUNDARY"):
+            print(f"MechArm tree boundary profile: {tree_profile}", flush=True)
         print(
             "WARNING: MechArm270 keyboard recording is experimental and has "
             "not been verified on hardware. A software stop is not a physical "

@@ -58,10 +58,12 @@ from .dataset_edit import (
 )
 from .jobs import (
     JobAlreadyRunningError,
+    JobCheckpoint,
     JobNotFoundError,
     JobNotRunningError,
     JobTarget,
     job_registry,
+    policy_config_summary,
 )
 from .record import (
     DatasetInfoRequest,
@@ -97,6 +99,10 @@ from .teleoperate import (
 
 # Training is now job-based; see app/jobs.py.
 from .train import TrainingRequest
+from . import mcp_api, pump_control, rollout as _rollout
+from .pump_control import PumpRequest
+from .mcp_access import control_start_lock, initialize_token
+from .plukplay_releases import PLUKPLAY_SCENARIOS, ReleaseProfile, plukplay_scenario, release_ref
 from .update import handle_run_update, handle_update_check
 from .utils import config
 from .utils.config import (
@@ -324,7 +330,8 @@ def teleoperate_arm(request: TeleoperateRequest, http_request: Request):
     """Start teleoperation of the robot arm"""
     if request.robot_type == "mecharm270":
         _require_mecharm_origin(http_request)
-    return handle_start_teleoperation(request, manager)
+    with control_start_lock:
+        return handle_start_teleoperation(request, manager)
 
 
 @app.post("/stop-teleoperation")
@@ -338,7 +345,7 @@ def stop_teleoperation(request: Request):
 @app.get("/teleoperation-status")
 def teleoperation_status():
     """Get the current teleoperation status"""
-    return handle_teleoperation_status()
+    return {**handle_teleoperation_status(), "control_owner": mcp_api.session_owner("teleoperation")}
 
 
 @app.get("/joint-positions")
@@ -347,9 +354,54 @@ def get_joint_positions():
     return handle_get_joint_positions()
 
 
+def _bind_workflow_cameras(request: InferenceRequest | RecordingRequest):
+    """Resolve named OpenCV devices at launch using the recorder's native ordering."""
+    named = [cfg for cfg in request.cameras.values()
+             if cfg.get("type") == "opencv" and (cfg.get("device_name") or cfg.get("unique_id"))]
+    if not named:
+        return
+    # Linux discovery opens devices. The calling route holds the workflow start lock.
+    if _record.recording_active or _rollout.inference_active or _teleoperate.teleoperation_active:
+        raise HTTPException(409, "Another hardware workflow is already active")
+    available = get_available_cameras().get("cameras", [])
+    for cfg in named:
+        cfg["camera_index"] = mcp_api.resolve_camera(cfg, available)["index"]
+        # These fields belong to LeLab, outside the LeRobot camera config schema.
+        cfg.pop("device_name", None)
+        cfg.pop("unique_id", None)
+
+
 @app.post("/start-inference")
-def start_inference(request: InferenceRequest):
-    result = handle_start_inference(request)
+def start_inference(request: InferenceRequest, http_request: Request):
+    scenario = plukplay_scenario(request.policy_ref)
+    if scenario is not None or request.plukplay is not None:
+        _require_mecharm_origin(http_request)
+        if scenario is None or request.robot_type != "mecharm270":
+            raise HTTPException(422, "Choose a PlukPlay scenario release and the saved MechArm270")
+        if not request.plukplay or not request.robot_name:
+            missing = ", ".join(name for name in ("plukplay", "robot_name") if not getattr(request, name))
+            logger.warning("PlukPlay scenario %s start rejected before launch. Missing %s", scenario, missing)
+            settings_url = f"{http_request.headers['origin']}/plukplay/{scenario}"
+            if request.policy_ref == release_ref(scenario, "starttrial1"):
+                settings_url += "?profile=starttrial1"
+            raise HTTPException(422, f"This form is missing {missing}. Open {settings_url} in the address bar. "
+                                     f"Continue in Configure PlukPlay Stage {scenario}.")
+        if not request.calibration_verified or request.home_before_start or not 1 <= request.duration_s <= 900:
+            raise HTTPException(422, "Confirm calibration, start from the current pose and select 1–900 seconds")
+        settings = mcp_api.PoweredScenario(**request.plukplay.model_dump(), robot_name=request.robot_name,
+                                          interlock_confirmed=request.interlock_confirmed,
+                                          duration_s=request.duration_s)
+        try:
+            return mcp_api.start_powered_scenario(scenario, settings, get_available_cameras,
+                    checkpoint_path=request.policy_ref)
+        except HTTPException as error:
+            logger.warning("PlukPlay scenario %s start rejected: %s", scenario, error.detail)
+            raise
+    with control_start_lock:
+        if calibration_manager.get_status().calibration_active:
+            raise HTTPException(409, "Calibration is active; stop it before inference")
+        _bind_workflow_cameras(request)
+        result = handle_start_inference(request)
     if not result.get("success"):
         raise HTTPException(
             status_code=result.get("status_code", 500),
@@ -366,6 +418,48 @@ def stop_inference():
             status_code=result.get("status_code", 500),
             detail=result.get("message", "Failed to stop inference"),
         )
+    return result
+
+
+class InferenceLease(BaseModel):
+    run_id: str
+
+
+class SupervisedAction(InferenceLease):
+    gate: Literal["lift", "release"]
+
+
+@app.post("/inference/supervised/confirm")
+def confirm_supervised_action(body: SupervisedAction, http_request: Request):
+    _require_mecharm_origin(http_request)
+    try:
+        _rollout.confirm_supervised_action(body.run_id, body.gate)
+    except ValueError as error:
+        raise HTTPException(409, str(error)) from error
+    return {"confirmed": body.gate}
+
+
+@app.post("/inference/supervised/pose/{robot_name}")
+def capture_supervised_pose(robot_name: str, http_request: Request):
+    _require_mecharm_origin(http_request)
+    return mcp_api.measured_plukplay_pose(robot_name)
+
+
+@app.post("/inference/heartbeat")
+def inference_heartbeat(body: InferenceLease, http_request: Request):
+    _require_mecharm_origin(http_request)
+    try:
+        return _rollout.plukplay_heartbeat(body.run_id)
+    except ValueError as error:
+        raise HTTPException(409, str(error)) from error
+
+
+@app.post("/inference/stop")
+def stop_owned_inference(body: InferenceLease, http_request: Request):
+    _require_mecharm_origin(http_request)
+    result = handle_stop_inference(plukplay_id=body.run_id)
+    if not result["success"]:
+        raise HTTPException(result["status_code"], result["message"])
     return result
 
 
@@ -462,8 +556,30 @@ async def websocket_endpoint(websocket: WebSocket):
 
 def _require_mecharm_origin(request: Request):
     host = request.headers.get("host", "")
-    if host not in ("localhost:8000", "127.0.0.1:8000") or request.headers.get("origin") != f"http://{host}":
+    origin = f"http://{host}"
+    hostname, _, port = host.rpartition(":")
+    tunnel_allowed = (
+        origin == os.environ.get("LELAB_TUNNEL_ORIGIN")
+        and hostname in ("localhost", "127.0.0.1")
+        and port.isascii()
+        and port.isdecimal()
+        and len(port) <= 5
+        and 0 < int(port) <= 65535
+    )
+    local_allowed = host in ("localhost:8000", "127.0.0.1:8000")
+    if request.headers.get("origin") != origin or not (local_allowed or tunnel_allowed):
         raise HTTPException(status_code=403, detail="MechArm control requires the local same-origin interface")
+
+
+@app.get("/pump/status/{robot_name}")
+def pump_status(robot_name: str):
+    return pump_control.get_pump_status(robot_name)
+
+
+@app.post("/pump")
+def command_pump(body: PumpRequest, request: Request):
+    _require_mecharm_origin(request)
+    return pump_control.set_pump(body.robot_name, body.enabled, source="dashboard")
 
 
 def _require_mecharm_session(request: Request):
@@ -535,7 +651,11 @@ def start_recording(request: RecordingRequest, http_request: Request):
     """Start a dataset recording session"""
     if request.robot_type == "mecharm270":
         _require_mecharm_origin(http_request)
-    return handle_start_recording(request)
+    with control_start_lock:
+        if calibration_manager.get_status().calibration_active:
+            raise HTTPException(409, "Calibration is active; stop it before recording")
+        _bind_workflow_cameras(request)
+        return handle_start_recording(request)
 
 
 @app.post("/stop-recording")
@@ -548,7 +668,7 @@ def stop_recording(request: Request):
 @app.get("/recording-status")
 def recording_status():
     """Get the current recording status"""
-    return handle_recording_status()
+    return {**handle_recording_status(), "control_owner": mcp_api.session_owner("recording")}
 
 
 @app.get("/camera-feed/{cam_key}")
@@ -847,9 +967,10 @@ def get_job_checkpoints(job_id: str):
 
 
 @app.get("/jobs/{job_id}/checkpoints/{step}/policy-config")
-def get_checkpoint_policy_config(job_id: str, step: int):
+def get_checkpoint_policy_config(job_id: str, step: int, response: Response):
     """Return the UX-relevant slice of a checkpoint's pretrained_model config:
     policy_type, image_features (per-camera height/width), and requires_task."""
+    response.headers["Cache-Control"] = "no-store"
     try:
         return job_registry.get_policy_config_summary(job_id, step)
     except JobNotFoundError as exc:
@@ -858,6 +979,17 @@ def get_checkpoint_policy_config(job_id: str, step: int):
         raise HTTPException(status_code=404, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.get("/plukplay/releases/{scenario}")
+def get_plukplay_release(scenario: int, response: Response, profile: ReleaseProfile = "sim"):
+    if scenario not in PLUKPLAY_SCENARIOS:
+        raise HTTPException(404, "Choose PlukPlay stage 1, 2, 3 or 4")
+    response.headers["Cache-Control"] = "no-store"
+    try:
+        return policy_config_summary(JobCheckpoint(step=0, source="hub", ref=release_ref(scenario, profile)))
+    except (OSError, ValueError) as exc:
+        raise HTTPException(409, f"Could not read the Stage {scenario} checkpoint. {exc}") from exc
 
 
 @app.post("/jobs/{job_id}/stop")
@@ -1038,7 +1170,10 @@ def run_update():
 @app.post("/start-calibration")
 def start_calibration(request: CalibrationRequest):
     """Start calibration process"""
-    return calibration_manager.start_calibration(request)
+    with control_start_lock:
+        if _record.recording_active or _rollout.inference_active:
+            raise HTTPException(409, "Stop recording or inference before calibration")
+        return calibration_manager.start_calibration(request)
 
 
 @app.post("/stop-calibration")
@@ -1466,6 +1601,7 @@ def delete_robot(name: str):
 @app.on_event("startup")
 def startup_event():
     """One-time startup diagnostics surfaced in the server terminal."""
+    initialize_token()
     warn_if_cuda_mismatch()
 
 
@@ -1524,12 +1660,18 @@ class SPAStaticFiles(StaticFiles):
 
     async def get_response(self, path: str, scope: Scope) -> Response:
         try:
-            return await super().get_response(path, scope)
+            response = await super().get_response(path, scope)
         except StarletteHTTPException as exc:
-            if exc.status_code == 404 and _accepts_html(Headers(scope=scope).get("accept", "")):
-                return await super().get_response("index.html", scope)
-            raise
+            if exc.status_code != 404 or not _accepts_html(Headers(scope=scope).get("accept", "")):
+                raise
+            path = "index.html"
+            response = await super().get_response(path, scope)
+        if path in ("", ".", "index.html") or response.media_type == "text/html":
+            response.headers["Cache-Control"] = "no-store"
+        return response
 
+
+app.include_router(mcp_api.create_router(manager, get_available_cameras))
 
 # Serve the built frontend at /. Must be mounted last so API routes win.
 if FRONTEND_DIST.exists():

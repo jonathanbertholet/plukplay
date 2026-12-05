@@ -3,8 +3,9 @@ import { useLocation, useNavigate } from "react-router-dom";
 import { Bot, Home, OctagonX, ShieldAlert, Square } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import MechArmControls, { type MechArmCommand } from "@/components/control/MechArmControls";
+import StationCameraFeed from "@/components/control/StationCameraFeed";
 import { useApi } from "@/contexts/ApiContext";
-import { apiRequest } from "@/lib/apiClient";
+import { apiRequest, ApiError } from "@/lib/apiClient";
 import { keyLabel, useMechArmKeymap } from "@/lib/mecharmKeymap";
 
 interface TeleoperationStatus {
@@ -72,6 +73,10 @@ const MechArmTeleoperation = () => {
         connected.current = next.teleoperation_active && !stopped.current;
         setStatus(next);
         setError(next.error);
+        if (!next.teleoperation_active) {
+          window.dispatchEvent(new Event("lelab:control-session-ended"));
+          return;
+        }
       } catch (failure) {
         if (cancelled) return;
         connected.current = false;
@@ -84,6 +89,10 @@ const MechArmTeleoperation = () => {
         if (cancelled) return;
         if (next) setStatus(next);
         setError(next?.error || (failure instanceof Error ? failure.message : String(failure)));
+        if ((next && !next.teleoperation_active) || (failure instanceof ApiError && [403, 409].includes(failure.status))) {
+          window.dispatchEvent(new Event("lelab:control-session-ended"));
+          return;
+        }
       }
       if (!cancelled) timer = setTimeout(poll, 500);
     };
@@ -207,6 +216,7 @@ const MechArmTeleoperation = () => {
           stepScale={status?.step_scale ?? null}
           observation={status?.observation}
           show3d
+          leftExtra={<StationCameraFeed />}
         />
 
         <footer className="flex flex-wrap justify-center gap-x-5 gap-y-2 border-t border-gray-800 pt-4 text-xs text-gray-400">

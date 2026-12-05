@@ -6,7 +6,11 @@ import hashlib
 import json
 import logging
 import os
+import shutil
+import sys
+import tempfile
 import time
+from contextlib import contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -85,6 +89,85 @@ def install_preview_hook() -> None:
     RolloutStrategy._process_observation_and_notify = process_and_publish
 
 
+def _checkpoint_overrides(checkpoint: Path) -> dict[str, dict[str, Any]]:
+    config_path = checkpoint / "config.json"
+    if not config_path.is_file():
+        return {}
+
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    if not isinstance(config, dict) or config.get("type") not in ("act", "smolvla"):
+        return {}
+
+    overrides = {}
+    # LeRobot 0.6 rejects these fields. The exported null values select no override.
+    for field in ("dtype", "optimizer_fused"):
+        if field in config and config[field] is None:
+            del config[field]
+            overrides[config_path.name] = config
+
+    if config["type"] != "smolvla":
+        return overrides
+
+    tokenizer = checkpoint / "tokenizer"
+    processor_path = checkpoint / "policy_preprocessor.json"
+    if tokenizer.is_dir() and processor_path.is_file():
+        processor = json.loads(processor_path.read_text(encoding="utf-8"))
+        # LeRobot 0.6 passes this value directly to Transformers, which needs a
+        # local path for the tokenizer bundled with this checkpoint.
+        for step in processor.get("steps", []):
+            if step.get("registry_name") != "tokenizer_processor":
+                continue
+            settings = step.get("config", {})
+            if settings.get("tokenizer_name") == "tokenizer":
+                settings["tokenizer_name"] = str(tokenizer.resolve())
+                overrides[processor_path.name] = processor
+
+    return overrides
+
+
+def _link_checkpoint_file(source: str | Path, destination: str | Path) -> None:
+    try:
+        os.link(Path(source).resolve(), destination)
+    except OSError:
+        shutil.copy2(source, destination)
+
+
+@contextmanager
+def _prepare_rollout_checkpoint():
+    flag = "--policy.path="
+    for index, arg in enumerate(sys.argv[1:], start=1):
+        if arg.startswith(flag):
+            break
+    else:
+        yield
+        return
+
+    checkpoint = Path(arg.removeprefix(flag))
+    overrides = _checkpoint_overrides(checkpoint)
+    if not overrides:
+        yield
+        return
+
+    # The preview directory is also removed by the server after a stopped rollout.
+    with tempfile.TemporaryDirectory(prefix="checkpoint-", dir=os.environ.get(PREVIEW_DIR_ENV)) as directory:
+        compatible = Path(directory)
+        for source in checkpoint.iterdir():
+            destination = compatible / source.name
+            if source.name in overrides:
+                destination.write_text(json.dumps(overrides[source.name]), encoding="utf-8")
+            elif source.is_dir():
+                shutil.copytree(source, destination, copy_function=_link_checkpoint_file)
+            else:
+                _link_checkpoint_file(source, destination)
+
+        logger.info("Prepared LeRobot-compatible checkpoint from %s", checkpoint)
+        sys.argv[index] = f"{flag}{compatible}"
+        try:
+            yield
+        finally:
+            sys.argv[index] = arg
+
+
 def main() -> None:
     install_preview_hook()
 
@@ -97,7 +180,8 @@ def main() -> None:
 
     from lerobot.scripts.lerobot_rollout import main as rollout_main
 
-    rollout_main()
+    with _prepare_rollout_checkpoint():
+        rollout_main()
 
 
 if __name__ == "__main__":
