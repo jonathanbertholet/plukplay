@@ -2,6 +2,8 @@
 
 The Mac LeLab cache preserves **56 inference logs** from 3–4 December 2026 and **13 imported-model job records**. The project’s dashboard logs provide the model source, revision, and checkpoint step for many of those workers. The evidence includes **31 physical control-loop starts** and **one separate encoder-confirmed powered step at M6**. The observed outputs establish setup, motion, and software outcomes at different stages. A scored harvest requires separate evidence of attachment, transport, and deposit. Physical harvest scoring remains unverified in these worker records. The separate StartTrial1 footage shows ten hand-guided deposits. [Physical video evidence](physical-evidence.md)
 
+The operator reported a high hands-off success rate for the one-apple, three-location ACT runs. The dedicated run page pairs that observation with the 21 retained worker logs. [Three-location ACT runs](three-location-act.md)
+
 ## Records
 
 | File | Contents |
@@ -26,7 +28,7 @@ The default worker and job roots are `~/.cache/huggingface/lerobot/inference_log
 | Local Stage 1 StartTrial1 release | `scenario-1-m6-starttrial1-20261204-v1` | 5 | Four target rejections after setup. One bounded M6 step was confirmed by encoder feedback. |
 | `plukplay/act_2026-12-04_09-16-49` | `5f1cf8e`, step 10,000 | 13 | Eight physical control loops started. Other attempts stopped during model or robot setup. |
 | `plukplay/act_1apple_2positions` | `7db3abe`, step 10,000 | 3 | Three physical control loops started. One received a shutdown signal and two ended in joint-read errors. |
-| `plukplay/act_1apple_3positions` | `ced890d`, step 10,000 | 21 | Eighteen physical control loops started, with nine process finishes, seven joint-read errors and two shutdowns. Three attempts failed during robot setup. |
+| `plukplay/act_1apple_3positions` | `ced890d`, step 10,000 | 21 | Eighteen physical control loops started, with nine process finishes, seven joint-read errors and two shutdowns. Three attempts failed during robot setup. [Run-by-run breakdown](three-location-act.md) |
 | `plukplay/smolvla_2026-12-04_10-03-16` | `6ec60e5`, step 10,000 | 3 | Two physical control loops started and later received shutdown signals. One attempt failed during robot setup. |
 | Unresolved | Empty worker files | 2 | Evidence ends at file creation. |
 

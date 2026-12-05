@@ -12,7 +12,7 @@ Plukplay brings together the source, experiments, and engineering history of our
 | [Station and workflows](docs/apple-picking/README.md) | Hardware, camera and board setup, operator workflow, demonstrations, training, and handoff. |
 | [Approaches and source provenance](docs/README.md) | A guide by engineering topic and approach, with entry points for the scripted teacher, direct ACT, SmolVLA, and waypoint ACT. |
 
-The frozen controller completed **270/270 MuJoCo confirmation cases with 382 deposits**, within a broader history of **840 attempts and 63 failures**. The physical recordings show **10 hand-guided apple deposits**. The Mac LeLab logs record ACT and SmolVLA control loops and an encoder-confirmed M6 step. A scored autonomous physical harvest remains unverified. [Simulation evidence](docs/digital-twin/README.md) · [Physical video evidence](docs/lelab-runs/physical-evidence.md) · [LeLab run records](docs/lelab-runs/README.md)
+The frozen controller completed **270/270 MuJoCo confirmation cases with 382 deposits**, within a broader history of **840 attempts and 63 failures**. The physical recordings show **10 hand-guided apple deposits**. The Mac LeLab logs record ACT and SmolVLA control loops and an encoder-confirmed M6 step. The operator reported a high hands-off success rate for three-location ACT. The saved logs leave the exact physical success rate unquantified. [Three-location ACT runs](docs/lelab-runs/three-location-act.md) [Simulation evidence](docs/digital-twin/README.md) · [Physical video evidence](docs/lelab-runs/physical-evidence.md) · [LeLab run records](docs/lelab-runs/README.md)
 
 ## Source code
 

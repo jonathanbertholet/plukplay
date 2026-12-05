@@ -1,6 +1,6 @@
 # Physical picks and deposits on the Mac station
 
-The MechArm270 visibly carried a toy apple and released it into the red basket in **all 10 hand-guided episodes** of the saved StartTrial1 recording. An operator’s hand is visible guiding the arm. This establishes that the real tool and basket setup could carry and deposit the fruit under human guidance. The autonomous ACT and SmolVLA worker logs establish policy activity and some movement. The available evidence leaves autonomous physical deposits unverified.
+The MechArm270 visibly carried a toy apple and released it into the red basket in **all 10 hand-guided episodes** of the saved StartTrial1 recording. An operator’s hand is visible guiding the arm. This establishes that the real tool and basket setup could carry and deposit the fruit under human guidance. The autonomous ACT and SmolVLA worker logs establish policy activity and some movement. The operator reported successful hands-off picking in the three-location ACT series. The retained logs give no scored physical deposit tally for that series. [Three-location ACT runs](three-location-act.md)
 
 ## Standing-camera evidence
 
