@@ -1,12 +1,27 @@
-QUESTIONS TO RESOLVE AT THE OPENING BRIEFING
+APPLE PICKING QUESTIONS FOR MENTORS
 
-1. What are the final task, success criteria, allowed assistance and evaluation conditions?
-2. Which Station release and ElRobot adapter/configuration have been tested for this event?
-3. Where does Station run: our Mac or a supplied controller? What are its host and ports?
-4. What are the leader/follower bus IDs, motor order, state/action dimensions and units?
-5. Which calibration should we use/save, and what is the stop/torque-release procedure?
-6. Which cameras, mounting, image keys, resolution and frame rate should we use?
-7. Should we export Station Parquet or LeRobotDataset? Which converter/reader and training command match ElRobot?
-8. How do we access the supplied Hugging Face GPU: account/org, endpoint, credentials, quota, transfer and checkpoint retrieval?
+Current answers and owners belong in docs/apple-picking/decisions.md.
+These are prepared questions; no message has been sent.
 
-These questions are prepared for asking in person; no message has been sent.
+Resolved by the supplied materials:
+- MechArm270 M5, suction pump, OAK-D Lite, artificial tree and fruit boxes.
+- Customized LeLab, LeRobot v0.6.0, Python 3.12 and MechArm adapter.
+- Security Supervisor and Robot Controller; session inventory and mentor handover.
+
+Still to resolve:
+1. What are the official success, distractor disturbance, retry, timing and
+   human-assistance rules?
+2. Which scene changes are allowed, and what is the final evaluation layout?
+3. What is the station's exact physical stopping, power-removal, arm-support,
+   homing and restart procedure? The current UI source treats Esc as stop and
+   dashboard navigation; slides describe stop and return home.
+4. Which machine owns USB and inference? Should this team use Ubuntu rather
+   than the Mac route whose hardware workflows remain unverified in the README?
+5. What training compute is supplied, with what account, quota, environment,
+   transfer method and checkpoint retrieval path?
+6. Is there a mentor-recommended demonstration configuration or baseline
+   checkpoint for this specific MechArm bundle?
+7. Is a real vacuum or seal sensor available? Current pump status is commanded
+   state, not measured pressure or attachment.
+8. What may be uploaded or shared, and what are the final session times,
+   presentation deadline and required deliverables?

@@ -1,70 +1,18 @@
-# Apple Picking — Northstar team workspace
+# Plukplay
 
-Apple Picking with imec and Wageningen University & Research at the Benelux Robotics Hackathon, 3–4 December 2026. Learn from human demonstrations to pick apples from an artificial tree with a vacuum gripper while leaving pears and oranges in place. [Event description](https://luma.com/hdg4ktrb)
+Plukplay is the source and experiment archive for the apple-picking challenge at the Benelux Robotics Hackathon, 3–4 December 2026. The task was to teach a MechArm270 M5 with a suction cup to collect apples from an artificial tree while leaving pears and oranges in place. The project began with an ElRobot rehearsal and then moved to the imec and Wageningen University & Research station. [Event description](https://luma.com/hdg4ktrb)
 
-## Start here
+## Browse the project
 
-Open the [Apple Picking setup and first-run plan](docs/APPLE-PICKING.md). The operator console on the prepared Mac logs phases, vacuum feedback when available, evidence frames, apple deposits, disturbed distractors and cycle time. The event notes mode works without a Jetson.
+| Topic | Where to start |
+| --- | --- |
+| Station hardware and software | [Customized LeLab station](IMECHackathon2026/README.md), [station MCP tools](IMECHackathon2026/docs/MCP.md), [operation and learning guides](docs/apple-picking/README.md) |
+| Approaches and experiments | [Archive by topic and approach](docs/archive/README.md), [LeLab model and run logs](docs/archive/lelab/README.md), [digital twin and dashboard evidence](docs/archive/digital-twin/README.md) |
+| Chronology and source provenance | [Project changelog](RELEASE_NOTES.md), [source inventory](docs/SOURCE-INVENTORY.md), [tree-boundary draft PR](https://github.com/jonathanbertholet/plukplay/pull/1) |
+| Early ElRobot rehearsal | [Rehearsal pilot](pilot/README.md), [ElRobot MuJoCo simulator](simulation/README.md), [simulator MCP](simulation/MCP.md), [Jetson preparation](deploy/README.md) |
 
-```bash
-./"Start Foundation.command" --event-notes
-```
+## What the archive records
 
-Open [the local console](http://127.0.0.1:8780). The hardware model, control interface and demonstration format need to come from the Apple Picking team. The project keeps the existing ElRobot setup available for practice below.
+The physical station work covers guided demonstrations, model import and startup, hardware readback and guard behavior. Consult the LeLab log index for each run’s observed outcome. The digital twin work covers scripted harvesting, ACT development, and staged MuJoCo qualification. One frozen simulation controller completed **270/270 confirmation cases with 382 deposits**, within a broader history of **840 attempts and 63 failures**. See the [confirmation handoff](docs/apple-picking/act-handoff.md#four-stage-reliability-campaign--december-4) and the [dashboard evidence index](docs/archive/digital-twin/README.md).
 
-## Earlier ElRobot rehearsal
-
-On the prepared Mac, double-click **Start Pilot.command**, then open
-**http://127.0.0.1:8765**. Preview the default pick-and-place plan, play a
-schematic rehearsal and save trial notes. Hardware drivers are disabled.
-See [pilot instructions](pilot/README.md) for start/stop details and model limits.
-
-## Open the 3D MuJoCo robot
-
-Double-click **Start MuJoCo.command** for a native ElRobot scene with eight joint
-controls, coupled jaws, gravity, a table and an object. It starts paused.
-Press **P** to run physics. [Controls and model assumptions](simulation/README.md).
-
-The viewer now supports [local MCP control](simulation/MCP.md).
-[Jetson deployment preparation](deploy/README.md) keeps the Mac simulator,
-board-side Station/inference, and supplied training GPU separate.
-
-## Earlier ElRobot references
-
-1. Fill in the owners and task in [the team plan](docs/TEAM-PLAN.md).
-2. Resolve [the organizer questions](docs/ORGANIZER-QUESTIONS.txt).
-3. Copy `config/event.example.json` to `config/event.local.json` and fill in the confirmed configuration.
-4. Follow [the first working loop](docs/FIRST-LOOP.md).
-5. Copy `runs/TEMPLATE.json` to `runs/001.local.json` for each trial.
-
-The Mac software lives in the parent directory of this workspace. Its setup guide
-is `../START-HERE.txt`; launchers are under `../bin/`. Those installations and
-large assets are kept outside this small source repository.
-
-## Installed preparation baseline
-
-- NormaCore release `v0.1.0-beta.11`, commit `79fd92587f388a1089568a636f767cef549def25`.
-- Station desktop app and CLI, dataset export tools, ElRobot IK HTTP/MCP service.
-- Isolated Python 3.12 environments for IK, teleop, NormaCore SmolVLA and LeRobot 0.7.0.
-- Public SmolVLA model assets cached on the Mac.
-
-Use the organizers' tested versions/configuration if they differ.
-The upstream NormaCore SmolVLA example uses six-dimensional SO-101 observations
-and actions, two image keys, and default motor IDs 1–6. The ElRobot follower has
-7+1 degrees of freedom. Confirm the adapter, motor order and camera mapping first.
-NormaCore's trainer requires NVIDIA CUDA; use the GPU supplied for the challenge.
-Its custom Parquet files are not native LeRobotDataset files without conversion.
-
-Keep datasets, videos, credentials and model weights out of Git. The supplied
-`.gitignore` covers the default local paths. Coordinate with teammates before
-changing calibration, camera placement or the dataset schema.
-
-## References
-
-- [NormaCore release](https://github.com/norma-core/norma-core/releases/tag/v0.1.0-beta.11)
-- [Station](https://github.com/norma-core/norma-core/tree/main/software/station/bin/station)
-- [ElRobot IK operating guide](https://github.com/norma-core/norma-core/blob/main/software/station/examples/elrobot-ik-api/AGENTS.md)
-- [Teleoperation](https://github.com/norma-core/norma-core/tree/main/software/station/examples/st3215-remote-teleop-py)
-- [Dataset export](https://github.com/norma-core/norma-core/tree/main/docs/datasets/export-parquet)
-- [LeRobot imitation learning](https://huggingface.co/docs/lerobot/il_robots)
-- [Partner hackathon guide](https://huggingface.co/spaces/nikodembartnik/LeRobot_Hackathon_Guide)
+The station import preserves the organizer’s revision and the original draft patch in Git history. The [pinned standalone twin](https://github.com/jonathanbertholet/northstar-mecharm-twin/tree/1b292740da0ce98d009a14c47ac7480cf5f380ae) supplies the cross-platform viewer and scripted harvest package while the later simulator, training, and evaluation code awaits consolidation. The [source inventory](docs/SOURCE-INVENTORY.md) identifies which records are in Git and where the remaining source and artifacts were kept.

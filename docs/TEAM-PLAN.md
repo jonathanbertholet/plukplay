@@ -1,29 +1,18 @@
-# Team plan
+# Apple Picking team plan
 
-Task and judging criteria: fill in after the opening briefing.
+The current plan and owner table are maintained in the [team
+workflow](apple-picking/workflow.md). Assign the challenge's Security Supervisor
+and Robot Controller before operation, then assign dataset and training,
+integration, and results responsibilities.
 
-| Responsibility | Owner | First deliverable |
-|---|---|---|
-| Robot operation and demonstrations | TBD | Repeatable teleoperation and one recorded episode |
-| Dataset and GPU training | TBD | One inspected export and a short training run |
-| Controller integration | TBD | One repeatable, limited behaviour |
-| Demo, measurements and notes | TBD | Run log and a short video showing actual results |
+Work toward one complete human demonstration, a usable dataset revision, a
+compatible baseline checkpoint, and a supervised learned pick. Then add varied
+apple placements and distractors before optimizing speed. These are proposed
+development milestones; official scoring and assistance rules remain in the
+[open decisions](apple-picking/decisions.md).
 
-People can combine roles. One person owns arm operation at a time.
-Agree on reset conditions, camera placement, dataset naming and motor order.
-
-## Opening decisions
-
-- What behaviour counts as a successful attempt?
-- What human assistance is allowed, and how will we report it?
-- Which small subtask can we demonstrate first?
-- Will the baseline use the event-tested IK/controller interface, imitation
-  learning, or both with separate responsibilities?
-- Which conditions will we keep fixed while improving the first version?
-
-## Working rhythm
-
-Make one change at a time. Save the configuration and checkpoint for each run.
-Log every attempt, including failures and human interventions. Keep a working
-baseline available while improving a second version. Leave time to record a
-demo and explain the remaining limits.
+Use the [station record](apple-picking/templates/station.md), [session
+inventory](apple-picking/templates/inventory.md), and [attempt
+record](apple-picking/templates/attempt.md) for handoffs and evidence. Keep one
+working baseline, make one change at a time, and record failures and human
+interventions as well as successes.

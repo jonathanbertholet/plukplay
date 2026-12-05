@@ -1,0 +1,24 @@
+{
+  "confirmation_batch": "20261204-011617-cp5vit5j",
+  "completed_runs": 270,
+  "passed_runs": 270,
+  "failed_attempts": [],
+  "verified_deposits_in_passing_runs": 382,
+  "m2_deposits": 44,
+  "stage1_fixed_reset_blocks": 6,
+  "stage3_distinct_species_layouts": 64,
+  "stage4_distinct_species_layouts": 110,
+  "stage4_unique_full_arrangements": 112,
+  "stage4_mount_pairs": 28,
+  "verified_rim_samples": 19482,
+  "min_rim_duration_ms": 99.99999999976694,
+  "minimum_qualified_rim_span_mm": 3.002381472514794,
+  "min_settled_seconds": 39.333333333333336,
+  "min_withdrawal_mm": 444.2492159925205,
+  "maximum_m2_angles_deg": {
+    "approach_30mm": 2.4099422268285897,
+    "approach_travel": 4.568056023209411,
+    "front_surface": 7.2280839626612075,
+    "cup_axis": 17.0144127258008
+  }
+}

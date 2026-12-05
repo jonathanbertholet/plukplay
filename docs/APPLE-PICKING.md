@@ -1,83 +1,57 @@
-# Apple Picking at imec and WUR
+# Apple Picking quick start
 
-The event description calls for learning from demonstrations, picking apples with a vacuum gripper on an artificial tree, and leaving pears and oranges in place. It lists several arms across the event but gives no model or control API for this track. [Event description](https://luma.com/hdg4ktrb)
+The [project knowledge base](apple-picking/README.md) is the main guide for the
+imec and WUR challenge. The supplied robot is **MechArm270 M5** with a suction
+pump and OAK-D Lite camera, using customized LeLab on **LeRobot v0.6.0**.
 
-## First on-site loop
+## First working loop
 
-1. Get the organizer’s starter code and identify the arm, controller, camera streams, vacuum command and feedback, demonstration export format and official stopping procedure. Record them in `config/event.local.json`.
-2. Record one complete human demonstration using the event tools. Keep timestamps, camera view, arm state and actions, plus vacuum command and measured pressure or seal status when available. Confirm that the tool and camera share consistent frames and units.
-3. Inspect the first export locally. Check recorded fields and counts before committing arm time to a large batch.
+1. Assign the Security Supervisor and Robot Controller. Count the [station
+   inventory](apple-picking/templates/inventory.md) at the session start.
+2. Follow the [physical setup](apple-picking/equipment.md), including the tool
+   orientation, pump wiring, and robot's **Transponder → USB UART → Atom: ok**
+   screen. Keep that screen open during communication.
+3. Prepare the complete bundle's own environment with the [software
+   guide](apple-picking/software.md). On a prepared laptop, start LeLab from
+   `IMECHackathon2026` with `./launch.sh --no-open`, then open
+   [LeLab](http://localhost:8000) yourself. macOS and Windows require their
+   documented camera path; Linux camera index 9 is not universal.
+4. Create the saved robot, verify factory calibration, and assign the actual
+   serial device and stable camera mapping. Fill the [station
+   record](apple-picking/templates/station.md).
+5. Have the team record and review one complete apple pick before collecting a
+   batch. Follow [demonstrations and training](apple-picking/learning.md) through
+   a compatible checkpoint and a supervised rollout.
+6. Log apple deposit, distractor disturbance, cycle time, interventions, and the
+   first failed phase in an [attempt record](apple-picking/templates/attempt.md).
+   Improve one observed failure at a time.
 
-   ```bash
-   ./foundation/inspect-demonstrations /path/to/first/export
-   ```
+The software stop is not an emergency stop. Support the arm before servo release
+or unplugging; pump-off can release held fruit. Read the [operating
+reference](apple-picking/operations.md), including the difference between stopping
+teleoperation and moving to the physical home pose.
 
-4. Capture variations in apple position and viewpoint and include nearby distractors when the rules allow. Keep some placements separate for evaluation. Use the organizer’s example checkpoint and pipeline first if provided. ACT is a candidate once the dataset and robot adapter are compatible. [LeRobot ACT](https://huggingface.co/docs/lerobot/act)
-5. Run one observed pick. Mark identify, approach, seal, detach, carry and release in the console as useful. Record whether the apple reached the deposit, whether a pear or orange moved, elapsed time, and the first phase that failed. Change one thing for the next trial.
+## Optional Northstar notes console
 
-## Mac operator console
+From the Northstar root:
 
 ```bash
 ./"Start Foundation.command" --event-notes
 ```
 
-Open [Apple Picking Operator](http://127.0.0.1:8780). Start an attempt, mark phases, then finish it with an outcome. Use the attempt menu to reopen a trace and download its JSONL. The `northstar-operator` MCP offers `observe`, `camera_frame`, `episode_begin`, `episode_mark`, `episode_end`, `episode_history`, and `episode_read`. Trial data is stored locally in `data/foundation/apple/`. Press Ctrl+C in the launcher’s terminal before switching modes.
+Open [the notes console](http://127.0.0.1:8780) yourself. It records phases and
+outcomes locally under `data/foundation/apple/`. It does not automatically read
+LeLab cameras, robot state, or pump feedback. [Software boundaries and optional
+feedback bridge](apple-picking/software.md)
 
-## Live Jetson feedback
+## Planning and earlier preparation
 
-Run the inventory helper once you have authorized SSH access.
+Use the [team workflow](apple-picking/workflow.md) and [open
+decisions](apple-picking/decisions.md) for responsibilities, scoring questions,
+compute access, and the final demonstration. The supplied materials establish
+the MechArm stack; they do not establish a Jetson requirement.
 
-```bash
-./deploy/inspect-jetson USER@JETSON_HOST
-```
-
-Use the event’s robot driver, camera software and dataset recorder. For the Mac console, the prepared bridge can display a subset of its feedback without speaking the robot’s control protocol. Copy `deploy/apple_feedback.py` to the board. Have the official stack or a small adapter publish a `state.json` object and optionally `frame.jpg` in a dedicated directory. Update the files with atomic renames. Prefer one camera frame per known timestamp and include that timestamp in the state when available. Example state shape with placeholder values:
-
-```json
-{
-  "observed_at": "2026-12-03T11:00:00+01:00",
-  "phase": "seal",
-  "target_class": "apple",
-  "vacuum_commanded": true,
-  "vacuum_kpa": null,
-  "seal_detected": null,
-  "tool_pose": null,
-  "joints": null,
-  "last_error": null
-}
-```
-
-Run this on the Jetson, then open the Mac console in Jetson mode:
-
-```bash
-# Jetson
-python3 apple_feedback.py /path/to/feedback
-
-# Mac
-./"Start Foundation.command" --jetson USER@JETSON_HOST
-```
-
-The Mac launcher forwards the bridge over SSH. The console displays the state file’s age and can attach a camera snapshot to a phase. The event tools run and record arm motion. If no adapter is available yet, the event notes mode works immediately and accepts the same results. The bridge and recording setup have not been exercised on an event board.
-
-## First policy run
-
-Prefer the event's training launch command and environment. If the event exports a LeRobot dataset and supports ACT, the minimal training invocation on the supplied CUDA machine is:
-
-```bash
-lerobot-train \
-  --dataset.repo_id=local/apple_picking \
-  --dataset.root=/path/to/apple_dataset \
-  --policy.type=act \
-  --policy.device=cuda \
-  --policy.push_to_hub=false \
-  --output_dir=outputs/train/apple-picking-act \
-  --job_name=apple-picking-act
-```
-
-Use the event's deployment adapter to match the checkpoint to the camera keys, action order, vacuum channel, and rates. Compare on held-out placements with apples and distractors. Use the same outcome fields in the operator console as you compare demonstrations and policy runs.
-
-## Other local tools
-
-- Start Foundation without flags for the ElRobot MuJoCo rehearsal, which is a practice proxy for the debugging workflow. Its mesh, gripper, reach and dynamics are ElRobot’s.
-- The pinned Generaloid environment, Station recorder with VP8/JPEG support, and Linux ARM64 Station download are available if the hardware team confirms that Station and ElRobot are relevant. The previous Station route is an explicit `--elrobot-station USER@JETSON_HOST` option. [Previous Jetson prep](../deploy/README.md)
-- The supplied track’s controls, camera calibration, training environment and learned policy can be wired once its starter material is available. The console works as a standalone evidence log in the meantime.
+The [ElRobot pilot](../pilot/README.md), [MuJoCo simulation](../simulation/README.md),
+and [Jetson deployment preparation](../deploy/README.md) belong to the earlier
+ElRobot rehearsal. Keep their geometry, gripper, and dataset assumptions separate
+from this challenge.

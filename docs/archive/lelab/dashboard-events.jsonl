@@ -1,0 +1,5 @@
+{"file":"lelab-restart-20261203-132308.log","line":25137,"timestamp_local":"2026-12-04T08:06:50","event":"dashboard_launch_error","details":[]}
+{"file":"lelab-restart-20261203-132308.log","line":25169,"timestamp_local":"2026-12-04T08:07:39","event":"dashboard_launch_error","details":[]}
+{"file":"lelab-dashboard-20261204-090133.log","line":11696,"timestamp_local":"2026-12-04T09:54:20","event":"dashboard_launch_error","details":[]}
+{"file":"lelab-dashboard-20261204-103232.log","line":2228,"timestamp_local":"2026-12-04T10:46:02","event":"dashboard_launch_without_linked_worker","model":{"local_checkpoint":"scenario-1-m6-starttrial1-20261204-v1","checkpoint_step":null},"empty_logs_created_in_same_second":["1796377562229921000.log"]}
+{"file":"lelab-dashboard-20261204-121725.log","line":5669,"timestamp_local":"2026-12-04T13:14:47","event":"dashboard_launch_without_linked_worker","model":{"repository":"plukplay/act_1apple_3positions","revision":"ced890d941f99fd84cda17a74dbd604f740915e3","checkpoint_step":10000},"empty_logs_created_in_same_second":["1796386487361189000.log"]}
