@@ -20,7 +20,7 @@ The local registration command is:
 codex mcp add northstar-mujoco -- /Users/jonathanbertholet/Projects/Northstar/simulation/.venv/bin/python /Users/jonathanbertholet/Projects/Northstar/simulation/mcp_server.py
 ```
 
-Start the native viewer with `Start MuJoCo.command`. Newly configured MCP tools
+Start the native viewer with [Start MuJoCo.command](../tools/launchers/Start%20MuJoCo.command). Newly configured MCP tools
 may require a client MCP refresh before they appear in an already-open chat.
 The workspace also has a direct MCP client for the current agent session:
 

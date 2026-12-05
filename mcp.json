@@ -2,9 +2,9 @@
   "mcpServers": {
     "northstar-lelab": {
       "type": "stdio",
-      "command": "${PLUGIN_ROOT}/IMECHackathon2026/.venv/bin/python",
-      "args": ["${PLUGIN_ROOT}/IMECHackathon2026/scripts/lelab_mcp.py"],
-      "cwd": "${PLUGIN_ROOT}/IMECHackathon2026"
+      "command": "${PLUGIN_ROOT}/station/.venv/bin/python",
+      "args": ["${PLUGIN_ROOT}/station/scripts/lelab_mcp.py"],
+      "cwd": "${PLUGIN_ROOT}/station"
     },
     "northstar-mujoco": {
       "type": "stdio",
@@ -15,7 +15,7 @@
     "northstar-operator": {
       "type": "stdio",
       "command": "${PLUGIN_ROOT}/simulation/.venv/bin/python",
-      "args": ["${PLUGIN_ROOT}/foundation/mcp_server.py"],
+      "args": ["${PLUGIN_ROOT}/tools/foundation/mcp_server.py"],
       "cwd": "${PLUGIN_ROOT}"
     }
   }

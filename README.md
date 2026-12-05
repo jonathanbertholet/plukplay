@@ -1,18 +1,27 @@
 # Plukplay
 
-Plukplay is the source and experiment archive for the apple-picking challenge at the Benelux Robotics Hackathon, 3–4 December 2026. The task was to teach a MechArm270 M5 with a suction cup to collect apples from an artificial tree while leaving pears and oranges in place. The project began with an ElRobot rehearsal and then moved to the imec and Wageningen University & Research station. [Event description](https://luma.com/hdg4ktrb)
+Plukplay brings together the source, experiments, and engineering history of our apple-picking robot at the Benelux Robotics Hackathon. We moved from an ElRobot rehearsal to the imec and Wageningen University & Research challenge, where a MechArm270 had to harvest apples with suction while leaving pears and oranges in place. [Event description](https://luma.com/hdg4ktrb)
 
-## Browse the project
+## Explore the project
 
-| Topic | Where to start |
+| Topic | What you’ll find |
 | --- | --- |
-| Station hardware and software | [Customized LeLab station](IMECHackathon2026/README.md), [station MCP tools](IMECHackathon2026/docs/MCP.md), [operation and learning guides](docs/apple-picking/README.md) |
-| Approaches and experiments | [Archive by topic and approach](docs/archive/README.md), [LeLab model and run logs](docs/archive/lelab/README.md), [digital twin and dashboard evidence](docs/archive/digital-twin/README.md) |
-| Chronology and source provenance | [Project changelog](RELEASE_NOTES.md), [source inventory](docs/SOURCE-INVENTORY.md), [tree-boundary draft PR](https://github.com/jonathanbertholet/plukplay/pull/1) |
-| Early ElRobot rehearsal | [Rehearsal pilot](pilot/README.md), [ElRobot MuJoCo simulator](simulation/README.md), [simulator MCP](simulation/MCP.md), [Jetson preparation](deploy/README.md) |
+| [Project timeline](CHANGELOG.md) | The challenge pivot, LeLab MCP integration, how the twin was built, the experiments we ran, and what changed after failures. |
+| [Digital twin and simulation](docs/digital-twin/README.md) | How station photos and camera footage became a MuJoCo model, how we improved suction and movement, and the dashboard evidence for 840 attempts. |
+| [Models and physical runs](docs/lelab-runs/README.md) | Checkpoints loaded into LeLab, model revisions, event extracts, failures, and physical control-loop and motion evidence. |
+| [Station and workflows](docs/apple-picking/README.md) | Hardware, camera and board setup, operator workflow, demonstrations, training, and handoff. |
+| [Approaches and source provenance](docs/README.md) | A guide by engineering topic and approach, with entry points for the scripted teacher, direct ACT, SmolVLA, and waypoint ACT. |
 
-## What the archive records
+The frozen controller completed **270/270 MuJoCo confirmation cases with 382 deposits**, within a broader history of **840 attempts and 63 failures**. The Mac LeLab logs record ACT and SmolVLA physical control loops and an encoder-confirmed M6 step. A scored physical harvest remains unverified. [Simulation evidence](docs/digital-twin/README.md) · [LeLab run records](docs/lelab-runs/README.md)
 
-The physical station work covers guided demonstrations, model import and startup, hardware readback and guard behavior. Consult the LeLab log index for each run’s observed outcome. The digital twin work covers scripted harvesting, ACT development, and staged MuJoCo qualification. One frozen simulation controller completed **270/270 confirmation cases with 382 deposits**, within a broader history of **840 attempts and 63 failures**. See the [confirmation handoff](docs/apple-picking/act-handoff.md#four-stage-reliability-campaign--december-4) and the [dashboard evidence index](docs/archive/digital-twin/README.md).
+## Source code
 
-The station import preserves the organizer’s revision and the original draft patch in Git history. The [pinned standalone twin](https://github.com/jonathanbertholet/northstar-mecharm-twin/tree/1b292740da0ce98d009a14c47ac7480cf5f380ae) supplies the cross-platform viewer and scripted harvest package while the later simulator, training, and evaluation code awaits consolidation. The [source inventory](docs/SOURCE-INVENTORY.md) identifies which records are in Git and where the remaining source and artifacts were kept.
+| Directory | What it contains |
+| --- | --- |
+| [`station/`](station/README.md) | Customized LeLab, the MechArm adapter, physical station MCP, and the [organizer revision and guard patch](station/UPSTREAM.md). |
+| [`simulation/`](simulation/) | The ElRobot rehearsal scene and MCP, with the shared MechArm twin runtime under [`simulation/mecharm/`](simulation/mecharm/). |
+| [`experiments/`](experiments/) | The shared front-pick and waypoint ACT policy source. |
+| [`tools/`](tools/) | [Launchers](tools/launchers/), the [operator console](tools/foundation/), the [ElRobot pilot](tools/pilot/README.md), and [Jetson setup](tools/jetson/README.md). |
+| [`config/`](config/) | Example configuration for the original event workflow. |
+
+The [source inventory](docs/source-inventory.md) records the exact upstream revisions, lists the code and evidence still held in the original workspace, and links the [standalone MechArm twin](https://github.com/jonathanbertholet/northstar-mecharm-twin/tree/1b292740da0ce98d009a14c47ac7480cf5f380ae).

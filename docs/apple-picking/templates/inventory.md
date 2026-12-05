@@ -23,4 +23,4 @@ Missing or damaged items and action taken:
 
 Mentor receiving the end inventory and time:
 
-Source: [attendee guide, page 3](../../../IMECHackathon2026/Attendees_guidelines.pdf). Use the organizer's original sheet as well if required.
+Source: [attendee guide, page 3](../../../station/Attendees_guidelines.pdf). Use the organizer's original sheet as well if required.

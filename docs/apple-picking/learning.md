@@ -40,7 +40,7 @@ For each retained episode, show the full task, including contact, detachment, tr
 
 The adapter exposes the pump as `pump` during recording and `pump.pos` in policy-control mode, keeping it in the same vector position. A policy for suction picking must match the six joints plus pump. Checkpoints for other robot geometries or a different action shape are incompatible with this setup.
 
-The pump channel is **not measured vacuum pressure or proof of a seal**. Judge attachment from the observed fruit behavior unless the team adds and records an actual sensor. Leave pressure and seal measurements unknown when unavailable. Sources: [recording guide](../../IMECHackathon2026/README.md), [adapter](../../IMECHackathon2026/mecharm/lerobot_robot_mecharm/mecharm270.py), and [pump state implementation](../../IMECHackathon2026/mecharm/lerobot_robot_mecharm/pump.py).
+The pump channel is **not measured vacuum pressure or proof of a seal**. Judge attachment from the observed fruit behavior unless the team adds and records an actual sensor. Leave pressure and seal measurements unknown when unavailable. Sources: [recording guide](../../station/README.md), [adapter](../../station/mecharm/lerobot_robot_mecharm/mecharm270.py), and [pump state implementation](../../station/mecharm/lerobot_robot_mecharm/pump.py).
 
 ## Review before scaling collection
 
@@ -60,6 +60,6 @@ Keep the last working checkpoint separate from the next experiment. A lower trai
 
 The controller selects the checkpoint through **Jobs → Run on robot**, chooses the saved MechArm, and binds the camera names used in training. The supervisor confirms the workspace is clear and understands whether all-zero homing is enabled; the rollout dialog enables homing by default according to the README.
 
-The local adapter clips joint targets, limits policy steps relative to measured joints, and throttles commands with a default 0.3-second interval. These software limits do not establish safe reachability for the physical scene or replace supervision. [Adapter configuration](../../IMECHackathon2026/mecharm/lerobot_robot_mecharm/config.py)
+The local adapter clips joint targets, limits policy steps relative to measured joints, and throttles commands with a default 0.3-second interval. These software limits do not establish safe reachability for the physical scene or replace supervision. [Adapter configuration](../../station/mecharm/lerobot_robot_mecharm/config.py)
 
 Record the attempt using the agreed scene and [attempt template](templates/attempt.md). Compare learned picks on placements kept apart from training. Include dropped fruit, wrong-fruit attempts, timeouts, resets, and assistance in the results. Use the earliest failed phase to decide whether the next action is a better demonstration, a setup correction, a training change, or a smaller task.

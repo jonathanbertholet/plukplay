@@ -1,9 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-cd "$(dirname "$0")/.."
-if [[ -f config/install.local.env ]]; then source config/install.local.env; fi
-export NORMA_CORE_REPO="${NORMA_CORE_REPO:-${EMBODIED_ROOT:-$(dirname "$PWD")}/norma-core}"
-export ROBOT_SIM_RECORD=0
-export MUJOCO_GL="${MUJOCO_GL:-cgl}"
-cd vendor/generaloid
-exec .venv/bin/python -m generaloid serve --connector elrobot --mode sim --no-addons

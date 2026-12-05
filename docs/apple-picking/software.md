@@ -27,17 +27,17 @@ LeLab owns the live serial connection and coordinates teleoperation, recording, 
 | --- | --- |
 | Python | 3.12 |
 | LeRobot | v0.6.0 |
-| LeLab | Customized source under `IMECHackathon2026/lelab/` |
-| Robot adapter | Source under `IMECHackathon2026/mecharm/` |
+| LeLab | Customized source under `station/lelab/` |
+| Robot adapter | Source under `station/mecharm/` |
 | Serial SDK | `pymycobot==3.9.7` |
 | Camera SDK | `depthai>=2.24,<3` |
 | Environment | `pyproject.toml` and `uv.lock`, or `environment.yml` and `requirements.txt` |
 
-Source: [dependency definition](../../IMECHackathon2026/pyproject.toml). The launcher adds the local LeLab and adapter sources to Python's path, including training and inference subprocesses. Normal LeLab use does not require separate installation of those sources. Direct LeRobot CLI discovery has a separate adapter installation step in the [station README](../../IMECHackathon2026/README.md).
+Source: [dependency definition](../../station/pyproject.toml). The launcher adds the local LeLab and adapter sources to Python's path, including training and inference subprocesses. Normal LeLab use does not require separate installation of those sources. Direct LeRobot CLI discovery has a separate adapter installation step in the [station README](../../station/README.md).
 
 ## Laptop setup reference
 
-These commands are for the team to run when preparing its chosen laptop. They are documentation, not a record of completed installation. Use the [full station README](../../IMECHackathon2026/README.md) for platform prerequisites and troubleshooting.
+These commands are for the team to run when preparing its chosen laptop. They are documentation, not a record of completed installation. Use the [full station README](../../station/README.md) for platform prerequisites and troubleshooting.
 
 ### Ubuntu 24.04
 
@@ -129,7 +129,7 @@ Each preview reports the detected mounts, the nine initial joint-and-pump sample
 
 #### Approach and full harvest
 
-For a supervised Stage 1 pick on the recorded layout, open the starttrial1 launcher and keep **Use training recordings** selected. Episode 7 supplies the arm poses for transfer and red-basket release. The apple in that recording was at M3. Two earlier demonstrations with apples at both M3 and M6 supply the mount displacement used to estimate M6 contact. The standoff is 30 mm in front of this estimate. Keep the tree orientation and red-basket placement consistent with the recordings. ACT commands the pump and pauses for lift and release approval. The physical attempt is logged as unscored. [Supervised M6 launcher](http://localhost:8000/plukplay/1?profile=starttrial1&mode=supervised) · [Coordinates and source frames](../../IMECHackathon2026/configs/starttrial1-m6.json)
+For a supervised Stage 1 pick on the recorded layout, open the starttrial1 launcher and keep **Use training recordings** selected. Episode 7 supplies the arm poses for transfer and red-basket release. The apple in that recording was at M3. Two earlier demonstrations with apples at both M3 and M6 supply the mount displacement used to estimate M6 contact. The standoff is 30 mm in front of this estimate. Keep the tree orientation and red-basket placement consistent with the recordings. ACT commands the pump and pauses for lift and release approval. The physical attempt is logged as unscored. [Supervised M6 launcher](http://localhost:8000/plukplay/1?profile=starttrial1&mode=supervised) · [Coordinates and source frames](../../station/configs/starttrial1-m6.json)
 
 For a custom approach, use LeLab teleoperation to position the cup at the clear standoff for the chosen mount. With the arm stationary and teleoperation active, save that measured pose. Return the arm to its clear observation position, end teleoperation, then run the approach.
 
@@ -158,7 +158,7 @@ An interrupted harvest stops the arm and preserves its last pump command. Check 
 | `basket_period_s`, `basket` | Tracker period of 100 ms or less and a per-fruit map keyed by original mount. Each entry has booleans `inside_red`, `settled`, `detached` and a measured `withdrawal_mm`. |
 | `basket_history` | Chronological rows with `sampled_at` and `basket`. Retain at least two seconds so the worker can verify continuity across the USB exhaust pulse. Keep tracking the first fruit during pick two. |
 
-The worker checks for withdrawal of at least 20 mm and one second of settled containment. The sensor definitions and thresholds are in the [feedback implementation](../../IMECHackathon2026/mecharm/lerobot_robot_mecharm/pick_feedback.py).
+The worker checks for withdrawal of at least 20 mm and one second of settled containment. The sensor definitions and thresholds are in the [feedback implementation](../../station/mecharm/lerobot_robot_mecharm/pick_feedback.py).
 
 ### Windows
 
@@ -174,7 +174,7 @@ Add the camera with a stable name such as `standing_cam` and use the resolution 
 
 The launch commands above enable the boundary for the recorded Northstar layout. Use the profile with the same arm calibration, suction tool, and tree pose relative to the arm base. If that geometry changes, re-register the tree before using the profile again.
 
-The 24 bare-magnet holds give a plane 163.1 mm from the arm-base origin. The fit uses the recorded joints, the MechArm270 M5 forward kinematics and the 93.24 mm flange-to-cup distance from the robot and tool model. The guard keeps the modeled moving links and tool at least 0.5 mm in front of that plane and caps the firmware speed setting at 3. The configured clearance is smaller than the measured fit residuals of 0.9 mm RMS and 2.2 mm maximum. The real station's tracking and stopping distances still need measurement. [Recorded holds](../../data/clean_set_magnet_map_152304/magnet_contact_poses.csv) · [Boundary implementation](../../IMECHackathon2026/mecharm/lerobot_robot_mecharm/tree_boundary.py)
+The 24 bare-magnet holds give a plane 163.1 mm from the arm-base origin. The fit uses the recorded joints, the MechArm270 M5 forward kinematics and the 93.24 mm flange-to-cup distance from the robot and tool model. The guard keeps the modeled moving links and tool at least 0.5 mm in front of that plane and caps the firmware speed setting at 3. The configured clearance is smaller than the measured fit residuals of 0.9 mm RMS and 2.2 mm maximum. The real station's tracking and stopping distances still need measurement. [Recorded holds](../../data/clean_set_magnet_map_152304/magnet_contact_poses.csv) · [Boundary implementation](../../station/mecharm/lerobot_robot_mecharm/tree_boundary.py)
 
 LeLab checks the joint range between the measured pose, previous target and proposed target before sending a move. This covers joint, Cartesian and rotation controls, powered recording and policy rollouts. A policy step blocked by the boundary stops the rollout. For a rollout, clear **Move to the home pose (all joints 0°) before starting** and start from a clear pose. The all-zero pose puts the cup beyond the tree plane. The boundary applies to powered motion. Hand guiding, contact force through the fruit and the station's physical interlock remain separate.
 
@@ -183,7 +183,7 @@ LeLab checks the joint range between the measured pose, previous target and prop
 | Tool | Role in this challenge |
 | --- | --- |
 | LeLab at port 8000 | Primary interface for the physical MechArm, demonstrations, training, and rollout |
-| `northstar-lelab` MCP | Optional authenticated access to saved robot state, snapshots, bounded control, recording, and local training; see [MCP guide](../../IMECHackathon2026/docs/MCP.md) |
+| `northstar-lelab` MCP | Optional authenticated access to saved robot state, snapshots, bounded control, recording, and local training; see [MCP guide](../../station/docs/MCP.md) |
 | Northstar console at port 8780 | Optional manual phase and outcome log |
 | MuJoCo and pilot | Earlier ElRobot practice environment; its geometry and gripper do not represent this station |
 | NormaCore Station and Jetson setup | Earlier ElRobot deployment preparation; not a challenge requirement established by the supplied materials |
@@ -191,16 +191,16 @@ LeLab checks the joint range between the measured pose, previous target and prop
 The optional notes console starts from the Northstar root:
 
 ```bash
-./"Start Foundation.command" --event-notes
+./"tools/launchers/Start Foundation.command" --event-notes
 ```
 
 Open [the notes console](http://127.0.0.1:8780) yourself. It stores attempts under `data/foundation/apple/<attempt-id>/timeline.jsonl`. It does **not** automatically read MechArm cameras, joints, or pump state from LeLab. Enter observations in notes; automatic image capture needs a separately configured feedback source.
 
 ### Optional feedback bridge
 
-The existing [feedback adapter](../../deploy/apple_feedback.py) serves a `state.json` and optional `frame.jpg` from a dedicated directory. Its use with a Jetson is optional integration work: the source application must publish the files with atomic renames, timestamps, and genuine sensor values. The Mac's `--jetson USER@JETSON_HOST` mode forwards this service over SSH. No supplied material establishes a LeLab-to-bridge connection or an event board for this station.
+The existing [feedback adapter](../../tools/jetson/apple_feedback.py) serves a `state.json` and optional `frame.jpg` from a dedicated directory. Its use with a Jetson is optional integration work: the source application must publish the files with atomic renames, timestamps, and genuine sensor values. The Mac's `--jetson USER@JETSON_HOST` mode forwards this service over SSH. No supplied material establishes a LeLab-to-bridge connection or an event board for this station.
 
-`config/event.example.json` and `runs/TEMPLATE.json` contain earlier generic or ElRobot assumptions, including an eight-DoF follower field. Use the knowledge base's [station](templates/station.md) and [attempt](templates/attempt.md) templates for the MechArm project.
+`config/event.example.json` and [the ElRobot run template](templates/elrobot-run.json) contain earlier generic or ElRobot assumptions, including an eight-DoF follower field. Use the knowledge base's [station](templates/station.md) and [attempt](templates/attempt.md) templates for the MechArm project.
 
 ## Data locations and handoff
 

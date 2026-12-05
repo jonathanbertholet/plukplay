@@ -10,7 +10,7 @@ capture and other mutating tools have not been exercised as separate tests.
 
 ## Open
 
-Double-click **Start MuJoCo.command** in the repository root. The viewer starts
+Double-click [Start MuJoCo.command](../tools/launchers/Start%20MuJoCo.command) under `tools/launchers/`. The viewer starts
 paused so you can explore the model. Open **Control** on the right for the eight
 position-target sliders. Joint targets are in radians; slider 08 runs from open
 to closed jaws.
@@ -29,7 +29,7 @@ to closed jaws.
 While paused, sliders directly pose the robot. While running, the eight PD
 position actuators drive it with gravity and contacts. The free object has
 mass and can interact with the table and jaws. There is no automatic pick-and-
-place policy; move the arm using the sliders. Use **Stop MuJoCo.command** if
+place policy; move the arm using the sliders. Use [Stop MuJoCo.command](../tools/launchers/Stop%20MuJoCo.command) if
 you need to stop the viewer from outside its window.
 
 ## Model construction

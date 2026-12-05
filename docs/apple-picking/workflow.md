@@ -4,7 +4,7 @@ Build one complete learning loop before enlarging the task. Keep a working basel
 
 ## Roles
 
-The challenge slides specify **Security Supervisor** and **Robot Controller**. Assign both before operating the arm. The additional roles below are proposed work assignments; one person may combine desk roles, while physical operation still needs the required safety coverage. [Slides, page 5](../../IMECHackathon2026/Apple_Picking_Hackathon_Challenge_Introduction.pdf)
+The challenge slides specify **Security Supervisor** and **Robot Controller**. Assign both before operating the arm. The additional roles below are proposed work assignments; one person may combine desk roles, while physical operation still needs the required safety coverage. [Slides, page 5](../../station/Apple_Picking_Hackathon_Challenge_Introduction.pdf)
 
 | Responsibility | Owner | Deliverable |
 | --- | --- | --- |

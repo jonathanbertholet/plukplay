@@ -4,7 +4,7 @@ The Robot Controller and Security Supervisor use this reference alongside mentor
 
 ## Safety during operation
 
-The challenge slides specify these precautions on [page 6](../../IMECHackathon2026/Apple_Picking_Hackathon_Challenge_Introduction.pdf):
+The challenge slides specify these precautions on [page 6](../../station/Apple_Picking_Hackathon_Challenge_Introduction.pdf):
 
 - Support the arm before releasing servos, entering hand-guiding mode, or unplugging. It can fall under its own weight.
 - Clear the motion area and the space above the arm. Policy rollout may begin by moving to all-zero joint angles.
@@ -18,7 +18,7 @@ The two operating roles coordinate arm support and power removal. Do not reach i
 
 ## Teleoperation controls
 
-The default controls are described in the [station README](../../IMECHackathon2026/README.md) and [slides, page 14](../../IMECHackathon2026/Apple_Picking_Hackathon_Challenge_Introduction.pdf). Custom browser key mapping may replace WASDQE.
+The default controls are described in the [station README](../../station/README.md) and [slides, page 14](../../station/Apple_Picking_Hackathon_Challenge_Introduction.pdf). Custom browser key mapping may replace WASDQE.
 
 | Control | Meaning |
 | --- | --- |
@@ -35,7 +35,7 @@ Default increments are 5 mm translation in the base frame, 3° rotation about a 
 
 ### Stop and home discrepancy
 
-The slides and README describe Esc as “stop and return home.” In the current [teleoperation UI source](../../IMECHackathon2026/lelab/frontend/src/pages/MechArmTeleoperation.tsx), Esc calls the stop endpoint and navigates to the landing page. The [worker cleanup](../../IMECHackathon2026/lelab/lelab/teleoperate.py) requests stop, pump off, and disconnect; it does not command a home pose. The UI's “Return home” button also navigates to the dashboard.
+The slides and README describe Esc as “stop and return home.” In the current [teleoperation UI source](../../station/lelab/frontend/src/pages/MechArmTeleoperation.tsx), Esc calls the stop endpoint and navigates to the landing page. The [worker cleanup](../../station/lelab/lelab/teleoperate.py) requests stop, pump off, and disconnect; it does not command a home pose. The UI's “Return home” button also navigates to the dashboard.
 
 Use **Esc as a software stop request**. Do not assume it physically homes the arm. Autonomous rollout has a separate all-zero homing option. Confirm the behavior of the deployed build with the mentor; this distinction comes from source review, not a new hardware result.
 
@@ -66,7 +66,7 @@ Log the first failed phase rather than only “did not pick.” These are invest
 | Serial stalls or tracking fault | Stop and involve the mentor; preserve error and configuration rather than increasing command rate |
 | Checkpoint incompatible | Six-joint-plus-pump action shape, robot type, image keys, and recording configuration |
 
-If an MCP command times out, the outcome is uncertain. Observe before deciding the next action; do not automatically repeat motion. MCP acknowledgment means the command was processed, not that the physical goal was reached. [MCP guide](../../IMECHackathon2026/docs/MCP.md)
+If an MCP command times out, the outcome is uncertain. Observe before deciding the next action; do not automatically repeat motion. MCP acknowledgment means the command was processed, not that the physical goal was reached. [MCP guide](../../station/docs/MCP.md)
 
 ## Session shutdown
 

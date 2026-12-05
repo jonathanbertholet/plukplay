@@ -1,6 +1,6 @@
 # Apple Picking project knowledge base
 
-Teach the MechArm270 M5 to pick apples from an artificial tree using human demonstrations, deposit the apples in a collection box, and leave pears and oranges in place. This is Northstar's working guide for Challenge 2, organized by imec and Wageningen University & Research at the Benelux Robotics Hackathon, 3–4 December 2026, High Tech Campus 31, Eindhoven. [Challenge slides, pages 1 and 3](../../IMECHackathon2026/Apple_Picking_Hackathon_Challenge_Introduction.pdf)
+Teach the MechArm270 M5 to pick apples from an artificial tree using human demonstrations, deposit the apples in a collection box, and leave pears and oranges in place. This is Northstar's working guide for Challenge 2, organized by imec and Wageningen University & Research at the Benelux Robotics Hackathon, 3–4 December 2026, High Tech Campus 31, Eindhoven. [Challenge slides, pages 1 and 3](../../station/Apple_Picking_Hackathon_Challenge_Introduction.pdf)
 
 Our immediate objective is one complete, recorded apple pick through the supplied software, followed by a learned version of that behavior. The proposed development order is **a reliable single pick, then varied placements and distractors, then efficiency**. The official scoring, assistance rules, and evaluation layout still need a mentor's confirmation.
 
@@ -31,7 +31,7 @@ Our immediate objective is one complete, recorded apple pick through the supplie
 | Learning stack | LeRobot **v0.6.0**, dedicated `mecharm270` adapter, Python **3.12** |
 | Recorded state and action | Six joint angles plus the pump channel when enabled, alongside camera images |
 
-Sources: [challenge slides, pages 3, 7, and 15](../../IMECHackathon2026/Apple_Picking_Hackathon_Challenge_Introduction.pdf), [station README](../../IMECHackathon2026/README.md), and [dependency definition](../../IMECHackathon2026/pyproject.toml).
+Sources: [challenge slides, pages 3, 7, and 15](../../station/Apple_Picking_Hackathon_Challenge_Introduction.pdf), [station README](../../station/README.md), and [dependency definition](../../station/pyproject.toml).
 
 ## Start the project
 

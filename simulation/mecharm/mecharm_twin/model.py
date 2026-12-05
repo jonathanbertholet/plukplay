@@ -13,7 +13,7 @@ from .assets import convert_collada
 
 WORKSPACE = Path(__file__).resolve().parents[3]
 PACKAGE = Path(__file__).resolve().parent
-SOURCE = WORKSPACE / "IMECHackathon2026/lelab/frontend/public/mecharm-urdf"
+SOURCE = WORKSPACE / "station/lelab/frontend/public/mecharm-urdf"
 OUTPUT = WORKSPACE / "data/mecharm_twin"
 JOINT_KEYS = [f"joint{i}.pos" for i in range(1, 7)]
 JOINT_NAMES = ["joint1_to_base", "joint2_to_joint1", "joint3_to_joint2", "joint4_to_joint3", "joint5_to_joint4", "joint6_to_joint5"]

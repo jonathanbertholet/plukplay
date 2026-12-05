@@ -4,7 +4,7 @@ Use the provided station as a fixed recording environment. Keep the arm, tree, c
 
 ## Station inventory
 
-The organizer's inventory requires the following counts at the start and end of every session. Use the [session inventory template](templates/inventory.md) for counts, initials, and mentor handover. [Attendee guide, page 3](../../IMECHackathon2026/Attendees_guidelines.pdf)
+The organizer's inventory requires the following counts at the start and end of every session. Use the [session inventory template](templates/inventory.md) for counts, initials, and mentor handover. [Attendee guide, page 3](../../station/Attendees_guidelines.pdf)
 
 | Item | Expected quantity |
 | --- | --- |
@@ -23,13 +23,13 @@ One person reads the list while another counts. Report missing or damaged items 
 
 ## Laptop and compute needs
 
-Bring a laptop, charger, the appropriate USB data connections, internet access for installation, and 10–15 GB free for the base environment, with additional space for recordings and checkpoints. The supplied software uses Python 3.12 and either uv or Conda. Ubuntu 24.04 is the documented tested platform. Local macOS and Windows support is described in the [station README](../../IMECHackathon2026/README.md), with hardware limitations noted there.
+Bring a laptop, charger, the appropriate USB data connections, internet access for installation, and 10–15 GB free for the base environment, with additional space for recordings and checkpoints. The supplied software uses Python 3.12 and either uv or Conda. Ubuntu 24.04 is the documented tested platform. Local macOS and Windows support is described in the [station README](../../station/README.md), with hardware limitations noted there.
 
-An NVIDIA GPU is useful for training. Confirm whether the event supplies training compute, how the team obtains access, and where inference will run. A Jetson is not part of the challenge's stated station inventory. [Slides, pages 7 and 10](../../IMECHackathon2026/Apple_Picking_Hackathon_Challenge_Introduction.pdf)
+An NVIDIA GPU is useful for training. Confirm whether the event supplies training compute, how the team obtains access, and where inference will run. A Jetson is not part of the challenge's stated station inventory. [Slides, pages 7 and 10](../../station/Apple_Picking_Hackathon_Challenge_Introduction.pdf)
 
 ## Assemble the station
 
-Use the [complete station photos, attendee guide page 2](../../IMECHackathon2026/Attendees_guidelines.pdf), and the [tool and wiring photos, pages 10–11](../../IMECHackathon2026/Attendees_guidelines.pdf) as the assembly references. Ask a mentor to resolve uncertain orientation or wiring before powering the system.
+Use the [complete station photos, attendee guide page 2](../../station/Attendees_guidelines.pdf), and the [tool and wiring photos, pages 10–11](../../station/Attendees_guidelines.pdf) as the assembly references. Ask a mentor to resolve uncertain orientation or wiring before powering the system.
 
 1. Position the arm, tree, grid, camera mount, and boxes on the base plate according to the supplied reference. Keep cables and the suction tube clear of the motion area.
 2. Mount the suction tool using five pins: two on the manipulator aligned with the final-axis zero indicator, and three on the tool. Join the parts in the orientation shown in the photos. The physical tool must match the robot model's orientation.
