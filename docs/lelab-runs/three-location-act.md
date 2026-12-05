@@ -34,6 +34,15 @@ Times are Europe/Brussels. The time column is the start of the control loop when
 | 14:38:25 | [1796391487597437000.log](inference-events.jsonl#L55) | 600 s | 423 s | Joint feedback lost · line 2328 |
 | 14:45:41 | [1796391941424021000.log](inference-events.jsonl#L56) | — | — | Power status unreadable / off · line 28 |
 
+
+## Video cross-check
+
+The Mac Downloads folder contains an edited 53-second video titled **The Apple Job** (`signal-2026-12-04-12-35-13-411_002.mp4`, SHA-256 `edb241fc86d9c98f532fe1b2c61f49d7d2040228da4ed79748ff98920813533f`). It visibly shows **one physical pick and one deposit**. The apple is on the suction cup during withdrawal around 39–43 s in the export and visible in the red basket around 47–48 s. A hand is visible against the tool during the approach, carry, and release. The clip calls it the first autonomous pick and describes the hand as a visual cue. The edited footage alone cannot establish whether the hand applied guidance, so this deposit stays outside the verified hands-off tally.
+
+The filename suggests 12:35:13 on 4 December, and the Mac saved the file at 12:54:19. The nearest worker log in the three-location series is [`1796384109657577000.log`](inference-events.jsonl#L35), created at 12:35:09, with a policy loop from 12:35:24 to the shutdown signal at 12:36:36. The video lacks an embedded capture timestamp and model or worker identifier. Its onscreen elapsed timer and export timestamps are insufficient to link it to that log.
+
+The recording search covered the LeLab inference cache, project footage, local capture folders, and Downloads. The LeLab preview code publishes the latest camera frame per camera and removes the temporary preview directory after the run. The same-day training recording is documented separately as hand-guided. Photos and unsaved QuickTime recordings were inaccessible. The available footage links **no hands-off pick or deposit to a specific three-location worker**.
+
 ## How the evidence fits together
 
 The operator’s report is specific to the three-location ACT checkpoint. The [StartTrial1 video](physical-evidence.md) documents a separate hand-guided collection. The inference cache contains worker logs without corresponding rollout video or a saved deposit count. A joint-read failure can end a timed session after earlier picks, and reaching a time limit only establishes that the worker ran for that interval. None of the session totals is a denominator for physical pick success.
