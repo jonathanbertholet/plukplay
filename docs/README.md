@@ -12,6 +12,7 @@ Browse the sections below by engineering topic or approach. The [changelog](../C
 | Demonstrations and data lineage | [Recording and learning guide](apple-picking/learning.md), [dataset versions and splits](../CHANGELOG.md#3-december--real-demonstrations-review-tools-and-dataset-publications) |
 | Model imports and local runs | [LeLab model and run logs](lelab-runs/README.md), [Hugging Face model revisions](lelab-runs/models.md), [physical pick and deposit footage](lelab-runs/physical-evidence.md). |
 | Digital twin, dashboard, and replays | [Digital twin evidence](digital-twin/README.md), [ACT handoff](apple-picking/act-handoff.md). Start here for reconstruction, simulated suites, and outcome criteria. |
+| Project discussions | [Project chat index](project-chats.md) with takeaways grouped by approach and links to the work they informed. |
 | Release provenance | [Draft guard patch](../station/patches/tree-boundary/README.md), [pinned organizer revision](https://github.com/ArnavG07/IMECHackathon2026/tree/9f1ea824a9f17a9dd7af124c19d3fc14053f2c72), [model revision and artifact index](../CHANGELOG.md#release-and-evidence-index) |
 
 ## By approach

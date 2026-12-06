@@ -8,6 +8,7 @@ Plukplay brings together the source, experiments, and engineering history of our
 | --- | --- |
 | [Experiments](experiments/README.md) | The SAM and RGB methods, magnet coordinates, scripted twin, SmolVLA, and ACT variants, with outcomes and evidence for each. |
 | [Project timeline](CHANGELOG.md) | The challenge pivot, LeLab MCP integration, how the twin was built, the experiments we ran, and what changed after failures. |
+| [Project chats](docs/project-chats.md) | Discussion takeaways by approach, with links to the code, evidence, and decisions they informed. |
 | [Digital twin and simulation](docs/digital-twin/README.md) | How station photos and camera footage became a MuJoCo model, how we improved suction and movement, and the dashboard evidence for 840 attempts. |
 | [Models and physical runs](docs/lelab-runs/README.md) | Checkpoints loaded into LeLab, model revisions, event extracts, failures, and physical control-loop and motion evidence. |
 | [Station and workflows](docs/apple-picking/README.md) | Hardware, camera and board setup, operator workflow, demonstrations, training, and handoff. |

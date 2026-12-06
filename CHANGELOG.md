@@ -246,6 +246,7 @@ All four release receipts point to the same `orchard-rim-v4` ACT weight checksum
 
 - Imported the SAM review and RGB workflow, physical and synthetic single-pick data pipelines, ACT training and qualification scripts, experiment dashboards, and MechArm viewer and replay entry points. Updated the relocated tools to use the current station and experiment paths.
 - Linked each approach to its source, pinned datasets, selected logs, and per-attempt results. Added the original mask-review messages and rejection record, synthetic ACT training and evaluation excerpts, scripted batch outcomes, and waypoint qualification and physical-prediction records. [Experiment source and evidence](experiments/README.md#code-and-evidence)
+- Indexed 40 Codex project chats by approach. Each entry summarizes the project takeaway and links the relevant source, evidence, or decision. [Project chat index](docs/project-chats.md)
 
 ## Release and evidence index
 

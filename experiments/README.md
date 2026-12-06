@@ -14,7 +14,7 @@ We tried several ways to get the MechArm270 to pick apples and leave the other f
 | Real and synthetic single-pick data, direct ACT and SmolVLA | [Collection, packaging, evaluation and physical-run evidence](single_apple/README.md) |
 | Real-only and mixed ACT, corrective demos, waypoint ACT and qualification | [Training and evaluation code, simulation results and reliability ledger](front_pick/README.md) |
 
-The experiment pages link exact dataset revisions and checked-in evidence. The code continues to read restored datasets, weights, and raw media from the original `data/` layout. The [source inventory](../docs/source-inventory.md) records dependency and artifact locations.
+The experiment pages link exact dataset revisions and checked-in evidence. The [project chat index](../docs/project-chats.md) traces the discussions that informed those approaches. The code continues to read restored datasets, weights, and raw media from the original `data/` layout. The [source inventory](../docs/source-inventory.md) records dependency and artifact locations.
 
 ## Perception and SAM
 

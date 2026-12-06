@@ -23,7 +23,7 @@ Updated 6 December 2026. This inventory records the Plukplay source layout, exac
 | MechArm digital twin | [Twin source](../simulation/mecharm/README.md), [Mac viewer and harvest launchers](../tools/launchers/) | Viewer, builder, replay, scripted controller and batch tooling are in Git. The pinned standalone repository preserves its separate cross-platform package. [Dashboard and experiment evidence](digital-twin/README.md) |
 | Data, learning, and evaluation | [Experiment source and evidence](../experiments/README.md#code-and-evidence) | The authored perception, data preparation, training, calibration and evaluation code from `data_processing/` is grouped under `experiments/`. Each guide links pinned datasets, run logs and result records. |
 | Codex robotics plugin | `plugins/robotics/`, `.agents/plugins/marketplace.json`, `tools/` | Pending import of the adaptation, upstream source record, license, Studio bridge, and packaging scripts. The ZIP in `dist/` is a release artifact. |
-| Project records | [`docs/apple-picking/`](apple-picking/README.md), [`CHANGELOG.md`](../CHANGELOG.md), [ElRobot run template](apple-picking/templates/elrobot-run.json) | Tracked challenge pivot, team workflow, operating guides, decisions, and experiment handoffs. Original organizer material, station photos, and footage remain in their historical artifact locations. |
+| Project records | [`docs/apple-picking/`](apple-picking/README.md), [`CHANGELOG.md`](../CHANGELOG.md), [ElRobot run template](apple-picking/templates/elrobot-run.json), [project chat index](project-chats.md) | Tracked challenge pivot, team workflow, operating guides, decisions, and experiment handoffs. Original organizer material, station photos, and footage remain in their historical artifact locations. |
 
 ## Draft PR and local station
 
@@ -51,4 +51,4 @@ Updated 6 December 2026. This inventory records the Plukplay source layout, exac
 
 1. Recover the cross-platform standalone packaging workflow using the shared MechArm geometry in the station.
 2. Import the Codex robotics adaptation and package provenance.
-3. Add the project discussion index and catalogue any raw media and host logs still held outside the source tree.
+3. Catalogue any raw media and host logs still held outside the source tree.
