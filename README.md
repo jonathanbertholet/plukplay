@@ -16,6 +16,13 @@ Plukplay brings together the source, experiments, and engineering history of our
 
 The frozen controller completed **270/270 MuJoCo confirmation cases with 382 deposits**, within a broader history of **840 attempts and 63 failures**. The physical recordings show **10 hand-guided apple deposits**. The Mac LeLab logs record ACT and SmolVLA control loops and an encoder-confirmed M6 step. The operator reported a high hands-off success rate for three-location ACT. The saved logs leave the exact physical success rate unquantified. [Three-location ACT runs](docs/lelab-runs/three-location-act.md) [Simulation evidence](docs/digital-twin/README.md) · [Physical video evidence](docs/lelab-runs/physical-evidence.md) · [LeLab run records](docs/lelab-runs/README.md)
 
+## How MCP helped
+
+We built two Model Context Protocol (MCP) adapters so Codex could inspect a running simulator or robot station directly. That gave us access to joint readings, camera frames, and run status during debugging. [Workspace MCP configuration](mcp.json)
+
+- **MuJoCo rehearsal.** In the ElRobot viewer, Codex could read joint state, pause or step physics, reset the scene, and capture a frame from the same paused run. The later MechArm twin used its own Python viewer and rollout scripts. [ElRobot MCP guide](simulation/MCP.md) · [MechArm twin guide](simulation/mecharm/README.md)
+- **Physical LeLab station.** Codex could read measured joint angles, request a camera frame, and check recording or training status through LeLab, which kept ownership of the robot connection. The read-only `stage4_preview` tool let us inspect proposed approach commands using paired camera and joint data. Two held-out physical clips produced approach predictions with zero hardware writes. [LeLab MCP guide](station/docs/MCP.md) · [Saved preview results](experiments/front_pick/evidence/physical-shadow.json)
+
 ## Source code
 
 | Directory | What it contains |
